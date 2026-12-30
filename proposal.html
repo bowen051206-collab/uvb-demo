@@ -406,7 +406,9 @@
     for (const button of document.querySelectorAll('[data-route]')) button.onclick = () => choose(button.dataset.route)
     sampleButton.onclick = () => forms.get(route).loadExample()
     document.querySelector('#blank-package').onclick = downloadTemplate
-    choose(new URLSearchParams(location.search).get("route") === "new" ? "new" : "existing")
+    const params = new URLSearchParams(location.search)
+    choose(params.get('route') === 'new' ? 'new' : 'existing')
+    if (params.get('view') === 'example') forms.get(route).loadExample()
   </script>
 </body>
 </html>

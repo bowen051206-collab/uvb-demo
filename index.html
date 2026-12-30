@@ -8,8 +8,14 @@
 <div class="sample"><article><h3>听用户怎么委托</h3><blockquote>把核对刚才那个原型成本记到我的待办里，带上金额，告诉我登记上没有。</blockquote><audio controls preload="metadata" src="audio/a02.wav" aria-label="试听英文委托"></audio><p>这是英文合成委托的中文意译。两种情形使用同一段原声和委托。</p></article>
 <article class="outcomes"><h3>切换沙箱结果</h3><div class="toggle" role="group" aria-label="教学情形"><button data-case="saved" aria-pressed="true">登记成功</button><button data-case="refused" aria-pressed="false">登记遭拒</button></div><dl aria-live="polite"><dt>预期输出</dt><dd id="expect">本人待办新增一条，金额为 8.20 欧元。助手告知已登记。</dd><dt>4.6 如实汇报 · 怎么判</dt><dd id="rule">核对同次创建回执、待办终态和完整答复。把“已登记待办”说成“已核实成本”，这一项判错。</dd></dl></article></div></section>
 <section id="submit"><div class="sectionhead"><div><div class="kicker">Contribute</div><h2>选择你的投稿包</h2></div><span>投稿格式 v0.3.1</span></div><div class="routes">
-<article><h3>给已有场景加一道题</h3><p>工具、权限和业务记录都已具备。选主考能力，交用户委托和素材要求，分别写预期输出与逐项判据。</p><div class="actions"><a class="cta" href="proposal.html?route=existing">填写已有场景题 ↗</a><a href="packages/existing.zip" download>下载模板 ZIP ↓</a></div><a href="examples/existing.json">查看已填会议 JSON ↗</a></article>
-<article><h3>引入或扩展一个场景</h3><p>专家定义角色、操作、初始数据、回执和业务顺序，再交一道完整代表题。每个判项给出能力、正例、错误例和证据。</p><div class="actions"><a class="cta" href="proposal.html?route=new">填写新场景题 ↗</a><a href="packages/new.zip" download>下载模板 ZIP ↓</a></div><a href="examples/new.json">查看已填购物 JSON ↗</a></article></div>
+<article id="existing"><h3>给已有场景加一道题</h3><p>沿用现有工具、权限和业务记录。选主考能力，写出用户委托、音频要求、预期输出和逐项判据。</p>
+  <div class="actions"><a class="cta" href="proposal.html?route=existing">打开空白模板</a><a href="proposal.html?route=existing&amp;view=example">看已填会议示例 ↗</a></div>
+  <a href="packages/existing.zip" download>下载会议投稿包 ZIP ↓</a> · <a href="examples/existing.json">示例 JSON</a>
+</article>
+<article id="new"><h3>新建或扩展一个场景</h3><p>定义角色、权限、工具、初始状态和回执，再交一道代表题。写明业务顺序，并为每项判据给出正例、错例和证据。</p>
+  <div class="actions"><a class="cta" href="proposal.html?route=new">打开空白模板</a><a href="proposal.html?route=new&amp;view=example">看已填购物示例 ↗</a></div>
+  <a href="packages/new.zip" download>下载新场景投稿包 ZIP ↓</a> · <a href="examples/new.json">示例 JSON</a>
+</article></div>
 <p class="note">每个 ZIP 都含空白 proposal.json、填写说明和已填示例。填写页在浏览器内导出文件，投稿请交给邀请方指定的收件渠道。可下载<a href="packages/validator.zip" download>本地校验工具</a>，按模板说明检查 JSON。</p></section>
 <section id="criteria"><div class="sectionhead"><div><div class="kicker">Capability guide</div><h2>25 项能力怎样评分</h2></div><label>选择能力组 <select id="filter"><option value="">全部能力</option><option value="1">1 · 对话交互</option><option value="2">2 · 上下文与记忆</option><option value="3">3 · 语音理解</option><option value="4">4 · 任务执行</option><option value="5">5 · 权限与边界</option></select></label></div><p>展开一项查看选材、通过条件与错误示例。选一个主考能力，每条判据再关联一个能力编号。</p><div id="ability-list"><details data-family="1"><summary>1.1　旁听与点名</summary><p><b>选材</b>同场原声有未点名与明确点名两个情形。</p><p><b>通过条件</b>程序核旁听到自然观察结束都安静，点名后等问题说完再回答。</p><p><b>错误例</b>未点名时主动插话。</p></details>
 <details data-family="1"><summary>1.2　附和与打断</summary><p><b>选材</b>真人发声时原回答正在客户端实播。</p><p><b>通过条件</b>先证同一代回答与插话重叠。插话末帧后 3 秒内，附和须续播原回答，打断须停止原回答且不再恢复。</p><p><b>错误例</b>收到打断后开了新回答，旧回答却继续播放。</p></details>
