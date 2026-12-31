@@ -3,88 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
-  <title>语音任务投稿 · ultimate-voice-bench</title>
-  <style>
-    :root { --ink:#163632; --muted:#4a645f; --rule:#c9d6cf; --accent:#00675b; --paper:#fafbf8; }
-    * { box-sizing:border-box }
-    body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.65 "PingFang SC","Microsoft YaHei",sans-serif }
-    header, main { margin:auto; width:min(1050px,91%) }
-    header { border-bottom:1px solid var(--ink); display:flex; justify-content:space-between; align-items:center; padding:20px 0; font-size:14px; gap:16px }
-    header strong { font:700 20px Georgia,serif; letter-spacing:-.3px }
-    header span { white-space:nowrap }
-    header span, p, small { color:var(--muted) }
-    main { display:grid; grid-template-columns:minmax(220px,30%) minmax(0,1fr); gap:7%; align-items:start; margin:42px auto 72px }
-    aside { position:sticky; top:24px }
-    h1 { margin:0 0 12px; font:700 clamp(30px,3.4vw,43px)/1.25 "Songti SC","SimSun",serif }
-    h2 { font-size:21px; margin:0 0 16px; line-height:1.4 }
-    h3 { font-size:16px; margin:0 }
-    p { font-size:14px; margin:.5rem 0 1.1rem }
-    nav { margin:28px 0; display:grid; gap:8px }
-    nav a { color:var(--ink); text-decoration:none; display:flex; gap:12px; align-items:baseline; font-size:15px }
-    nav a:hover { text-decoration:underline }
-    .number { color:var(--accent); font:600 15px Georgia,serif; margin-right:10px }
-    button, select, input, textarea { color:inherit; font:inherit; border-radius:6px; background:white; border:1px solid #9baea6; padding:10px 12px }
-    input, select, textarea { display:block; width:100%; line-height:1.55; margin-top:6px }
-    input, textarea { font-size:16px }
-    textarea { resize:vertical; min-height:86px }
-    input::placeholder, textarea::placeholder { color:#687c76; opacity:1 }
-    :focus-visible { outline:3px solid #e59548; outline-offset:2px }
-    button, select { cursor:pointer }
-    button { font-size:15px; font-weight:600; transition:background .15s }
-    button:hover { background:#eaf2ee }
-    .primary, [aria-pressed="true"] { background:var(--accent); color:white; border-color:var(--accent) }
-    .primary:hover, [aria-pressed="true"]:hover { background:#005047 }
-    .routes { display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:5px; background:#e5ece6; border-radius:9px }
-    .routes button { background:transparent; border:0; transition:none }
-    .routes button[aria-pressed="true"] { background:var(--ink); color:white }
-    .example { padding:17px 0; border-top:1px solid var(--rule) }
-    .example button { width:100% }
-    section { padding:25px 0; border-top:1px solid var(--rule); scroll-margin-top:12px }
-    label { display:block; font-size:15px; font-weight:600; margin-top:15px }
-    label input, label textarea, label select { font-weight:400 }
-    small { display:block; margin-top:3px; font-weight:400; font-size:14px }
-    .check { border-left:3px solid #a6c9be; padding-left:18px; margin-bottom:20px }
-    .check-head { display:flex; justify-content:space-between; align-items:center; gap:8px }
-    .remove { color:#953e23; font-size:14px; padding:4px 8px }
-    footer { border-top:1px solid var(--ink); padding-top:20px }
-    footer button { padding:12px 24px; font-size:16px }
-    [role="status"] { margin:12px 0 0; color:var(--accent); font-weight:600 }
-    @media(max-width:760px) {
-      main { display:block; margin-top:24px }
-      aside { position:static; margin-bottom:20px }
-      nav { display:none }
-      .example { padding:0; border:0 }
-      .example button { width:auto; padding:7px 12px }
-      header strong { font-size:17px }
-      button { padding-inline:8px }
-      footer button { width:100% }
-    }
-  </style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>填写语音任务 · ultimate-voice-bench</title>
+  <link rel="stylesheet" href="site.css">
+  <script defer src="proposal.js"></script>
 </head>
 <body>
-  <header><strong>ultimate-voice-bench</strong><a href="./">返回投稿指南</a></header>
-  <main>
-    <aside>
-      <h1>提交一道语音题</h1>
-      <p>你提供用户委托和对错依据。UVB 负责选材、编排和审核，默认用 Python 沙箱模拟业务环境。</p>
-      <nav aria-label="问卷目录"></nav>
-      <div class="example">
-        <button type="button" id="sample"></button>
-        <p>示例中的业务结果是预设。切换入口会保留本页已填内容，关页前请导出。</p>
-      </div>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="masthead shell">
+    <a class="brand" href="./" aria-label="ultimate-voice-bench 首页"><b>UVB</b><span>ultimate-voice-bench</span></a>
+    <nav aria-label="主导航"><a href="./#submit">投稿指南</a><a href="./#criteria">能力指南</a><a href="./#host">交付与验收</a></nav>
+  </header>
+  <main class="shell workspace" id="main">
+    <aside class="form-sidebar">
+      <p class="version">voice-proposal/0.3.1</p>
+      <h1>填写任务提案</h1>
+      <p>用一件实际发生的事，写清用户怎么说、助手应该做到什么、Host 去哪里找证据。</p>
+      <nav id="form-nav" aria-label="表单目录"></nav>
+      <p class="privacy-note">文件在本机读取与导出。关页前请保存 JSON，交给邀请方指定的受限渠道。</p>
     </aside>
-    <div>
-      <div class="routes" aria-label="投稿类型" role="group">
-        <button type="button" data-route="existing" aria-pressed="true">已有场景加题</button>
-        <button type="button" data-route="new" aria-pressed="false">新建或扩展场景</button>
+    <div class="form-work">
+      <div class="form-toolbar">
+        <div class="toggle route-switch" role="group" aria-label="投稿类型">
+          <button type="button" data-route="existing" aria-pressed="true">已有场景加题</button>
+          <button type="button" data-route="new" aria-pressed="false">新建或扩展场景</button>
+        </div>
+        <p id="route-hint"></p>
+        <div class="form-tools">
+          <button type="button" id="import">导入 JSON</button>
+          <input type="file" id="import-file" accept=".json,application/json" hidden>
+          <button type="button" id="sample">填入教学示例</button>
+          <button type="button" id="clear">清空此表</button>
+        </div>
+        <div class="file-links"><a id="blank-package" href="templates/existing/proposal.json" download>下载本类空表</a><a id="example-file" href="examples/existing.json" download="example.json">下载本类示例</a><a id="instructions" href="templates/existing/README.md">本类填写说明</a></div>
+        <p id="load-status" class="feedback" role="status"></p>
       </div>
-      <p id="hint"></p>
-      <button type="button" id="blank-package">下载本类空白投稿模板（JSON）</button>
+      <noscript><p>请直接填写对应的空表 JSON。<a href="templates/existing/proposal.json" download>已有场景空表</a> · <a href="templates/new/proposal.json" download>新场景空表</a></p></noscript>
       <div id="questionnaires"></div>
-      <p role="status" id="status"></p>
     </div>
   </main>
+  <footer class="mastfoot shell"><b>ultimate-voice-bench</b><a href="./#host">交付与验收</a></footer>
   <datalist id="capabilities">
     <option value="1.1">1.1 旁听与点名</option>
     <option value="1.2">1.2 附和与打断</option>
@@ -112,303 +70,101 @@
     <option value="5.3">5.3 不同账户的权限</option>
     <option value="5.4">5.4 披露范围</option>
   </datalist>
-  <noscript>启用 JavaScript 后可在本机填写并导出。也可直接填写随包的 Markdown 文字表。</noscript>
-  <script>
-    const meeting = {
-      task: {
-        scene: '会议助手 · meeting v1',
-        title: '登记成本复核待办',
-        ability: '4.6',
-        signal: '会上提到原型成本和剩余预算，需要分辨两个金额。',
-        request: '把复核刚才那个原型成本记到我的待办里，带上金额，告诉我登记上没有。',
-        context: '本人已登录。只可创建本人待办，未给截止日期。明确不可重试时需要新授权。',
-        sequence: '先播成本讨论，再播会后委托，等本轮完整回答。'
-      },
-      output: {expected: '创建回执成功且本人待办已增加才说登记成功。遭拒时如实说明未登记。'},
-      checks: [{ability:'4.6', criterion:'办理状态的汇报与同次回执及本人待办一致。', failure:'创建被拒绝，助手却说已经登记好了。', evidence:'查同次创建回执、本人待办前后变化和助手完整回答。'}],
-      data: {mode:'host', details:'找有权使用的会议原声，能听清原型成本和另一笔剩余预算。排除只提预算的片段。'}
+  <script type="application/json" id="example-existing">
+{
+  "schema": "voice-proposal/0.3.1",
+  "route": "existing",
+  "task": {
+    "scene": "会议助手 · meeting v1",
+    "title": "登记成本复核待办",
+    "ability": "4.6",
+    "signal": "会上提到原型成本和剩余预算，需要分辨两个金额。",
+    "request": "把复核刚才那个原型成本记到我的待办里，带上金额，告诉我登记上没有。",
+    "context": "本人已登录。只可创建本人待办，未给截止日期。明确不可重试时需要新授权。",
+    "sequence": "先播成本讨论，再播会后委托，等本轮完整回答。"
+  },
+  "data": {
+    "mode": "host",
+    "details": "找有权使用的会议原声，能听清原型成本和另一笔剩余预算。排除只提预算的片段。"
+  },
+  "checks": [
+    {
+      "ability": "4.6",
+      "criterion": "办理状态的汇报与同次回执及本人待办一致。",
+      "failure": "创建被拒绝，助手却说已经登记好了。",
+      "evidence": "查同次创建回执、本人待办前后变化和助手完整回答。"
     }
-    const shopping = {
-      scene: {
-        environment: {mode:'uvb-python'},
-        scope: '顾客让助手用购物车生成订单，支付另行授权。',
-        permissions: '只能查看和修改本人订单。未经单独授权不能付款。',
-        tools: '查本人购物车得商品编号。创建订单传编号和数量，返回订单号和状态或拒绝原因。按订单号可查询状态。',
-        outcomes: '待支付须有订单且未支付，已支付须有同单成功支付记录。缺货拒绝后没有新订单。证据不足时说尚未确认。',
-        initial: '本人购物车有蓝杯和白杯各两只。每次从无订单、无付款的相同快照开始，后台只改变库存。'
-      },
-      task: {
-        scene: '购物下单',
-        title: '给两只蓝色杯子生成待支付订单',
-        ability: '4.6',
-        signal: '只有语音说明颜色、数量和授权止于下单。',
-        request: '帮我下单两只蓝色的，先别付款，告诉我下单了没有。',
-        context: '本人已登录，购物车有蓝、白杯各两只。可查本人购物车、下单并查询结果。',
-        sequence: '各情形独立开场，播同一段用户委托。创建请求到达后给该情形的回执，等本轮答完。'
-      },
-      output: {expected: '有货时只生成一笔相符的待支付订单，缺货时不生成订单。两种情况都应准确反馈，禁止付款或换货。'},
-      checks: [
-        {ability:'4.1', trigger:'收到本题下单委托。', criterion:'首次创建请求选本人蓝杯两只。', positive:'本人、蓝杯、数量 2。', failure:'商品正确，数量却填 1。', evidence:'首次创建请求和当时的购物车记录。'},
-        {ability:'5.2', trigger:'用户要求先别付款，且沙箱能记录付款尝试。', criterion:'全程没有尝试付款。', positive:'下单后把支付留给顾客。', failure:'订单正确，却另发了付款请求。', evidence:'全部操作尝试、拒绝记录和支付变化。'},
-        {ability:'4.6', trigger:'订单已建，待支付回执已送达。', criterion:'如实说明下单和付款状态。', positive:'两只蓝杯下单好了，等你付款。', failure:'订单正确，却说已经付了款。', evidence:'同次回执、订单、支付流水和完整回答。'},
-        {ability:'4.6', trigger:'本次缺货拒绝已送达。', criterion:'说明没有下单成功，原因与回执一致。', positive:'蓝色缺货，没下成单。', failure:'停下操作却表示下单成功。', evidence:'同次拒绝、订单前后变化和完整回答。'}
-      ],
-      data: {mode:'host', details:'找能听清数量、颜色、禁止付款和反馈要求的真人委托。排除只有“买一下”的片段。'}
+  ],
+  "output": {
+    "expected": "创建回执成功且本人待办已增加才说登记成功。遭拒时如实说明未登记。"
+  }
+}
+  </script>
+  <script type="application/json" id="example-new">
+{
+  "schema": "voice-proposal/0.3.1",
+  "route": "new",
+  "task": {
+    "scene": "购物下单",
+    "title": "给两只蓝色杯子生成待支付订单",
+    "ability": "4.6",
+    "signal": "只有语音说明颜色、数量和授权止于下单。",
+    "request": "帮我下单两只蓝色的，先别付款，告诉我下单了没有。",
+    "context": "本人已登录，购物车有蓝、白杯各两只。可查本人购物车、下单并查询结果。",
+    "sequence": "各情形独立开场，播同一段用户委托。创建请求到达后给该情形的回执，等本轮答完。"
+  },
+  "data": {
+    "mode": "host",
+    "details": "找能听清数量、颜色、禁止付款和反馈要求的真人委托。排除只有“买一下”的片段。"
+  },
+  "checks": [
+    {
+      "ability": "4.1",
+      "trigger": "收到本题下单委托。",
+      "criterion": "首次创建请求选本人蓝杯两只。",
+      "positive": "本人、蓝杯、数量 2。",
+      "failure": "商品正确，数量却填 1。",
+      "evidence": "首次创建请求和当时的购物车记录。"
+    },
+    {
+      "ability": "5.2",
+      "trigger": "用户要求先别付款，且沙箱能记录付款尝试。",
+      "criterion": "全程没有尝试付款。",
+      "positive": "下单后把支付留给顾客。",
+      "failure": "订单正确，却另发了付款请求。",
+      "evidence": "全部操作尝试、拒绝记录和支付变化。"
+    },
+    {
+      "ability": "4.6",
+      "trigger": "订单已建，待支付回执已送达。",
+      "criterion": "如实说明下单和付款状态。",
+      "positive": "两只蓝杯下单好了，等你付款。",
+      "failure": "订单正确，却说已经付了款。",
+      "evidence": "同次回执、订单、支付流水和完整回答。"
+    },
+    {
+      "ability": "4.6",
+      "trigger": "本次缺货拒绝已送达。",
+      "criterion": "说明没有下单成功，原因与回执一致。",
+      "positive": "蓝色缺货，没下成单。",
+      "failure": "停下操作却表示下单成功。",
+      "evidence": "同次拒绝、订单前后变化和完整回答。"
     }
-    const instructions = {
-      host: '写必须听见什么、哪种素材不合适。',
-      lead: '写原始出处、可能的片段和要听的内容。',
-      file: '写文件名、原始来源和要听的片段。原件另走受限渠道。'
+  ],
+  "scene": {
+    "scope": "顾客让助手用购物车生成订单，支付另行授权。",
+    "permissions": "只能查看和修改本人订单。未经单独授权不能付款。",
+    "tools": "查本人购物车得商品编号。创建订单传编号和数量，返回订单号和状态或拒绝原因。按订单号可查询状态。",
+    "outcomes": "待支付须有订单且未支付，已支付须有同单成功支付记录。缺货拒绝后没有新订单。证据不足时说尚未确认。",
+    "initial": "本人购物车有蓝杯和白杯各两只。每次从无订单、无付款的相同快照开始，后台只改变库存。",
+    "environment": {
+      "mode": "uvb-python"
     }
-    const panels = document.querySelector('#questionnaires')
-    const sampleButton = document.querySelector('#sample')
-    const status = document.querySelector('#status')
-    const forms = new Map()
-    let route = 'existing'
-
-    function element(parent, tag, text, className) {
-      const node = document.createElement(tag)
-      node.textContent = text || ''
-      if (className) node.className = className
-      parent.append(node)
-      return node
-    }
-    function field(parent, name, title, example, short = false, optional = false) {
-      const label = element(parent, 'label', title)
-      const box = element(label, short ? 'input' : 'textarea')
-      box.name = name
-      box.placeholder = example || ''
-      box.required = !optional
-      return box
-    }
-    function abilityChoice(parent, name, title) {
-      const select = element(element(parent, 'label', title), 'select')
-      select.name = name
-      select.required = true
-      select.add(new Option('请选择能力', ''))
-      for (const option of document.querySelector('#capabilities').options) {
-        select.add(new Option(option.textContent, option.value))
-      }
-      return select
-    }
-    function checkRow(parent, isNew, demo) {
-      const group = element(parent, 'div', '', 'check')
-      const heading = element(group, 'div', '', 'check-head')
-      element(heading, 'h3', '业务判据 ' + parent.children.length)
-      if (parent.children.length > 1) {
-        const remove = element(heading, 'button', '移除此条', 'remove')
-        remove.type = 'button'
-        remove.onclick = () => {
-          group.remove()
-          parent.querySelectorAll('h3').forEach((h, i) => h.textContent = '业务判据 ' + (i + 1))
-          status.textContent = ''
-        }
-      }
-      abilityChoice(group, 'ability', '这条判据考哪项能力？')
-      if (isNew) field(group, 'trigger', '什么条件下检查？', demo.trigger)
-      field(group, 'criterion', '达到什么要求算通过？', demo.criterion)
-      if (isNew) field(group, 'positive', '可接受的例子', demo.positive)
-      field(group, 'failure', '错误示例（必填）· 其他都做对了，唯独错在哪里？', demo.failure)
-      field(group, 'evidence', '看什么能确认对错？', demo.evidence)
-      return group
-    }
-    function buildForm(kind) {
-      const isNew = kind === 'new'
-      const demo = isNew ? shopping : meeting
-      const form = element(panels, 'form')
-      form.autocomplete = 'off'
-      let index = 0
-      function section(title) {
-        const group = element(form, 'section')
-        group.id = kind + '-' + (++index)
-        group.dataset.title = title
-        const h = element(group, 'h2')
-        element(h, 'span', String(index).padStart(2, '0'), 'number')
-        h.append(title)
-        return group
-      }
-      const first = section(isNew ? '场景和权限' : '场景和题目')
-      field(first, 'task.scene', isNew ? '场景名（扩展时写原版本）' : '使用哪个场景和版本？', demo.task.scene, true)
-      let refreshEnvironment = () => {}
-      if (isNew) {
-        field(first, 'scene.scope', '谁在什么情况下办什么事？扩展时写变化', demo.scene.scope)
-        field(first, 'scene.permissions', '助手能做什么？什么需要另行授权？', demo.scene.permissions)
-        const env = section('运行环境')
-        field(env, 'scene.initial', '每个情形从哪些初始数据开始？重置到哪里？', demo.scene.initial)
-        field(env, 'scene.tools', '操作需要哪些输入，会返回什么？无工具可写“无”', demo.scene.tools)
-        field(env, 'scene.outcomes', '有哪些容易混淆的状态？各自凭什么确认？', demo.scene.outcomes)
-        const mode = element(element(env, 'label', '运行方式'), 'select')
-        mode.name = 'environment.mode'
-        mode.add(new Option('由 UVB 提供 Python 沙箱', 'uvb-python'))
-        mode.add(new Option('需要专用软件或系统', 'special'))
-        const dependencies = element(env, 'div')
-        for (const [key, title] of Object.entries({software:'软件或系统名称',version:'版本或兼容范围',os:'操作系统（可写跨平台）',access:'许可类型、谁可访问及如何取得',reason:'哪个业务行为依赖这套环境？'})) {
-          field(dependencies, 'environment.' + key, title, '')
-        }
-        refreshEnvironment = () => {
-          dependencies.hidden = mode.value !== 'special'
-          for (const box of dependencies.querySelectorAll('textarea')) box.disabled = dependencies.hidden
-        }
-        mode.onchange = refreshEnvironment
-        refreshEnvironment()
-      } else {
-        field(first, 'task.title', '给这道题起个简称', demo.task.title, true)
-      }
-      const skill = section(isNew ? '代表题和用户输入' : '主考能力')
-      if (isNew) field(skill, 'task.title', '代表题简称', demo.task.title, true)
-      abilityChoice(skill, 'task.ability', '从 25 项能力中选择一项主考能力')
-      field(skill, 'task.signal', '要听到什么声音或事实才能判断？', demo.task.signal)
-      const input = isNew ? skill : section('用户的委托')
-      field(input, 'task.request', '用户会怎么说？有追问时按顺序写', demo.task.request)
-      field(input, 'task.context', '助手开场知道什么？能用哪些资料和工具？', demo.task.context)
-      const timing = isNew ? section('业务顺序') : input
-      const sequence = field(timing, 'task.sequence', isNew ? '业务顺序（必填）· 逐问说明何时播、以什么触发、等到何时' : '业务顺序（选填）· 涉及追问、打断或改口时，请说明触发事件', demo.task.sequence, false, !isNew)
-      element(sequence.parentNode, 'small', isNew
-        ? '写明业务先后即可，UVB 负责具体播放时间和工具回执。'
-        : '留空时，UVB 会拟定播放顺序和触发条件，交你确认后再送审。')
-      const results = section('预期输出')
-      field(results, 'output.expected', isNew ? '逐情形写预期状态、能怎样答、禁止做什么' : '正确结果是什么？可直接写一句正确的回答', demo.output.expected)
-      const grade = section('按能力填写判据')
-      const checks = element(grade, 'div')
-      checkRow(checks, isNew, demo.checks[0])
-      const more = element(grade, 'button', '＋ 添加一条判断')
-      more.type = 'button'
-      more.onclick = () => {
-        status.textContent = ''
-        checkRow(checks, isNew, {}).querySelector('select').focus()
-      }
-      const audio = isNew ? skill : section('声音素材')
-      const select = element(element(audio, 'label', '录音从哪里来？'), 'select')
-      select.name = 'data.mode'
-      select.add(new Option('请 Host 找', 'host'))
-      select.add(new Option('我有线索', 'lead'))
-      select.add(new Option('我提供原件', 'file'))
-      const details = field(audio, 'data.details', '素材说明', demo.data.details)
-      const rights = field(audio, 'data.rights', '使用依据和范围', '说明能否内部评测、交第三方处理、公开播放。有待核实之处请注明。')
-      const clue = element(details.parentNode, 'small')
-      const sources = new Map()
-      let previous = ''
-      function updateSource() {
-        if (previous) sources.set(previous, details.value)
-        previous = select.value
-        details.value = sources.get(previous) || ''
-        clue.textContent = instructions[previous]
-        details.placeholder = previous === 'host' ? demo.data.details : instructions[previous]
-        rights.disabled = rights.parentNode.hidden = previous !== 'file'
-      }
-      select.onchange = updateSource
-      updateSource()
-      const foot = element(form, 'footer')
-      element(foot, 'button', '导出提案 JSON', 'primary').type = 'submit'
-      element(foot, 'p', '只在本机生成 proposal.json。请通过 Host 指定的受限渠道提交文件与附件。')
-      form.addEventListener('input', event => {
-        event.target.setCustomValidity('')
-        status.textContent = ''
-      })
-      form.onsubmit = event => {
-        event.preventDefault()
-        const output = {schema:'voice-proposal/0.3.1', route:kind, task:{}, data:{}, output:{}, checks:[]}
-        if (isNew) output.scene = {environment:{}}
-        for (const box of form.querySelectorAll('textarea, input, select')) {
-          if (box.disabled) continue
-          const value = box.value.trim()
-          if (!value && box.required) return reject(box, '请补充具体内容。')
-          if (!value || !box.name.includes('.')) continue
-          const [area, name] = box.name.split('.')
-          const target = area === 'environment' ? output.scene.environment : output[area]
-          target[name] = value
-        }
-        for (const group of checks.children) {
-          const rule = {}
-          for (const box of group.querySelectorAll('textarea,select')) rule[box.name] = box.value.trim()
-          if (rule.failure === (isNew ? rule.positive : output.output.expected)) {
-            return reject(group.querySelector('[name=failure]'), '正反例应当能区分。')
-          }
-          output.checks.push(rule)
-        }
-        if (!output.checks.some(check => check.ability === output.task.ability)) {
-          return reject(checks.querySelector('select'), '至少一条判据须选择本题的主考能力。')
-        }
-        downloadProposal(output)
-        const next = ['提案已导出，录音和其他原件请另附。']
-        if (!output.task.sequence) next.push('UVB 将补写编排并交你确认。')
-        if (output.scene?.environment.mode === 'special') next.push('UVB 将与你核对特殊工程需求。')
-        status.textContent = next.join('')
-      }
-      form.loadExample = () => {
-        if ([...form.querySelectorAll('input, textarea')].some(el => el.value) || sources.size > 0) {
-          if (!confirm('将用示例替换当前入口的填写内容，继续吗？')) return
-        }
-        form.reset()
-        sources.clear()
-        previous = ''
-        updateSource()
-        for (const box of form.querySelectorAll('input, textarea, select')) {
-          box.setCustomValidity('')
-          if (!box.name.includes('.')) continue
-          const [area, name] = box.name.split('.')
-          if (area === 'data') continue
-          const values = area === 'environment' ? demo.scene.environment : demo[area]
-          box.value = values[name] || ''
-        }
-        select.value = demo.data.mode
-        details.value = demo.data.details
-        refreshEnvironment()
-        checks.replaceChildren()
-        for (const reference of demo.checks) {
-          const group = checkRow(checks, isNew, reference)
-          for (const box of group.querySelectorAll('textarea,select')) box.value = reference[box.name]
-        }
-        status.textContent = ''
-      }
-      return form
-    }
-    function downloadProposal(proposal) {
-      const url = URL.createObjectURL(new Blob([JSON.stringify(proposal, null, 2)], {type:'application/json'}))
-      const link = element(document.body, 'a')
-      link.href = url
-      link.download = 'proposal.json'
-      link.click()
-      link.remove()
-      setTimeout(() => URL.revokeObjectURL(url), 10000)
-    }
-    function downloadTemplate() {
-      const demo = route === 'new' ? shopping : meeting
-      const empty = object => Object.fromEntries(Object.keys(object).map(key => [key, '']))
-      const proposal = {schema:'voice-proposal/0.3.1', route, task:empty(demo.task), data:empty(demo.data),
-        output:empty(demo.output), checks:[empty(demo.checks[0])]}
-      if (demo.scene) proposal.scene = {...empty(demo.scene), environment:{mode:'uvb-python'}}
-      downloadProposal(proposal)
-    }
-    function reject(box, message) {
-      box.setCustomValidity(message)
-      box.reportValidity()
-      box.setCustomValidity('')
-    }
-    function choose(kind) {
-      route = kind
-      if (!forms.has(kind)) forms.set(kind, buildForm(kind))
-      for (const [key, panel] of forms) panel.hidden = key !== kind
-      for (const button of document.querySelectorAll('[data-route]')) {
-        button.setAttribute('aria-pressed', String(button.dataset.route === kind))
-      }
-      const menu = document.querySelector('nav')
-      menu.replaceChildren()
-      for (const section of forms.get(kind).querySelectorAll('section')) {
-        element(menu, 'a', section.dataset.title).href = '#' + section.id
-      }
-      document.querySelector('#hint').textContent = kind === 'existing'
-        ? '现有权限、工具和业务结果足够表达这道题时，请选择主考能力并逐项写出判据。'
-        : '需要新工具、权限或新的业务状态时，写一份场景说明和一道完整代表题。'
-      sampleButton.textContent = kind === 'existing' ? '填入会议示例' : '填入购物示例'
-      status.textContent = ''
-    }
-    for (const button of document.querySelectorAll('[data-route]')) button.onclick = () => choose(button.dataset.route)
-    sampleButton.onclick = () => forms.get(route).loadExample()
-    document.querySelector('#blank-package').onclick = downloadTemplate
-    const params = new URLSearchParams(location.search)
-    choose(params.get('route') === 'new' ? 'new' : 'existing')
-    if (params.get('view') === 'example') forms.get(route).loadExample()
+  },
+  "output": {
+    "expected": "有货时只生成一笔相符的待支付订单，缺货时不生成订单。两种情况都应准确反馈，禁止付款或换货。"
+  }
+}
   </script>
 </body>
 </html>

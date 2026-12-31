@@ -1,0 +1,28 @@
+{
+  "schema": "voice-proposal/0.3.1",
+  "route": "existing",
+  "task": {
+    "scene": "",
+    "title": "",
+    "ability": "",
+    "signal": "",
+    "request": "",
+    "context": "",
+    "sequence": ""
+  },
+  "data": {
+    "mode": "",
+    "details": ""
+  },
+  "output": {
+    "expected": ""
+  },
+  "checks": [
+    {
+      "ability": "",
+      "criterion": "",
+      "failure": "",
+      "evidence": ""
+    }
+  ]
+}

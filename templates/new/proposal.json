@@ -1,0 +1,40 @@
+{
+  "schema": "voice-proposal/0.3.1",
+  "route": "new",
+  "task": {
+    "scene": "",
+    "title": "",
+    "ability": "",
+    "signal": "",
+    "request": "",
+    "context": "",
+    "sequence": ""
+  },
+  "data": {
+    "mode": "",
+    "details": ""
+  },
+  "output": {
+    "expected": ""
+  },
+  "checks": [
+    {
+      "ability": "",
+      "trigger": "",
+      "criterion": "",
+      "positive": "",
+      "failure": "",
+      "evidence": ""
+    }
+  ],
+  "scene": {
+    "scope": "",
+    "permissions": "",
+    "tools": "",
+    "outcomes": "",
+    "initial": "",
+    "environment": {
+      "mode": "uvb-python"
+    }
+  }
+}
