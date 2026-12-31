@@ -75,8 +75,9 @@ function formValues(container) {
 }
 
 function download(proposal, filename = 'proposal.json') {
-  const contents = JSON.stringify(proposal, null, 2) + '\n'
-  const url = URL.createObjectURL(new Blob([contents], {type: 'application/json'}))
+  const contents = proposal instanceof Blob ? proposal :
+    new Blob([JSON.stringify(proposal, null, 2) + '\n'], {type: 'application/json'})
+  const url = URL.createObjectURL(contents)
   const link = document.createElement('a')
   link.href = url
   link.download = filename
@@ -127,6 +128,7 @@ function buildForm(kind, draft = {}) {
   const example = examples[kind]
   const form = add(sections, 'form', '', 'proposal-form')
   form.hidden = true
+  form.noValidate = true
   form.autocomplete = 'off'
   const state = {form, dirty: false}
   const groups = []
@@ -142,14 +144,12 @@ function buildForm(kind, draft = {}) {
   }
   state.groups = groups
 
-  const task = group('task', '用户想办什么事？', '把任务写成一句委托。只写助手有权知道的信息。标注“选填”的内容可以跳过。')
+  const task = group('task', 'Task · 考什么', '选一个主考，写出必须听见的信息。标注“选填”的可跳过。')
   const fieldPair = add(task, 'div', '', 'field-pair')
   const sceneName = field(fieldPair, 'task.scene', isNew ? '场景名与原版本（如扩展）' : '沿用哪个场景与版本？', {type: 'input', placeholder: example.task.scene})
   field(fieldPair, 'task.title', isNew ? '代表题简称' : '题目简称', {type: 'input', placeholder: example.task.title})
   const primary = abilityField(task, 'task.ability', '你最想考哪项能力？')
   field(task, 'task.signal', '必须听到的关键声音、事实或时机', {placeholder: example.task.signal})
-  field(task, 'task.request', '用户会怎么说？', {hint: '有追问时按轮次写原话。', placeholder: example.task.request})
-  field(task, 'task.context', '助手开场知道什么？', {hint: '写可见的身份、资料、规则和工具。', placeholder: example.task.context})
 
   let refreshEnvironment = () => {}
   if (isNew) {
@@ -175,7 +175,7 @@ function buildForm(kind, draft = {}) {
     mode.addEventListener('change', refreshEnvironment)
   }
 
-  const audio = group('audio', '提供什么录音？', '任选一种来源。我们负责制作提问音频和安排具体播放时间。')
+  const audio = group('audio', 'Data · 听什么', '任选一种来源。Host 补提问音轨和具体播放时间。')
   const source = field(audio, 'data.mode', '录音从哪里来？', {
     type: 'select', options: [['', '请选择素材来源'], ['host', '请 UVB 找录音'], ['lead', '提供素材线索'], ['file', '提供音频原件']]
   })
@@ -196,12 +196,15 @@ function buildForm(kind, draft = {}) {
     placeholder: example.task.sequence, optional: !isNew
   })
 
-  const output = group('output', '什么结果算完成？')
+  const input = group('input', 'Input · 助手能知道什么')
+  field(input, 'task.request', '用户会怎么说？', {hint: '有追问时按轮次写原话。', placeholder: example.task.request})
+  field(input, 'task.context', '助手开场知道什么？', {hint: '写可见的身份、资料、规则和工具。', placeholder: example.task.context})
+  const output = group('output', 'Output · 什么结果算完成')
   const expected = field(output, 'output.expected', '按情形写正确结果', {
     hint: '写业务终态、可接受的答复和禁止动作。',
     placeholder: example.output.expected
   })
-  const metrics = group('metrics', '如何判断对错？')
+  const metrics = group('metrics', 'Rubrics · 如何逐项判断')
   add(metrics, 'p', isNew
     ? '每条判据给出适用条件和正反例。逐情形核对预期输出中的独立要求是否都有判据。'
     : '每条判据单独核一个行为。正例写在上面的预期输出中，再逐条写单项错误例和证据。', 'section-intro check-intro')
@@ -209,12 +212,56 @@ function buildForm(kind, draft = {}) {
   const more = add(metrics, 'button', '＋ 继续添加一条判据')
   more.type = 'button'
   const foot = group('export', '检查并导出')
-  const preview = add(foot, 'dl', '', 'preview')
   const missing = add(foot, 'p', '', 'remaining')
   add(foot, 'button', '导出 proposal.json ↓', 'btn primary').type = 'submit'
+  const attach = add(foot, 'fieldset', '', 'audio-bundle')
+  add(attach, 'legend', '另附获准分享的音频（选填）')
+  add(attach, 'p', '把文件名写入素材说明。ZIP 包含 proposal.json 和 audio/ 原件，仍须交邀请方。', 'note')
+  const attachmentLabel = add(attach, 'label', '选择 WAV、MP3、M4A、OGG、FLAC、AAC 或 WebM')
+  const attachment = add(attachmentLabel, 'input')
+  attachment.type = 'file'
+  attachment.accept = '.wav,.mp3,.m4a,.ogg,.flac,.aac,.webm'
+  attachment.multiple = true
+  const zip = add(attach, 'button', '检查并下载附音频 ZIP')
+  zip.type = 'button'
+  const simulation = add(foot, 'button', '模拟导入 Pipeline')
+  simulation.type = 'button'
+  const simulationResult = add(foot, 'div', '', 'simulation-result')
+  simulationResult.setAttribute('aria-live', 'polite')
   add(foot, 'p', '导出只会下载文件。还需要私下发给 UVB。','note')
   const exportStatus = add(foot, 'p', '', 'feedback')
   exportStatus.setAttribute('role', 'status')
+  let step = 0
+  function showStep(index, focus = false) {
+    step = index
+    for (const [number,[id]] of groups.entries()) {
+      form.querySelector('#'+id).hidden = number !== step
+    }
+    if (route === kind) {
+      for (const [number,link] of Array.from(formNav.querySelectorAll('a')).entries()) {
+        if (number === step) link.setAttribute('aria-current','step')
+        else link.removeAttribute('aria-current')
+      }
+    }
+    if (focus) {
+      const heading = form.querySelector('#'+groups[step][0]+' h2')
+      heading.tabIndex = -1
+      heading.focus()
+    }
+  }
+  for (const [index,[id]] of groups.entries()) {
+    const bar = add(form.querySelector('#'+id), 'div', '', 'wizard-actions')
+    if (index > 0) {
+      const previous = add(bar, 'button', '上一步')
+      previous.type = 'button'
+      previous.onclick = () => showStep(index-1,true)
+    }
+    if (index < groups.length-1) {
+      const next = add(bar, 'button', '下一步 →', 'btn primary')
+      next.type = 'button'
+      next.onclick = () => showStep(index+1,true)
+    }
+  }
 
   function serialize() {
     const {task, data, scene, output} = formValues(form)
@@ -231,19 +278,29 @@ function buildForm(kind, draft = {}) {
         const group=form.querySelector(link.hash)
         if (group) link.classList.toggle('ready',group===foot?incomplete.length===0:unresolved(group).length===0)
       }
+      const preview = document.querySelector('#live-preview')
+      preview.replaceChildren()
+      const label = {file:'音频原件', host:'请 Host 选材', lead:'素材线索'}
+      const rows = [
+        ['task', [data.task.title,data.task.ability].filter(Boolean).join(' · ')],
+        ['data', [label[data.data.mode],data.data.details,data.task.sequence].filter(Boolean).join('\n')],
+        ['input', [data.task.request,data.task.context].filter(Boolean).join('\n')],
+        ['output', data.output.expected],
+        ['rubrics', data.checks.filter(c=>c.criterion).map(c=>(c.ability||'待选能力')+' · '+c.criterion).join('\n')]
+      ]
+      for (const [key,value] of rows) {
+        const item = add(preview,'div')
+        add(item,'dt',key)
+        add(item,'dd',value||'待填写')
+      }
     }
-    preview.replaceChildren()
-    const rows=[['任务',data.task.title],['委托',data.task.request],['预期结果',data.output.expected],
-      ['核验规则',data.checks.map((c,i)=>(i+1)+'. '+(c.ability||'待选能力')+'　'+(c.criterion||'待填写')).join('\n')],
-      ['交件清单',source.value==='file'?'proposal.json 和获准分享的录音原件':'proposal.json']]
-    for(const [key,value] of rows) {
-      add(preview,'dt',key)
-      add(preview,'dd',value||'待填写')
-    }
+    attach.hidden = source.value !== 'file'
     missing.textContent=incomplete.length?'还有 '+incomplete.length+' 个必填项未完成。':'必填项已填。请检查上面的任务和判据。'
   }
   state.serialize=serialize
   state.refresh=refresh
+  state.showStep=showStep
+  state.showCurrent=()=>showStep(step)
   function edited() {
     state.dirty = true
     setStatus(loadStatus, '')
@@ -271,14 +328,16 @@ function buildForm(kind, draft = {}) {
   refreshSource()
   refreshEnvironment()
   for (const rule of draft.checks || [{}]) makeCheck(checks, kind, rule, example.checks[0], edited)
+  showStep(0)
 
   primary.addEventListener('change',()=>{
     const first=checks.querySelector('select')
     if (!first.value && primary.value) { first.value=primary.value;first.onchange();refresh() }
   })
-  form.addEventListener('submit', event => {
-    event.preventDefault()
+  function verified() {
     const fail = (control, message) => {
+      const section = control.closest('.form-section')
+      showStep(groups.findIndex(([id])=>section.id===id))
       control.setCustomValidity(message)
       control.reportValidity()
       setStatus(exportStatus, message, true)
@@ -296,10 +355,52 @@ function buildForm(kind, draft = {}) {
     if (!rules.some(rule => rule.ability === task.ability)) {
       return fail(checks.querySelector('select'), '至少一条判据要对应主考能力。')
     }
+    return proposal
+  }
+  form.addEventListener('submit', event => {
+    event.preventDefault()
+    const proposal = verified()
+    if (!proposal) return
     download(proposal)
     state.dirty = false
     setStatus(exportStatus, '已生成 proposal.json。请从下载列表取出文件，按下方说明交件。')
   })
+  zip.onclick = async () => {
+    const proposal = verified()
+    if (!proposal) return
+    const files = Array.from(attachment.files)
+    const names = files.map(file=>file.name.toLowerCase())
+    if (!files.length || names.some(name=>!/^([^/\\:]+)\.(wav|mp3|m4a|ogg|flac|aac|webm)$/.test(name)) || new Set(names).size !== names.length) {
+      setStatus(exportStatus,'请选择有授权、文件名互不重复的支持音频。',true)
+      return
+    }
+    zip.disabled = true
+    try {
+      const prepared = await Promise.all(files.map(async file=>['audio/'+file.name,new Uint8Array(await file.arrayBuffer())]))
+      prepared.unshift(['proposal.json',new TextEncoder().encode(JSON.stringify(proposal,null,2)+'\n')])
+      download(proposalZip(prepared),'proposal-bundle.zip')
+      state.dirty=false
+      setStatus(exportStatus,'已下载 proposal-bundle.zip，请经受限渠道交件。')
+    } catch {
+      setStatus(exportStatus,'ZIP 生成失败。可先导出 JSON，把原件另附。',true)
+    } finally {
+      zip.disabled = false
+    }
+  }
+  simulation.onclick = () => {
+    const proposal = verified()
+    if (!proposal) return
+    simulationResult.replaceChildren()
+    add(simulationResult,'strong','本机模拟 · 无上传、无派发')
+    const steps = add(simulationResult,'ol')
+    for (const description of [
+      'Gate 0 · 表单结构检查通过，素材授权和题意等待 Host 复核。',
+      'P1 · 公开投影包括助手口径、可见资料和授权音轨。业务顺序会编入播放时间轴。',
+      'P2 · 运行投影保留初态、分支、工具与回执。'+(proposal.route==='new'?'先核新场景适配。':'绑定既有场景版本。'),
+      'P3 · 私有投影保留预期结果与 '+proposal.checks.length+' 条作者判据，核验后再审签。',
+      '模拟状态 · PENDING_AUTHORING。实际收件等 Host 确认。'
+    ]) add(steps,'li',description)
+  }
   return state
 }
 
@@ -352,7 +453,13 @@ function selectRoute(kind) {
   document.querySelector('#example-file').href = 'examples/' + kind + '.json'
   document.querySelector('#instructions').href = 'templates/' + kind + '/README.md'
   formNav.replaceChildren()
-  for (const [id, title] of forms.get(kind).groups) add(formNav, 'a', title).href = '#' + id
+  const current = forms.get(kind)
+  for (const [index,[id,title]] of current.groups.entries()) {
+    const link = add(formNav,'a',title)
+    link.href = '#'+id
+    link.onclick = event => { event.preventDefault(); current.showStep(index,true) }
+  }
+  current.showCurrent()
   forms.get(kind).refresh()
   setStatus(loadStatus, '')
 }

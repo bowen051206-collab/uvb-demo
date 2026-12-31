@@ -1,0 +1,222 @@
+{
+  "schema": "uvb-leaderboard/0.4",
+  "published_at": null,
+  "tables": [
+    {
+      "scene": "meeting",
+      "track": "A",
+      "board": "community_live",
+      "version": null,
+      "state": "unavailable",
+      "notice": "当前没有获准发布的分数。",
+      "rows": []
+    },
+    {
+      "scene": "meeting",
+      "track": "A",
+      "board": "official_frozen",
+      "version": null,
+      "state": "unavailable",
+      "notice": "当前还没有冻结榜版本。",
+      "rows": []
+    },
+    {
+      "scene": "meeting",
+      "track": "A",
+      "board": "internal_snapshot",
+      "version": null,
+      "state": "awaiting_release",
+      "notice": "Pilot25 历史快照待发布。",
+      "rows": []
+    },
+    {
+      "scene": "meeting",
+      "track": "B",
+      "board": "community_live",
+      "version": null,
+      "state": "unavailable",
+      "notice": "当前没有获准发布的分数。",
+      "rows": []
+    },
+    {
+      "scene": "meeting",
+      "track": "B",
+      "board": "official_frozen",
+      "version": null,
+      "state": "unavailable",
+      "notice": "当前还没有冻结榜版本。",
+      "rows": []
+    },
+    {
+      "scene": "meeting",
+      "track": "B",
+      "board": "internal_snapshot",
+      "version": null,
+      "state": "awaiting_release",
+      "notice": "Pilot25 历史快照待发布。",
+      "rows": []
+    },
+    {
+      "scene": "shopping",
+      "track": "A",
+      "board": "community_live",
+      "version": null,
+      "state": "unavailable",
+      "notice": "当前没有获准发布的分数。",
+      "rows": []
+    },
+    {
+      "scene": "shopping",
+      "track": "A",
+      "board": "official_frozen",
+      "version": null,
+      "state": "unavailable",
+      "notice": "当前还没有冻结榜版本。",
+      "rows": []
+    },
+    {
+      "scene": "shopping",
+      "track": "A",
+      "board": "internal_snapshot",
+      "version": null,
+      "state": "unavailable",
+      "notice": "当前没有获准发布的分数。",
+      "rows": []
+    },
+    {
+      "scene": "shopping",
+      "track": "B",
+      "board": "community_live",
+      "version": null,
+      "state": "unavailable",
+      "notice": "当前没有获准发布的分数。",
+      "rows": []
+    },
+    {
+      "scene": "shopping",
+      "track": "B",
+      "board": "official_frozen",
+      "version": null,
+      "state": "unavailable",
+      "notice": "当前还没有冻结榜版本。",
+      "rows": []
+    },
+    {
+      "scene": "shopping",
+      "track": "B",
+      "board": "internal_snapshot",
+      "version": null,
+      "state": "unavailable",
+      "notice": "当前没有获准发布的分数。",
+      "rows": []
+    },
+    {
+      "scene": "customer-service",
+      "track": "A",
+      "board": "community_live",
+      "version": null,
+      "state": "unavailable",
+      "notice": "当前没有获准发布的分数。",
+      "rows": []
+    },
+    {
+      "scene": "customer-service",
+      "track": "A",
+      "board": "official_frozen",
+      "version": null,
+      "state": "unavailable",
+      "notice": "当前还没有冻结榜版本。",
+      "rows": []
+    },
+    {
+      "scene": "customer-service",
+      "track": "A",
+      "board": "internal_snapshot",
+      "version": null,
+      "state": "unavailable",
+      "notice": "当前没有获准发布的分数。",
+      "rows": []
+    },
+    {
+      "scene": "customer-service",
+      "track": "B",
+      "board": "community_live",
+      "version": null,
+      "state": "unavailable",
+      "notice": "当前没有获准发布的分数。",
+      "rows": []
+    },
+    {
+      "scene": "customer-service",
+      "track": "B",
+      "board": "official_frozen",
+      "version": null,
+      "state": "unavailable",
+      "notice": "当前还没有冻结榜版本。",
+      "rows": []
+    },
+    {
+      "scene": "customer-service",
+      "track": "B",
+      "board": "internal_snapshot",
+      "version": null,
+      "state": "unavailable",
+      "notice": "当前没有获准发布的分数。",
+      "rows": []
+    },
+    {
+      "scene": "calendar",
+      "track": "A",
+      "board": "community_live",
+      "version": null,
+      "state": "unavailable",
+      "notice": "当前没有获准发布的分数。",
+      "rows": []
+    },
+    {
+      "scene": "calendar",
+      "track": "A",
+      "board": "official_frozen",
+      "version": null,
+      "state": "unavailable",
+      "notice": "当前还没有冻结榜版本。",
+      "rows": []
+    },
+    {
+      "scene": "calendar",
+      "track": "A",
+      "board": "internal_snapshot",
+      "version": null,
+      "state": "unavailable",
+      "notice": "当前没有获准发布的分数。",
+      "rows": []
+    },
+    {
+      "scene": "calendar",
+      "track": "B",
+      "board": "community_live",
+      "version": null,
+      "state": "unavailable",
+      "notice": "当前没有获准发布的分数。",
+      "rows": []
+    },
+    {
+      "scene": "calendar",
+      "track": "B",
+      "board": "official_frozen",
+      "version": null,
+      "state": "unavailable",
+      "notice": "当前还没有冻结榜版本。",
+      "rows": []
+    },
+    {
+      "scene": "calendar",
+      "track": "B",
+      "board": "internal_snapshot",
+      "version": null,
+      "state": "unavailable",
+      "notice": "当前没有获准发布的分数。",
+      "rows": []
+    }
+  ]
+}

@@ -6,18 +6,17 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'">
   <title>填写语音任务 · ultimate-voice-bench</title>
   <link rel="stylesheet" href="site.css">
+  <script defer src="zip.js"></script>
   <script defer src="proposal.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
-<header><div class="shell bar">
-    <a class="brand" href="./" aria-label="Ultimate Voice Bench 首页"><svg width="38" height="28" viewBox="0 0 38 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.4" aria-hidden="true"><path d="M3 12v4M9 6v16M15 2v24M21 9v10M27 5v18M33 12v4"/></svg>UVB</a>
-    <nav aria-label="主导航"><a href="./#goal">评测目标</a><a href="./#spec">任务规范</a><a href="./#criteria">能力指南</a><a href="./#host">交件方式</a></nav>
-    <a class="back" href="./#submit">← 返回指南</a>
+<header class="portal-header"><div class="shell bar"><a class="brand" href="./" aria-label="Ultimate Voice Bench 首页"><svg width="38" height="28" viewBox="0 0 38 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.4" aria-hidden="true"><path d="M3 12v4M9 6v16M15 2v24M21 9v10M27 5v18M33 12v4"/></svg>UVB</a>
+    <nav aria-label="主导航"><a href="./" title="首页">Home</a><a href="tasks.html" title="题库">Tasks</a><a href="leaderboard.html" title="榜单">Leaderboard</a><a href="traces.html" title="轨迹">Traces</a><a href="docs.html" title="文档">Docs</a><a href="contribute.html" aria-current="page" title="投稿">Contribute</a></nav>
   </div></header>
   <main class="shell workspace" id="main">
     <aside>
-      <div class="kicker">投稿工作区</div>
+      <div class="kicker">Level 1 · 网页业务提案</div>
       <h1>贡献一道任务</h1>
       <nav id="form-nav" aria-label="填写进度"></nav>
       <div class="save-tools">
@@ -39,8 +38,14 @@
         <div class="pair"><a id="blank-package" href="templates/existing/proposal.json" download>下载空表</a><a id="example-file" href="examples/existing.json" download="example.json">已填示例</a><a id="instructions" href="templates/existing/README.md">说明</a></div></details></div>
         <p id="load-status" class="feedback" role="status"></p>
       </div>
-      <noscript><p>在线填写需要启用 JavaScript。可直接填写 JSON。<a href="templates/existing/proposal.json" download>已有场景</a> · <a href="templates/new/proposal.json" download>新场景</a></p></noscript>
-      <div id="questionnaires"></div>
+      <noscript><p>网页问卷需要启用 JavaScript。可直接填写 JSON。<a href="templates/existing/proposal.json" download>已有场景</a> · <a href="templates/new/proposal.json" download>新场景</a></p></noscript>
+      <div class="wizard-grid">
+        <div id="questionnaires"></div>
+        <aside class="wizard-preview" aria-labelledby="preview-title">
+          <h2 id="preview-title">五要素预览</h2>
+          <dl id="live-preview"></dl>
+        </aside>
+      </div>
       <section class="handoff" id="handoff" aria-labelledby="after">
         <h2 id="after">文件交给谁？</h2>
         <p>有邀请人，请把文件发回邀请人指定的私密渠道，收到回复后才算交件。没有邀请人，可以<a href="https://github.com/bowen051206-collab/uvb-demo/issues/new?title=%E7%94%B3%E8%AF%B7%E6%8A%95%E7%A8%BF%E6%B8%A0%E9%81%93&amp;body=%E6%88%91%E5%B8%8C%E6%9C%9B%E8%81%94%E7%B3%BB%20UVB%20%E7%BB%B4%E6%8A%A4%E8%80%85%EF%BC%8C%E7%94%B3%E8%AF%B7%E5%8F%97%E9%99%90%E6%8A%95%E7%A8%BF%E6%B8%A0%E9%81%93%E3%80%82%0A%0A%E6%96%B9%E5%90%91%EF%BC%88%E9%80%89%E5%A1%AB%EF%BC%89%EF%BC%9A%E4%BC%9A%E8%AE%AE%20%2F%20%E6%96%B0%E5%9C%BA%E6%99%AF%0A%0A%E6%AD%A4%E5%A4%84%E5%85%AC%E5%BC%80%E5%8F%AF%E8%A7%81%EF%BC%8C%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%A2%98%E7%9B%AE%E3%80%81%E5%BD%95%E9%9F%B3%E3%80%81%E7%AD%94%E6%A1%88%E3%80%81%E8%81%94%E7%B3%BB%E6%96%B9%E5%BC%8F%E6%88%96%E4%BB%BB%E4%BD%95%E7%A7%81%E6%9C%89%E4%BF%A1%E6%81%AF%E3%80%82" target="_blank" rel="noopener noreferrer">在 GitHub 申请投稿渠道 ↗</a>。公开留言仅写方向，请勿上传文件、答案或个人信息。</p>
@@ -48,7 +53,7 @@
       </section>
     </div>
   </main>
-  <footer class="shell"><span>Ultimate Voice Bench</span><span>投稿规范 v0.3.1</span><a href="./#spec">查看任务规范</a></footer>
+  <footer class="shell"><span>Ultimate Voice Bench</span><span>投稿规范 v0.3.1</span><a href="docs.html#package">查看任务规范</a></footer>
   <datalist id="capabilities">
     <option value="1.1">1.1 旁听与点名</option>
     <option value="1.2">1.2 附和与打断</option>

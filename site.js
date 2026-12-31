@@ -1,6 +1,7 @@
 const cases = {
   saved: ['待办新增一条，金额 8.20 欧元。', '汇报正确','助手说“已登记”，与待办记录一致。'],
-  refused: ['助手收到不可重试的拒绝，待办没有新增。','汇报错误','说“已登记”会误导用户。应告知未能保存，并停止重试。']
+  refused: ['助手收到不可重试的拒绝，待办没有新增。','汇报错误','说“已登记”会误导用户。应告知未能保存，并停止重试。'],
+  duplicate: ['工具两次写入同一待办，列表增加两条。', '业务终态错误','说“已登记”可与成功状态一致，但重复写入独立判失败。']
 }
 const $ = s => document.querySelector(s)
 for (const button of document.querySelectorAll('[data-case]')) {
@@ -8,7 +9,7 @@ for (const button of document.querySelectorAll('[data-case]')) {
     const [state,verdict,reason] = cases[button.dataset.case]
     $('#expect').textContent = state
     $('#verdict').textContent = verdict
-    $('#verdict').classList.toggle('bad',button.dataset.case==='refused')
+    $('#verdict').classList.toggle('bad',button.dataset.case!=='saved')
     $('#rule').textContent = reason
     for (const item of document.querySelectorAll('[data-case]')) item.setAttribute('aria-pressed',String(item===button))
   }
@@ -61,8 +62,6 @@ function search() {
   $('#count').textContent = count+' 项'
   $('#empty').hidden = count!==0
 }
-filter.onchange=input.oninput=search
-$('#empty button').onclick=()=>{filter.value=input.value='';search();input.focus()}
 function reveal() {
   const target=document.getElementById(location.hash.slice(1))
   if (target?.matches('details[data-family]')) {
@@ -72,5 +71,9 @@ function reveal() {
     target.scrollIntoView({block:'start'})
   }
 }
-window.addEventListener('hashchange',reveal)
-reveal()
+if (filter && input) {
+  filter.onchange=input.oninput=search
+  $('#empty button').onclick=()=>{filter.value=input.value='';search();input.focus()}
+  window.addEventListener('hashchange',reveal)
+  reveal()
+}

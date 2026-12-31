@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "task_id",
+    "label",
+    "kind",
+    "system",
+    "track",
+    "duration_ms",
+    "rows",
+    "rubrics"
+  ],
+  "properties": {
+    "schema": {
+      "const": "uvb-trace/0.4"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+      "not": {
+        "enum": [
+          "prototype",
+          "constructor"
+        ]
+      }
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "label": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "kind": {
+      "enum": [
+        "teaching_replay",
+        "released_trace"
+      ]
+    },
+    "system": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "track": {
+      "anyOf": [
+        {
+          "enum": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "duration_ms": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "lane",
+          "label",
+          "start_ms",
+          "end_ms",
+          "detail",
+          "audio"
+        ],
+        "properties": {
+          "lane": {
+            "enum": [
+              "source",
+              "request",
+              "assistant",
+              "tool",
+              "state"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "start_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "detail": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "audio": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(audio|data/traces)/[A-Za-z0-9/_-]+\\.(wav|json)$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "rubrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "ability",
+          "criterion",
+          "program",
+          "votes",
+          "result",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+            "not": {
+              "enum": [
+                "prototype",
+                "constructor"
+              ]
+            }
+          },
+          "ability": {
+            "type": "string",
+            "pattern": "^(1\\.[1-5]|2\\.[1-4]|3\\.[1-6]|4\\.[1-6]|5\\.[1-4])$"
+          },
+          "criterion": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "program": {
+            "enum": [
+              "pass",
+              "fail",
+              "unknown",
+              "not_exercised",
+              "not_applicable"
+            ]
+          },
+          "votes": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "pass",
+                    "fail",
+                    "unknown",
+                    "not_exercised",
+                    "not_applicable"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "result": {
+            "enum": [
+              "pass",
+              "fail",
+              "unknown",
+              "not_exercised",
+              "not_applicable"
+            ]
+          },
+          "evidence": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        }
+      }
+    }
+  }
+}

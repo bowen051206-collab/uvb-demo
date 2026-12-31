@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按共轴时间线查看声音、答复、调用、终态和判据">
+  <title>评测轨迹 · Ultimate Voice Bench</title>
+  <link rel="stylesheet" href="site.css">
+  <script defer src="portal.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="portal-header"><div class="shell bar"><a class="brand" href="./" aria-label="Ultimate Voice Bench 首页"><svg width="38" height="28" viewBox="0 0 38 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.4" aria-hidden="true"><path d="M3 12v4M9 6v16M15 2v24M21 9v10M27 5v18M33 12v4"/></svg>UVB</a>
+    <nav aria-label="主导航"><a href="./" title="首页">Home</a><a href="tasks.html" title="题库">Tasks</a><a href="leaderboard.html" title="榜单">Leaderboard</a><a href="traces.html" aria-current="page" title="轨迹">Traces</a><a href="docs.html" title="文档">Docs</a><a href="contribute.html" title="投稿">Contribute</a></nav>
+  </div></header>
+  <main class="shell portal-page" id="main">
+    <div class="page-head"><h1>评测轨迹</h1><p>按同一时间轴查看声音、助手答复、工具调用和沙箱变化。</p></div>
+    <div class="trace-layout">
+      <aside><h2>选择一份轨迹</h2><div id="trace-list" class="trace-links"></div></aside>
+      <section aria-label="轨迹详情">
+        <p class="portal-status" id="trace-status" role="status">正在加载轨迹。</p>
+        <div id="trace-view"></div>
+      </section>
+    </div>
+  </main>
+  <footer class="shell"><span>Ultimate Voice Bench</span><a href="docs.html">评测与投稿规范</a><a href="https://github.com/bowen051206-collab/uvb-demo">GitHub ↗</a></footer>
+</body>
+</html>

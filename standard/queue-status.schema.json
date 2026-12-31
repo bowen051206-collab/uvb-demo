@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "mode",
+    "updated_at",
+    "stages"
+  ],
+  "properties": {
+    "schema": {
+      "const": "uvb-queue/0.4"
+    },
+    "mode": {
+      "enum": [
+        "demo",
+        "live"
+      ]
+    },
+    "updated_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "stage",
+          "count",
+          "state"
+        ],
+        "properties": {
+          "stage": {
+            "enum": [
+              "gate0",
+              "p1",
+              "p2",
+              "p3",
+              "published"
+            ]
+          },
+          "count": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "enum": [
+              "waiting",
+              "active",
+              "complete",
+              "unavailable"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

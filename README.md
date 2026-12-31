@@ -1,15 +1,23 @@
 # Ultimate Voice Bench 投稿 Demo
 
-UVB 评测助手能否在用户打断、改口或指代前文时，按照最终要求和授权办事。我们用原声、工具操作、业务记录和完整答复核实结果。先[听会议题](https://bowen051206-collab.github.io/uvb-demo/#sample)，再看[任务规范](https://bowen051206-collab.github.io/uvb-demo/#spec)。
+UVB 对照原声、工具操作、业务记录和完整答复，评估助手是否按用户最后的要求和授权办事。公开站提供六个入口及会议、购物、客服和日程教学题。 [打开公开站](https://bowen051206-collab.github.io/uvb-demo/)
 
-网页与离线填写都交一份 `proposal.json`（`voice-proposal/0.3.1`）。网页可将未填完的内容保存为本机草稿，下次导入续写。正式交件时用“检查并导出”，再把文件私下交给邀请人。还没有邀请人时，可[申请私下投稿渠道](https://github.com/bowen051206-collab/uvb-demo/issues/new?title=申请投稿渠道)。GitHub 留言公开可见，只写方向。请勿贴出提案、附件、答案或联系方式。
+## 两档交付
+
+- **Level 1 · 网页提案。** 分步填写、保存草稿或导入续写。导出统一的 `voice-proposal/0.3.1`，也可将获准音频附在 ZIP 中，通过邀请方指定的受限渠道交件。 [打开投稿页](https://bowen051206-collab.github.io/uvb-demo/contribute.html)
+- **Level 2 · GitHub 侧目录包。** 交 `uvb-package/0.4`。先在本机运行 `uvb check`，通过 GitHub 联系维护者交件。公开留言只写方向。 [已有场景 ZIP](packages/engineering-existing.zip) · [新建或扩展 ZIP](packages/engineering-new.zip) · [下载检查工具](packages/uvb-check.zip)
+- **外部 Agent。** 交 `agent-manifest.json`、薄适配器和计量映射。 [清单示例](standard/agent-manifest.example.json)
+
+[工程包规范](standard/PACKAGE_ZH.md) · [网站只读数据契约](standard/PUBLIC-DATA_ZH.md)
+
+## Level 1 空表与已填示例
 
 | 入口 | 网页表单 | 直接填写 |
 | --- | --- | --- |
 | 已有场景加题 | [空表](https://bowen051206-collab.github.io/uvb-demo/proposal.html?route=existing) · [会议示例](https://bowen051206-collab.github.io/uvb-demo/proposal.html?route=existing&view=example) | [空表 JSON](templates/existing/proposal.json) · [示例 JSON](examples/existing.json) · [填写说明](templates/existing/README.md) · [ZIP](packages/existing.zip) |
 | 新建或扩展场景 | [空表](https://bowen051206-collab.github.io/uvb-demo/proposal.html?route=new) · [购物示例](https://bowen051206-collab.github.io/uvb-demo/proposal.html?route=new&view=example) | [空表 JSON](templates/new/proposal.json) · [示例 JSON](examples/new.json) · [填写说明](templates/new/README.md) · [ZIP](packages/new.zip) |
 
-每个投稿 ZIP 解压后有 `proposal.json`（空表）、`example.json`（已填例）及 `README.md`（该类填写说明）。提交时交填好的 `proposal.json` 和获准分享的附件。
+上表的空表 ZIP 含 `proposal.json`（空表）、`example.json`（已填例）及 `README.md`（该类填写说明）。提交时交填好的 `proposal.json` 和获准分享的附件。
 
 ## 从填写到收件
 

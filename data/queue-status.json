@@ -1,0 +1,32 @@
+{
+  "schema": "uvb-queue/0.4",
+  "mode": "demo",
+  "updated_at": null,
+  "stages": [
+    {
+      "stage": "gate0",
+      "count": null,
+      "state": "unavailable"
+    },
+    {
+      "stage": "p1",
+      "count": null,
+      "state": "unavailable"
+    },
+    {
+      "stage": "p2",
+      "count": null,
+      "state": "unavailable"
+    },
+    {
+      "stage": "p3",
+      "count": null,
+      "state": "unavailable"
+    },
+    {
+      "stage": "published",
+      "count": null,
+      "state": "unavailable"
+    }
+  ]
+}

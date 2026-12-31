@@ -1,0 +1,335 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "published_at",
+    "tables"
+  ],
+  "properties": {
+    "schema": {
+      "const": "uvb-leaderboard/0.4"
+    },
+    "published_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "tables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scene",
+          "track",
+          "board",
+          "version",
+          "state",
+          "notice",
+          "rows"
+        ],
+        "properties": {
+          "scene": {
+            "enum": [
+              "meeting",
+              "shopping",
+              "customer-service",
+              "calendar"
+            ]
+          },
+          "track": {
+            "enum": [
+              "A",
+              "B"
+            ]
+          },
+          "board": {
+            "enum": [
+              "community_live",
+              "official_frozen",
+              "internal_snapshot"
+            ]
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "enum": [
+              "published",
+              "awaiting_release",
+              "unavailable"
+            ]
+          },
+          "notice": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "system",
+                "harness",
+                "status",
+                "pass",
+                "abilities",
+                "latency",
+                "tokens",
+                "cost"
+              ],
+              "properties": {
+                "system": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "harness": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "status": {
+                  "enum": [
+                    "published",
+                    "provisional",
+                    "blocked"
+                  ]
+                },
+                "pass": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "passed",
+                    "total"
+                  ],
+                  "properties": {
+                    "passed": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "total": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                },
+                "abilities": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "passed",
+                      "total"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^(1\\.[1-5]|2\\.[1-4]|3\\.[1-6]|4\\.[1-6]|5\\.[1-4])$"
+                      },
+                      "passed": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "total": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    }
+                  }
+                },
+                "latency": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "metric",
+                    "p50_ms",
+                    "p90_ms",
+                    "measured",
+                    "total"
+                  ],
+                  "properties": {
+                    "metric": {
+                      "enum": [
+                        "TTFA",
+                        "TTFT"
+                      ]
+                    },
+                    "p50_ms": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "p90_ms": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "measured": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "total": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                },
+                "tokens": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "total",
+                    "complete",
+                    "expected",
+                    "breakdown"
+                  ],
+                  "properties": {
+                    "total": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "complete": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "expected": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "breakdown": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "label",
+                          "tokens"
+                        ],
+                        "properties": {
+                          "label": {
+                            "type": "string",
+                            "pattern": "\\S"
+                          },
+                          "tokens": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "cost": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "currency",
+                    "reference",
+                    "channel"
+                  ],
+                  "properties": {
+                    "currency": {
+                      "const": "USD"
+                    },
+                    "reference": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "channel": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "state": {
+                  "const": "published"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "version": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "rows": {
+                  "maxItems": 0
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

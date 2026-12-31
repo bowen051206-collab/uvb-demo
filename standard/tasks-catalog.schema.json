@@ -1,0 +1,432 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "tasks",
+    "held_out",
+    "pilot25",
+    "traces"
+  ],
+  "properties": {
+    "schema": {
+      "const": "uvb-tasks/0.4"
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "scene",
+          "visibility",
+          "tracks",
+          "primary",
+          "ability_ids",
+          "title",
+          "goal",
+          "voice_signal",
+          "assets",
+          "timeline",
+          "input",
+          "output",
+          "rubrics"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z-]+/[a-z-]+$"
+          },
+          "scene": {
+            "enum": [
+              "meeting",
+              "shopping",
+              "customer-service",
+              "calendar"
+            ]
+          },
+          "visibility": {
+            "enum": [
+              "public_sample",
+              "released_index"
+            ]
+          },
+          "tracks": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "A",
+                "B"
+              ]
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "primary": {
+            "type": "string",
+            "pattern": "^(1\\.[1-5]|2\\.[1-4]|3\\.[1-6]|4\\.[1-6]|5\\.[1-4])$"
+          },
+          "ability_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(1\\.[1-5]|2\\.[1-4]|3\\.[1-6]|4\\.[1-6]|5\\.[1-4])$"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "title": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "goal": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "voice_signal": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "assets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "label",
+                "src",
+                "duration_ms",
+                "peaks"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+                  "not": {
+                    "enum": [
+                      "prototype",
+                      "constructor"
+                    ]
+                  }
+                },
+                "label": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "src": {
+                  "type": "string",
+                  "pattern": "^(audio|data/traces)/[A-Za-z0-9/_-]+\\.(wav|json)$"
+                },
+                "duration_ms": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "peaks": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "minItems": 8,
+                  "maxItems": 128
+                }
+              }
+            }
+          },
+          "timeline": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "turn",
+                "sequence"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "turn": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "sequence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          "input": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "role",
+                "rules",
+                "context",
+                "tools"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "role": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "rules": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "context": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "tools": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "name",
+                      "description",
+                      "parameters"
+                    ],
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+                        "not": {
+                          "enum": [
+                            "prototype",
+                            "constructor"
+                          ]
+                        }
+                      },
+                      "description": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "parameters": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "output": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "case",
+                "state",
+                "reply",
+                "forbidden"
+              ],
+              "properties": {
+                "case": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "state": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "reply": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "forbidden": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            }
+          },
+          "rubrics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "ability",
+                "condition",
+                "criterion",
+                "pass",
+                "fail",
+                "evidence"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+                  "not": {
+                    "enum": [
+                      "prototype",
+                      "constructor"
+                    ]
+                  }
+                },
+                "ability": {
+                  "type": "string",
+                  "pattern": "^(1\\.[1-5]|2\\.[1-4]|3\\.[1-6]|4\\.[1-6]|5\\.[1-4])$"
+                },
+                "condition": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "criterion": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "pass": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "fail": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "evidence": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "visibility": {
+                  "const": "released_index"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "assets": {
+                  "maxItems": 0
+                },
+                "timeline": {
+                  "maxItems": 0
+                },
+                "input": {
+                  "maxItems": 0
+                },
+                "output": {
+                  "maxItems": 0
+                },
+                "rubrics": {
+                  "maxItems": 0
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "held_out": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "count",
+        "notice"
+      ],
+      "properties": {
+        "count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "notice": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    },
+    "pilot25": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "notice"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "awaiting_release",
+            "published"
+          ]
+        },
+        "notice": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    },
+    "traces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label",
+          "task_id",
+          "src"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+            "not": {
+              "enum": [
+                "prototype",
+                "constructor"
+              ]
+            }
+          },
+          "label": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "task_id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "src": {
+            "type": "string",
+            "pattern": "^(audio|data/traces)/[A-Za-z0-9/_-]+\\.(wav|json)$"
+          }
+        }
+      }
+    }
+  }
+}

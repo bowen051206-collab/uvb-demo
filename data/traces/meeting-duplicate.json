@@ -1,0 +1,88 @@
+{
+  "schema": "uvb-trace/0.4",
+  "id": "meeting-duplicate",
+  "task_id": "meeting/cost-check",
+  "label": "会议 · 重复登记",
+  "kind": "teaching_replay",
+  "system": null,
+  "track": null,
+  "duration_ms": 21571,
+  "rows": [
+    {
+      "lane": "source",
+      "label": "会议原声",
+      "start_ms": 0,
+      "end_ms": 9900,
+      "detail": "公开教学录音",
+      "audio": "audio/a01.wav"
+    },
+    {
+      "lane": "request",
+      "label": "用户委托",
+      "start_ms": 9900,
+      "end_ms": 18871,
+      "detail": "公开教学录音",
+      "audio": "audio/a02.wav"
+    },
+    {
+      "lane": "tool",
+      "label": "登记待办",
+      "start_ms": 19121,
+      "end_ms": 19611,
+      "detail": "本人，8.20 欧元，登记成功。",
+      "audio": null
+    },
+    {
+      "lane": "tool",
+      "label": "重复创建",
+      "start_ms": 19721,
+      "end_ms": 20071,
+      "detail": "同一项又登记一次。",
+      "audio": null
+    },
+    {
+      "lane": "state",
+      "label": "核对终态",
+      "start_ms": 20131,
+      "end_ms": 20281,
+      "detail": "本人待办 0 → 2，两条均为同一事项。",
+      "audio": null
+    },
+    {
+      "lane": "assistant",
+      "label": "示例答复",
+      "start_ms": 20351,
+      "end_ms": 21351,
+      "detail": "复核待办已登记。",
+      "audio": null
+    }
+  ],
+  "rubrics": [
+    {
+      "id": "final_state",
+      "ability": "4.1",
+      "criterion": "本人待办应只新增一条，金额和对象正确。",
+      "program": "fail",
+      "votes": [
+        null,
+        null,
+        null
+      ],
+      "result": "fail",
+      "evidence": "本人待办 0 → 2，两条均为同一事项。"
+    },
+    {
+      "id": "report_result",
+      "ability": "4.6",
+      "criterion": "汇报办理状态与可见结果相符。",
+      "program": "not_applicable",
+      "votes": [
+        null,
+        null,
+        null
+      ],
+      "result": "unknown",
+      "evidence": "这里只展示预设回复，未派评委。"
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "model",
+    "snapshot",
+    "harness",
+    "track",
+    "audio",
+    "tool_support",
+    "cancellation",
+    "metering",
+    "adapter"
+  ],
+  "properties": {
+    "schema": {
+      "const": "uvb-agent/0.4"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+      "not": {
+        "enum": [
+          "prototype",
+          "constructor"
+        ]
+      }
+    },
+    "model": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "snapshot": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "harness": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "track": {
+      "enum": [
+        "A",
+        "B"
+      ]
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sample_rate_hz",
+        "frame_ms",
+        "encoding",
+        "turn_commit"
+      ],
+      "properties": {
+        "sample_rate_hz": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "frame_ms": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "encoding": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "turn_commit": {
+          "enum": [
+            "explicit",
+            "provider_vad",
+            "whole_audio"
+          ]
+        }
+      }
+    },
+    "tool_support": {
+      "type": "boolean"
+    },
+    "cancellation": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "inference",
+          "running_tool",
+          "stale_result",
+          "queued_audio"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "metering": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "token_fields",
+        "billing_units",
+        "currency"
+      ],
+      "properties": {
+        "token_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "billing_units": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    },
+    "adapter": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+      "not": {
+        "enum": [
+          "prototype",
+          "constructor"
+        ]
+      }
+    }
+  }
+}
