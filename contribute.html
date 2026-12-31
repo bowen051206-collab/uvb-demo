@@ -6,6 +6,9 @@
   <meta name="description" content="区分网页轻量提案、GitHub 工程包和外部 Agent">
   <title>投稿与接入 · Ultimate Voice Bench</title>
   <link rel="stylesheet" href="site.css">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self' https:; form-action 'none'; base-uri 'none'">
+  <script defer src="platform.js"></script>
+  <script defer src="engineering.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -19,11 +22,39 @@
       <article id="new"><h2>新建或扩展场景</h2><p>作者交业务规则和代表题；Host 核规则、实现或接入环境。扩展另写原版本和变化。</p><a class="btn primary" href="proposal.html?route=new">Level 1 · 网页填写</a><p><a href="proposal.html?route=new&amp;view=example">购物示例</a> · <a href="packages/new.zip" download>轻量空表和示例</a></p></article>
       <article><h2>接入外部 Agent</h2><p>提交固定模型版本、轨道、输入协议、工具、取消能力与计费单位。维护者核验薄适配器。</p><a class="btn" href="standard/agent-manifest.example.json" download="agent-manifest.json">下载接入清单</a><p><a href="docs.html#agent">查看接入与计量</a></p></article>
     </div>
+    <section class="chapter" id="checklist">
+      <div class="chapterhead"><h2>交件清单</h2><a href="standard/PACKAGE_ZH.md">字段与许可细则</a></div>
+      <div class="delivery-grid">
+        <article><h3>Level 1 · 业务提案</h3><ul><li><strong>必交</strong> <code>proposal.json</code>。填要考什么、用户原话、已知信息、素材线索、预期和逐项判据。</li><li><strong>新建或扩展必填</strong> 角色、许可动作、工具及证据、初态与重置、分支和顺序。扩展注明原版。</li><li><strong>有授权附件时选交</strong> ZIP 和署名说明。Host 补素材核验、题版、时间轴和沙箱。</li></ul></article>
+        <article><h3>Level 2 · 可检查题包</h3><ul><li><strong>必交</strong> <code>manifest.json</code>、每题 <code>task.json</code>、对应 WAV 与 <code>CREDITS.md</code>，引用已登记的场景版。</li><li><strong>新建或扩展必交</strong> <code>scene.json</code> 和至少一题代表题。扩展用 <code>extends</code> 锁原版。</li><li><strong>按需提供</strong> 参考沙箱、依赖及轨迹。Host 核运行环境、审沙箱、签题版。</li></ul></article>
+      </div>
+      <p class="field-note"><strong>准备音频</strong> 保留完整的真实话音和关键停顿。工程包用 16 kHz 单声道 PCM16 WAV；逐轨注明来源、片段起止、处理方式、作者或数据集、许可链接与允许的用途。缺独立许可时只提供线索。</p>
+    </section>
     <section class="chapter" id="engineering"><div class="chapterhead"><h2>Level 2 · GitHub 工程包</h2><a href="standard/PACKAGE_ZH.md">格式与命令 ↗</a></div>
       <p>下载模板，填完在本机运行 <code>uvb check</code>，通过 GitHub 申请维护者提供的交件渠道。经授权公开的教学材料可以提交公开 PR，其他材料交受限入口。</p>
       <div class="pair engineering-files"><a href="packages/engineering-existing.zip" download>已有场景模板 ZIP</a><a href="packages/engineering-new.zip" download>新建或扩展模板 ZIP</a><a href="packages/uvb-check.zip" download>下载 uvb check</a><a href="https://github.com/bowen051206-collab/uvb-demo/issues/new">申请 GitHub 收件渠道 ↗</a></div>
+      <div class="code-lab" data-engineering><p role="status">正在读取教学工程包的代码。</p></div>
+      <div class="table-scroll" role="region" tabindex="0" aria-label="常见校验报错"><table class="spec-table"><thead><tr><th scope="col">报错或回执</th><th scope="col">怎样处理</th></tr></thead><tbody>
+      <tr><th scope="row">场景摘要或版本不匹配</th><td>用 Host 登记的 JSON 和版本校验；扩展另传 <code>--base-scene</code>。别复用旧摘要。</td></tr>
+      <tr><th scope="row">WAV 参数或摘要不匹配</th><td>核 16 kHz、单声道 PCM16，从最后保存的文件计算摘要并更新对应素材条目。</td></tr>
+      <tr><th scope="row">音轨、问次或情形引用无效</th><td>比对 <code>assets</code>、<code>timeline</code>、<code>output</code>、<code>rubrics</code> 的 ID；保证问次存在。</td></tr>
+      <tr><th scope="row">发现答案或禁止字段</th><td>检查开场资料、工具描述和音频文件名；把参考答案和判据移回评分侧。</td></tr>
+      <tr><th scope="row"><code>PROPOSAL_ONLY</code> / <code>STRUCTURE_ONLY</code> / <code>DEMO_ONLY</code></th><td>结构通过后仍需确认权利、业务事实、反例及环境。演示包只用于本机教学。</td></tr></tbody></table></div>
     </section>
-    <section class="chapter" id="handoff"><h2>文件交给谁</h2><p>Level 1 在网页完成本机检查和导出，再发给邀请方指定的受限渠道由 Host 确认收件。GitHub 公开留言仅写拟投稿方向。</p><p>问卷的「模拟导入」展示结构检查与三类投影，不会上传文件或启动运行。</p></section>
+    <section class="chapter intake-box" id="platform-intake" data-platform-intake hidden>
+      <div class="chapterhead"><h2>受邀交件</h2><a href="docs.html#platform">平台对接</a></div>
+      <p>使用邀请方单独给你的凭据。提交后保留回执 ID；查询需要同一账号的邀约权限。</p>
+      <form autocomplete="off">
+        <label>邀约凭据<input type="password" name="token" autocomplete="off" spellcheck="false"></label>
+        <label>交件类型<select name="kind"><option value="proposal">Level 1 · 提案 JSON 或 ZIP</option><option value="package">Level 2 · 工程包 ZIP</option></select></label>
+        <label>交件文件<input type="file" name="file" accept=".json,.zip,application/json,application/zip"></label>
+        <div><button type="submit" class="btn primary" data-send>交给 Host</button></div>
+        <label>已有回执 ID<input name="receipt" type="text" spellcheck="false"></label>
+        <div><button type="button" data-lookup>查询进度</button></div>
+      </form>
+      <p class="feedback" role="status" aria-live="polite"></p>
+    </section>
+    <section class="chapter" id="handoff"><h2>文件交给谁</h2><p>在本机核对并导出，再通过邀请方指定的受限渠道交给 Host。上方出现「受邀交件」时，可在那里提交并查询回执。GitHub 公开留言仅写拟投稿方向。</p><p>问卷的「模拟导入」只在本机展示结构检查与三类投影，正式收件以 Host 回执为准。</p></section>
   </main>
   <footer class="shell"><span>Ultimate Voice Bench</span><a href="docs.html">评测与投稿规范</a><a href="https://github.com/bowen051206-collab/uvb-demo">GitHub ↗</a></footer>
 </body>

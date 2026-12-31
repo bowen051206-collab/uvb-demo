@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UVB Platform connection",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "mode",
+    "apiBaseUrl",
+    "pollIntervalMs",
+    "dataEndpoints"
+  ],
+  "properties": {
+    "mode": {
+      "enum": [
+        "static-demo",
+        "platform-api"
+      ]
+    },
+    "apiBaseUrl": {
+      "type": "string",
+      "pattern": "^(?:|https://[A-Za-z0-9.-]+(?::[0-9]{1,5})?/?)$"
+    },
+    "pollIntervalMs": {
+      "type": "integer",
+      "minimum": 5000,
+      "maximum": 300000
+    },
+    "dataEndpoints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "submissions",
+        "queueStatus",
+        "communityLeaderboard",
+        "officialLeaderboard"
+      ],
+      "properties": {
+        "submissions": {
+          "const": "/api/v1/submissions"
+        },
+        "queueStatus": {
+          "const": "/api/v1/queue-status"
+        },
+        "communityLeaderboard": {
+          "const": "/api/v1/leaderboard/community"
+        },
+        "officialLeaderboard": {
+          "const": "data/leaderboard.json"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "static-demo"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "apiBaseUrl": {
+            "const": ""
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "apiBaseUrl": {
+            "minLength": 9
+          }
+        }
+      }
+    }
+  ]
+}

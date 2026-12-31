@@ -1,0 +1,11 @@
+{
+  "mode": "static-demo",
+  "apiBaseUrl": "",
+  "pollIntervalMs": 15000,
+  "dataEndpoints": {
+    "submissions": "/api/v1/submissions",
+    "queueStatus": "/api/v1/queue-status",
+    "communityLeaderboard": "/api/v1/leaderboard/community",
+    "officialLeaderboard": "data/leaderboard.json"
+  }
+}

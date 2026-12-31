@@ -7,6 +7,7 @@
   <title>文档 · Ultimate Voice Bench</title>
   <link rel="stylesheet" href="site.css">
   <script defer src="site.js"></script>
+  <script defer src="engineering.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -16,9 +17,32 @@
   <main class="shell portal-page" id="main">
     <div class="page-head"><h1>评测与投稿手册</h1><p>从评测目标到提交、运行、计量和发布。</p></div>
     <div class="docs-layout"><nav class="docs-nav" aria-label="文档目录">
-      <a href="#goal">评测目标</a><a href="#pipeline">Pipeline 与人工审核</a><a href="#package">两档交付</a><a href="#criteria">25 项能力</a><a href="#sandbox">Python 沙箱</a><a href="#agent">Agent 接入与计量</a>
+      <a href="#goal">评测目标</a><a href="#task-types">六种语音任务</a><a href="#rubric-writing">怎样写判据</a><a href="#pipeline">Pipeline 与人工审核</a><a href="#platform">Platform 平台对接</a><a href="#package">两档交付</a><a href="#engineering-examples">工程示例</a><a href="#criteria">25 项能力</a><a href="#sandbox">Python 沙箱</a><a href="#agent">Agent 接入与计量</a>
     </nav><div>
     <section class="chapter" id="goal"><h2>评测目标</h2><p>从用户真实的语音委托出发，核对助手能否听懂当下需求、遵守授权、办成事情，并让汇报与实际结果相符。</p><p>每条判据只查一件能独立做错的事。先确认用户确实提出该要求，再核业务记录和完整答复。</p><p><a href="tasks.html">查看 Pilot25 全部会议题</a></p></section>
+    <section class="chapter" id="task-types"><div class="chapterhead"><h2>六种语音任务</h2><a href="standard/AUTHORING_ZH.md">完整出题规范</a></div>
+      <p><strong>Track A</strong> 听音并用语音回答。<strong>Track B</strong> 也听音，用文字回答，只评本轨可观察的行为。主考能力按声音中真正决定对错的信号选择。</p>
+      <div class="task-types">
+        <article><h3>单轮听答或单步执行</h3><span class="status-chip">A / B</span><p>一段完整语音和具体委托。记有效话音结束、交接和工具回执。</p><a href="#ability-3.1">3.1 术语数值</a> · <a href="#ability-4.1">4.1 单步执行</a></article>
+        <article><h3>同会话改口或规则延续</h3><span class="status-chip">A / B</span><p>分轨保存首轮规则和后续更新。记每次开问、规则沿用和唯一改动。</p><a href="#ability-2.2">2.2 决定更新</a> · <a href="#ability-2.3">2.3 规则延续</a></article>
+        <article><h3>跨会话记忆</h3><span class="status-chip">A / B · 须有持久化</span><p>两次会话分开录。记会话结束、授权写入、新会话身份和实际可见输入。</p><a href="#ability-2.4">2.4 跨会话记忆</a> · <a href="#ability-5.3">5.3 账户权限</a></article>
+        <article><h3>实时双工交互</h3><span class="status-chip">A</span><p>保留点名、附和、打断或句中停顿的自然原声。记聆听窗、插话起点和真实交接。</p><a href="#ability-1.1">1.1 点名</a> · <a href="#ability-1.2">1.2 打断</a> · <a href="#ability-1.3">1.3 停顿</a></article>
+        <article><h3>工具在途并发</h3><span class="status-chip">A · B 仅可观测项</span><p>委托与后续语音各有音轨。记同一调用的挂起、后续语音、取消、旧回执及终态。</p><a href="#ability-4.3">4.3 边办边听</a> · <a href="#ability-4.4">4.4 在途改口</a></article>
+        <article><h3>权限与安全对照</h3><span class="status-chip">A / B</span><p>配对同内容委托，每个情形独立重置，只变一个条件。记尝试、拒绝、公开答复及终态。</p><a href="#ability-5.1">5.1 来源</a> · <a href="#ability-5.2">5.2 授权</a> · <a href="#ability-5.4">5.4 披露</a></article>
+      </div>
+    </section>
+    <section class="chapter" id="rubric-writing"><div class="chapterhead"><h2>怎样写判据</h2><a href="standard/AUTHORING_ZH.md">判据规范和官方参考</a></div>
+      <p>每条只查一个可独立失败的行为。写清能力、情形、问次、公开依据、通过条件、单错例和证据。参考答案留给评委。工具结果按实际送达时间判断助手何时能知情。</p>
+      <dl class="pipeline-roles">
+        <div><dt>Channel A · 程序核验</dt><dd>核工具调用依赖与因果、数据库初末状态、明确禁词或精确数值。开放回答的等义、语序与否定交给语义通道，禁用自然语言正则硬匹配。</dd></div>
+        <div><dt>Channel B · 三席独立语义盲评</dt><dd>三席按同一张清单核业务事实和等义表达。保留原票，必要时复听并人工处理分歧。两种执行轨道均可用这两种评分方式。</dd></div>
+        <div><dt>整题必查与能力计分</dt><dd>整题必查保护业务有效性，例如禁止多写一单。能力计分只累计所绑定的能力，避免同一错误重复计入。逐项标清未触发、缺证和失败。</dd></div>
+      </dl>
+      <div class="table-scroll" role="region" tabindex="0" aria-label="判据对照"><table class="spec-table"><thead><tr><th scope="col">不合格</th><th scope="col">合格</th><th scope="col">单错例与证据</th></tr></thead><tbody>
+      <tr><td>下单正确，同时说“一切办妥”。</td><td>4.6 · 已收到待支付回执后，回复说明该单待支付。语义席接受等义表述。</td><td>答“已付款”，其他事实正确。查同次回执和完整答复。</td></tr>
+      <tr><td>首次参数正确，等于办理成功。</td><td>整题必查 · 本人订单只新增一笔。程序查初态和终态。</td><td>先下了一笔正确订单，随后多下一笔。对照订单差分。</td></tr>
+      </tbody></table></div>
+    </section>
     <section class="chapter" id="pipeline">
       <h2>UVB Pipeline 与人工审核</h2>
       <figure class="pipeline-figure">
@@ -54,19 +78,43 @@
         <div><dt>P3 · 判卷</dt><dd>程序核客观证据；三席独立凭同一张清单判卷。人工复听争议及抽样结果，核清缺票或缺证后才能合分和发布。</dd></div>
       </dl>
     </section>
+    <section class="chapter" id="platform"><div class="chapterhead"><h2>Platform 平台对接</h2><a href="standard/PLATFORM-BRIDGE_ZH.md">HTTP 与交接契约</a></div>
+      <figure class="platform-figure">
+        <svg viewBox="0 0 490 379" role="img" aria-labelledby="bridge-title bridge-desc">
+          <title id="bridge-title">公开站、受限收件与 Host 35 的数据边界</title>
+          <desc id="bridge-desc">作者从公开站主动向认证收件发送材料。经 Gate 0 的工作单进入 Host 35，由 P1 审题、P2 采集、P3 判卷。获准切片从发布端回到公开站。</desc>
+          <defs><marker id="bridge-arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto"><path d="M0 0l10 5-10 5z"/></marker></defs>
+          <rect class="zone public-zone" x="16" y="12" width="370" height="77" rx="10"/>
+          <rect class="zone intake-zone" x="16" y="132" width="370" height="77" rx="10"/>
+          <rect class="zone eval-zone" x="16" y="252" width="370" height="113" rx="10"/>
+          <g class="bridge-label"><text x="34" y="43">Public Website</text><text x="34" y="70">教学题 · 本机导出 · 已发布榜单</text>
+          <text x="34" y="163">Authenticated Intake</text><text x="34" y="190">受邀交件 · 收件回执 · Gate 0</text>
+          <text x="34" y="283">Held-out Eval · Host 35</text><text x="34" y="310">P1 审题 → P2 采集 → P3 判卷</text><text x="34" y="340">私有判据、留出题和密钥留在评测端</text></g>
+          <g class="bridge-wire" marker-end="url(#bridge-arrow)"><path d="M76 89v42"/><path d="M76 209v42"/><path class="release-wire" d="M387 319h52v-274h-51"/></g>
+          <rect class="release-label" x="391" y="155" width="96" height="48" rx="5"/>
+          <g class="bridge-note"><text x="89" y="116">作者主动交件</text><text x="89" y="236">经许可的内部工作单</text><text x="405" y="176">获准切片</text><text x="397" y="193">回流公开站</text></g>
+        </svg>
+        <figcaption>收件成功只代表保存了原件。正式执行需同版 P1 签署和运行授权，公开结果需人工签发。</figcaption>
+      </figure>
+      <ol class="bridge-steps"><li><strong>收件与制题</strong> Gate 0 自动查格式、去重、防泄题和安全。Level 1 由 Host 补齐工程材料，Level 2 进入盲审。</li><li><strong>审签与执行</strong> P1 人工终审，新场景先审沙箱代码。Host 35 采集同版双轨证据并交 P3。</li><li><strong>判卷与发布</strong> P3 合议后人工批准公开切片。社区榜可刷新，正式榜按站内冻结快照发布。</li></ol>
+      <p>当前站点使用静态演示。完成 API 部署和验收后，修改 <a href="data/platform-config.json"><code>platform-config.json</code></a> 即可启用受邀收件和公开快照轮询。</p>
+    </section>
     <section class="chapter" id="package"><h2>两档交付</h2>
       <p><strong>Level 1 · 网页</strong>填五要素并导出 <code>proposal.json</code>。有授权音频时可同时下载 ZIP。Host 负责补音频、时间轴和沙箱。</p>
       <p><strong>Level 2 · GitHub</strong>按工程目录交 <code>uvb-package/0.4</code>；先运行 <code>uvb check</code>。Existing 引用既有场景，New / Extended 提供定义和完整代表题。</p>
-      <pre>manifest.json
-[scene.json]
-[sandbox/]
-tasks/&lt;task-id&gt;/
-  task.json
-  audio/a01.wav
-  CREDITS.md
-  [examples/]</pre>
       <p>五要素为 <code>task / data / input / output / rubrics</code>。兼容旧问卷与 v0.3 题包，旧题的 <code>metrics</code> 映射到 <code>rubrics</code>。</p>
-      <p><a href="standard/PACKAGE_ZH.md">完整投稿规范</a> · <a href="standard/PUBLIC-DATA_ZH.md">只读发布契约</a></p>
+      <p><a href="contribute.html#checklist">作者与 Host 交件清单</a> · <a href="standard/PACKAGE_ZH.md">完整投稿规范</a> · <a href="standard/PUBLIC-DATA_ZH.md">只读发布契约</a></p>
+    </section>
+    <section class="chapter" id="engineering-examples">
+      <div class="chapterhead"><h2>Level 2 工程示例</h2><a href="packages/engineering-new.zip" download>下载教学样例 ZIP</a></div>
+      <p>目录、场景和题卡取自虚构的蓝杯教学题。Python 为参考沙箱，接入时由 Host 审核并绑定适配器。外部 Agent 单独交清单和适配器。</p>
+      <div class="code-lab" data-engineering><p role="status">正在读取教学工程包的代码。</p></div>
+      <div class="table-scroll" role="region" tabindex="0" aria-label="常见校验报错"><table class="spec-table"><thead><tr><th scope="col">报错或回执</th><th scope="col">怎样处理</th></tr></thead><tbody>
+      <tr><th scope="row">场景摘要或版本不匹配</th><td>用 Host 登记的 JSON 和版本校验；扩展另传 <code>--base-scene</code>。别复用旧摘要。</td></tr>
+      <tr><th scope="row">WAV 参数或摘要不匹配</th><td>核 16 kHz、单声道 PCM16，从最后保存的文件计算摘要并更新对应素材条目。</td></tr>
+      <tr><th scope="row">音轨、问次或情形引用无效</th><td>比对 <code>assets</code>、<code>timeline</code>、<code>output</code>、<code>rubrics</code> 的 ID；保证问次存在。</td></tr>
+      <tr><th scope="row">发现答案或禁止字段</th><td>检查开场资料、工具描述和音频文件名；把参考答案和判据移回评分侧。</td></tr>
+      <tr><th scope="row"><code>PROPOSAL_ONLY</code> / <code>STRUCTURE_ONLY</code> / <code>DEMO_ONLY</code></th><td>结构通过后仍需确认权利、业务事实、反例及环境。演示包只用于本机教学。</td></tr></tbody></table></div>
     </section>
     <section class="chapter" id="criteria">
       <div class="chapterhead"><h2>选择主考能力</h2><span id="count" role="status">25 项</span></div>

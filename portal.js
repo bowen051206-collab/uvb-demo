@@ -50,8 +50,9 @@ function domainTabs(parent, initial, all, onSelect) {
 function audioPlayer(parent, asset) {
   const panel = node(parent,'div',null,'media-preview')
   node(panel,'strong',asset.label)
+  let waveform
   if (asset.peaks?.length) {
-    const waveform = node(panel,'div',null,'asset-peaks')
+    waveform = node(panel,'div',null,'asset-peaks')
     waveform.setAttribute('aria-hidden','true')
     for (const peak of asset.peaks) node(waveform,'i').style.height = Math.max(1,Math.min(100,Number(peak)||0))+'%'
   }
@@ -63,6 +64,10 @@ function audioPlayer(parent, asset) {
   audio.onplay = () => {
     for (const other of document.querySelectorAll('audio')) if (other !== audio) other.pause()
   }
+  if(waveform) audio.addEventListener('timeupdate',()=>{
+    const end = Number.isFinite(audio.duration) ? Math.round(waveform.children.length*audio.currentTime/audio.duration) : 0
+    for(const [index,bar] of Array.from(waveform.children).entries()) bar.classList.toggle('is-played',index<end)
+  })
 }
 
 function info(parent, title, text) {
@@ -303,20 +308,28 @@ function queuePanel(queue) {
   const states = {waiting:'等待',active:'进行中',complete:'完成',unavailable:'暂无数据'}
   $('#queue-mode').textContent = queue.mode==='demo' ? '演示 · 实时队列待接' :
     '实时快照 · '+(queue.updated_at ? new Date(queue.updated_at).toLocaleString('zh-CN') : '时间未知')
+  $('#queue-stages').replaceChildren()
   for (const stage of queue.stages) {
     const item = node($('#queue-stages'),'li')
+    item.dataset.state=stage.state
     node(item,'strong',names[stage.stage])
     node(item,'p',stage.count===null?states[stage.state]:states[stage.state]+' · '+stage.count)
   }
 }
 
 async function leaderboardPage() {
+  const platform = window.UVBPlatform
+  const config = await platform.configuration()
+  const connected = config.mode==='platform-api'
   const [board,queue] = await Promise.allSettled([
-    load('data/leaderboard.json','uvb-leaderboard/0.4'), load('data/queue-status.json','uvb-queue/0.4')
+    load(config.dataEndpoints.officialLeaderboard,'uvb-leaderboard/0.4'),
+    load('data/queue-status.json','uvb-queue/0.4')
   ])
   if (queue.status==='fulfilled') queuePanel(queue.value)
   else $('#queue-mode').textContent = '暂时无法读取队列快照'
-  if (board.status==='rejected') throw board.reason
+  const local = board.status==='fulfilled' ? board.value.tables : []
+  let live = []
+  let boardStatus = connected ? '正在读取社区榜。' : ''
 
   let scene = Object.hasOwn(domains,searchParams.get('scene')) ? searchParams.get('scene') : 'meeting'
   const track = $('#board-track')
@@ -325,22 +338,27 @@ async function leaderboardPage() {
   const body = $('#board-rows')
   const states = {published:'已发布',provisional:'非冻结',blocked:'待定'}
   function paint() {
-    const nonMeeting=scene!=='meeting'
-    for(const selector of ['.queue','#board-controls','.table-scroll','#board-links']) $(selector).hidden=nonMeeting
+    const hasResults = [...local,...live].some(row=>row.scene===scene && row.board!=='internal_snapshot' &&
+      row.state==='published' && row.rows.length)
+    const emptySceneView = scene!=='meeting' && !hasResults
+    for(const selector of ['.queue','#board-controls','.table-scroll']) $(selector).hidden=emptySceneView
+    $('#board-links').hidden=scene!=='meeting'
     const empty=$('#board-empty')
     empty.replaceChildren()
-    if(nonMeeting) {
+    if(emptySceneView) {
       report.textContent=''
       body.replaceChildren()
       emptyScene(empty)
       return
     }
-    const table = board.value.tables.find(row=>row.scene===scene && row.track===track.value && row.board===kind.value)
+    const community = connected && kind.value==='community_live'
+    const table = (community ? live : local).find(row=>row.scene===scene && row.track===track.value && row.board===kind.value)
     const metric = track.value==='A'?'TTFA':'TTFT'
     $('#board-latency').textContent = metric+' P50 / P90'
-    report.textContent = table?.state==='published' ? table.notice :
-      'Pilot25 榜单待 Q18、Q19 正式收尾后发布。当前可查看题目与教学回放。'
+    report.textContent = (table?.notice || (community ? '暂无社区榜结果。' :
+      'Pilot25 榜单待 Q18、Q19 正式收尾后发布。当前可查看题目与教学回放。'))
     if (table?.version) report.textContent += ' · '+table.version
+    if (community && boardStatus) report.textContent += ' '+boardStatus
     body.replaceChildren()
     if (table?.state!=='published' || !table.rows.length) {
       node(node(body,'tr'),'td','暂无可展示结果').colSpan = 8
@@ -358,12 +376,49 @@ async function leaderboardPage() {
       const tokens = node(line,'td',show(row.tokens.total)+' · '+row.tokens.complete+'/'+row.tokens.expected)
       if (row.tokens.breakdown.length) node(tokens,'small',row.tokens.breakdown.map(x=>x.label+' '+show(x.tokens)).join(' / '))
       for (const charge of ['reference','channel']) node(line,'td',row.cost[charge]===null?'—':row.cost.currency+' '+row.cost[charge])
-      node(node(line,'td'),'span',states[row.status],'status-chip')
+      const status = node(node(line,'td'),'span',states[row.status],'status-chip')
+      status.dataset.state=row.status
     }
   }
   domainTabs($('#board-domains'),scene,false,id=>{ scene=id; paint() })
   track.onchange = kind.onchange = paint
   paint()
+  if (!connected) return
+
+  let queueLoaded = false
+  async function refresh() {
+    try {
+      const [results,counts] = await Promise.allSettled([
+        platform.request(config,'communityLeaderboard').then(data=>{
+          if(data.schema!=='uvb-leaderboard/0.4' || !Array.isArray(data.tables)) throw Error('社区榜格式有误')
+          return data.tables.filter(table=>Object.hasOwn(domains,table.scene) && ['A','B'].includes(table.track) &&
+            table.board==='community_live' && table.state==='published' && Array.isArray(table.rows))
+        }),
+        platform.request(config,'queueStatus').then(data=>{
+          if(data.schema!=='uvb-queue/0.4' || data.mode!=='live' || !Array.isArray(data.stages) ||
+            data.stages.some(row=>!['gate0','p1','p2','p3','published'].includes(row.stage) ||
+              !['waiting','active','complete','unavailable'].includes(row.state) ||
+              (row.count!==null && (!Number.isInteger(row.count) || row.count<0)))) throw Error('队列格式有误')
+          return data
+        })
+      ])
+      if(results.status==='fulfilled') {
+        live=results.value
+        boardStatus=''
+      } else boardStatus=live.length?'更新暂不可用，显示最近一次确认的结果。':'暂时无法读取社区榜。'
+      if(counts.status==='fulfilled') {
+        queueLoaded=true
+        queuePanel(counts.value)
+      } else if(queueLoaded) {
+        const label=$('#queue-mode')
+        if(!label.textContent.startsWith('更新暂不可用')) label.textContent='更新暂不可用 · '+label.textContent
+      } else $('#queue-mode').textContent='暂时无法读取实时队列'
+      paint()
+    } finally {
+      setTimeout(() => refresh().catch(() => {}),config.pollIntervalMs)
+    }
+  }
+  await refresh()
 }
 
 function traceContent(target, trace, assets) {

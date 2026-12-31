@@ -6,6 +6,7 @@
   <meta name="description" content="按场景、轨道和榜型查看获准发布的评测结果">
   <title>榜单 · Ultimate Voice Bench</title>
   <link rel="stylesheet" href="site.css">
+  <script defer src="platform.js"></script>
   <script defer src="portal.js"></script>
 </head>
 <body>
@@ -19,7 +20,7 @@
     <div id="board-domains" class="portal-tabs" role="group" aria-label="应用场景"></div>
     <div class="portal-controls" id="board-controls">
       <label>轨道 <select id="board-track"><option value="A">Track A · 实时语音</option><option value="B">Track B · 音频入文字出</option></select></label>
-      <label>榜型 <select id="board-kind"><option value="community_live">Community Live · 社区榜</option><option value="official_frozen">Official Frozen · 冻结榜</option><option value="internal_snapshot">Internal Snapshot · 非冻结</option></select></label>
+      <label>榜型 <select id="board-kind"><option value="community_live">Community Live · 社区榜</option><option value="official_frozen">Official Frozen · 冻结榜</option></select></label>
     </div>
     <p id="board-status" class="portal-status" role="status">正在加载榜单。</p>
     <div id="board-empty"></div>

@@ -219,7 +219,7 @@ function buildForm(kind, draft = {}) {
   add(foot, 'button', '导出 proposal.json ↓', 'btn primary').type = 'submit'
   const attach = add(foot, 'fieldset', '', 'audio-bundle')
   add(attach, 'legend', '另附获准分享的音频（选填）')
-  add(attach, 'p', '把文件名写入素材说明。ZIP 包含 proposal.json 和 audio/ 原件，仍须交邀请方。', 'note')
+  add(attach, 'p', '把文件名写入素材说明。ZIP 包含 proposal.json 和 audio/ 原件，随交件另附逐轨许可或署名说明。', 'note')
   const attachmentLabel = add(attach, 'label', '选择 WAV、MP3、M4A、OGG、FLAC、AAC 或 WebM')
   const attachment = add(attachmentLabel, 'input')
   attachment.type = 'file'
@@ -234,7 +234,9 @@ function buildForm(kind, draft = {}) {
   const handoff = add(foot, 'div', '', 'form-handoff')
   const instructions = add(handoff, 'a', '查看交件方式与 GitHub 申请入口 ↗')
   instructions.href = '#handoff'
-  add(handoff, 'p', '服务器收件接口接入后，可以在网页直接提交并查看进度。当前公开页只在本机读写文件。','note')
+  const online = add(handoff, 'a', '查看受邀渠道 ↗')
+  online.href = 'contribute.html#handoff'
+  add(handoff, 'p', '本页只在本机读写。Platform 启用后，可用上一步导出的文件在 Contribute 交件和查询。','note')
   const exportStatus = add(foot, 'p', '', 'feedback')
   exportStatus.setAttribute('role', 'status')
   let step = 0
@@ -257,6 +259,7 @@ function buildForm(kind, draft = {}) {
   }
   for (const [index,[id]] of groups.entries()) {
     const bar = add(form.querySelector('#'+id), 'div', '', 'wizard-actions')
+    add(bar, 'span', '第 '+(index+1)+' 步 / 共 '+groups.length+' 步', 'wizard-progress')
     if (index > 0) {
       const previous = add(bar, 'button', '上一步')
       previous.type = 'button'
