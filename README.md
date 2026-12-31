@@ -1,6 +1,8 @@
 # Ultimate Voice Bench 投稿 Demo
 
-在 [公开 Demo](https://bowen051206-collab.github.io/uvb-demo/)试听会议教学题、查看 25 项能力并填写提案。网页表单支持导入和导出 `voice-proposal/0.3.1`。直接填写空表也得到同格式的 `proposal.json`。
+UVB 评测助手能否在用户打断、改口或指代前文时，按照最终要求和授权办事。我们用原声、工具操作、业务记录和完整答复核实结果。先[听会议题](https://bowen051206-collab.github.io/uvb-demo/#sample)，再看[任务规范](https://bowen051206-collab.github.io/uvb-demo/#spec)。
+
+网页与离线填写都交一份 `proposal.json`（`voice-proposal/0.3.1`）。网页可将未填完的内容保存为本机草稿，下次导入续写。正式交件时用“检查并导出”，再把文件私下交给邀请人。还没有邀请人时，可[申请私下投稿渠道](https://github.com/bowen051206-collab/uvb-demo/issues/new?title=申请投稿渠道)。GitHub 留言公开可见，只写方向。请勿贴出提案、附件、答案或联系方式。
 
 | 入口 | 网页表单 | 直接填写 |
 | --- | --- | --- |

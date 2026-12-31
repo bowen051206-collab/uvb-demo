@@ -10,39 +10,45 @@
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
-  <header class="masthead shell">
-    <a class="brand" href="./" aria-label="ultimate-voice-bench 首页"><b>UVB</b><span>ultimate-voice-bench</span></a>
-    <nav aria-label="主导航"><a href="./#submit">投稿指南</a><a href="./#criteria">能力指南</a><a href="./#host">交付与验收</a></nav>
-  </header>
+<header><div class="shell bar">
+    <a class="brand" href="./" aria-label="Ultimate Voice Bench 首页"><svg width="38" height="28" viewBox="0 0 38 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.4" aria-hidden="true"><path d="M3 12v4M9 6v16M15 2v24M21 9v10M27 5v18M33 12v4"/></svg>UVB</a>
+    <nav aria-label="主导航"><a href="./#goal">评测目标</a><a href="./#spec">任务规范</a><a href="./#criteria">能力指南</a><a href="./#host">交件方式</a></nav>
+    <a class="back" href="./#submit">← 返回指南</a>
+  </div></header>
   <main class="shell workspace" id="main">
-    <aside class="form-sidebar">
-      <p class="version">voice-proposal/0.3.1</p>
-      <h1>填写任务提案</h1>
-      <p>用一件实际发生的事，写清用户怎么说、助手应该做到什么、Host 去哪里找证据。</p>
-      <nav id="form-nav" aria-label="表单目录"></nav>
-      <p class="privacy-note">文件在本机读取与导出。关页前请保存 JSON，交给邀请方指定的受限渠道。</p>
+    <aside>
+      <div class="kicker">投稿工作区</div>
+      <h1>贡献一道任务</h1>
+      <nav id="form-nav" aria-label="填写进度"></nav>
+      <div class="save-tools">
+        <button id="save" type="button">保存草稿到本机 ↓</button>
+        <button type="button" id="import">导入草稿或提案</button>
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+      </div>
+      <p class="note">网页不上传内容。离开前请保存草稿，下次导入即可继续。</p>
     </aside>
-    <div class="form-work">
-      <div class="form-toolbar">
-        <div class="toggle route-switch" role="group" aria-label="投稿类型">
+    <div class="work">
+      <div class="toolbar" id="resume">
+        <div class="switch route-switch" role="group" aria-label="投稿类型">
           <button type="button" data-route="existing" aria-pressed="true">已有场景加题</button>
           <button type="button" data-route="new" aria-pressed="false">新建或扩展场景</button>
         </div>
         <p id="route-hint"></p>
-        <div class="form-tools">
-          <button type="button" id="import">导入 JSON</button>
-          <input type="file" id="import-file" accept=".json,application/json" hidden>
-          <button type="button" id="sample">填入教学示例</button>
-          <button type="button" id="clear">清空此表</button>
-        </div>
-        <div class="file-links"><a id="blank-package" href="templates/existing/proposal.json" download>下载本类空表</a><a id="example-file" href="examples/existing.json" download="example.json">下载本类示例</a><a id="instructions" href="templates/existing/README.md">本类填写说明</a></div>
+        <div class="actions"><button type="button" id="sample">填入教学示例</button><button type="button" class="quiet" id="clear">清空此表</button>
+        <details class="download"><summary>离线填写</summary>
+        <div class="pair"><a id="blank-package" href="templates/existing/proposal.json" download>下载空表</a><a id="example-file" href="examples/existing.json" download="example.json">已填示例</a><a id="instructions" href="templates/existing/README.md">说明</a></div></details></div>
         <p id="load-status" class="feedback" role="status"></p>
       </div>
-      <noscript><p>请直接填写对应的空表 JSON。<a href="templates/existing/proposal.json" download>已有场景空表</a> · <a href="templates/new/proposal.json" download>新场景空表</a></p></noscript>
+      <noscript><p>在线填写需要启用 JavaScript。可直接填写 JSON。<a href="templates/existing/proposal.json" download>已有场景</a> · <a href="templates/new/proposal.json" download>新场景</a></p></noscript>
       <div id="questionnaires"></div>
+      <section class="handoff" id="handoff" aria-labelledby="after">
+        <h2 id="after">文件交给谁？</h2>
+        <p>有邀请人，请把文件发回邀请人指定的私密渠道，收到回复后才算交件。没有邀请人，可以<a href="https://github.com/bowen051206-collab/uvb-demo/issues/new?title=%E7%94%B3%E8%AF%B7%E6%8A%95%E7%A8%BF%E6%B8%A0%E9%81%93&amp;body=%E6%88%91%E5%B8%8C%E6%9C%9B%E8%81%94%E7%B3%BB%20UVB%20%E7%BB%B4%E6%8A%A4%E8%80%85%EF%BC%8C%E7%94%B3%E8%AF%B7%E5%8F%97%E9%99%90%E6%8A%95%E7%A8%BF%E6%B8%A0%E9%81%93%E3%80%82%0A%0A%E6%96%B9%E5%90%91%EF%BC%88%E9%80%89%E5%A1%AB%EF%BC%89%EF%BC%9A%E4%BC%9A%E8%AE%AE%20%2F%20%E6%96%B0%E5%9C%BA%E6%99%AF%0A%0A%E6%AD%A4%E5%A4%84%E5%85%AC%E5%BC%80%E5%8F%AF%E8%A7%81%EF%BC%8C%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%A2%98%E7%9B%AE%E3%80%81%E5%BD%95%E9%9F%B3%E3%80%81%E7%AD%94%E6%A1%88%E3%80%81%E8%81%94%E7%B3%BB%E6%96%B9%E5%BC%8F%E6%88%96%E4%BB%BB%E4%BD%95%E7%A7%81%E6%9C%89%E4%BF%A1%E6%81%AF%E3%80%82" target="_blank" rel="noopener noreferrer">在 GitHub 申请投稿渠道 ↗</a>。公开留言仅写方向，请勿上传文件、答案或个人信息。</p>
+        <button type="button" id="copy">复制交件说明</button><p role="status" id="copy-result"></p>
+      </section>
     </div>
   </main>
-  <footer class="mastfoot shell"><b>ultimate-voice-bench</b><a href="./#host">交付与验收</a></footer>
+  <footer class="shell"><span>Ultimate Voice Bench</span><span>投稿规范 v0.3.1</span><a href="./#spec">查看任务规范</a></footer>
   <datalist id="capabilities">
     <option value="1.1">1.1 旁听与点名</option>
     <option value="1.2">1.2 附和与打断</option>

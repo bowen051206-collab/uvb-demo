@@ -38,4 +38,6 @@ README.md       本说明
 
 ## 送交
 
+网页支持在本机保存草稿和重新导入。请使用“检查并导出”得到交件文件。还没有邀请人时，可[申请私下投稿渠道](https://github.com/bowen051206-collab/uvb-demo/issues/new?title=申请投稿渠道)。GitHub 留言公开可见，只写方向。请勿贴出提案、附件、答案或联系方式。
+
 可直接编辑空表，或用[网页表单](https://bowen051206-collab.github.io/uvb-demo/proposal.html?route=new)导出同格式的 `proposal.json`。通过邀请方指定的受限渠道交 JSON 与获准的附件，由 Host 人工确认收件。网页在浏览器本机处理文件。[本地校验工具](https://bowen051206-collab.github.io/uvb-demo/packages/validator.zip)只做结构预检。Host 用正例、业务拒绝和单项错例核对沙箱及证据后再安排审核。

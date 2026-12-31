@@ -14,8 +14,8 @@ const sourceHelp = {
   file: '写文件名、来源和关键片段。音频原件另走受限渠道。'
 }
 const routeHelp = {
-  existing: '沿用现有场景的工具、权限和状态。业务顺序留空时，Host 拟定后请你确认。',
-  new: '提交场景定义和一道完整的代表题。扩展时注明原版本及改动。'
+  existing: '写一件想让助手办的事。没有录音也可以，请在录音一栏说明需要听见什么。',
+  new: '说明要增加的业务规则，再用一道完整的题展示规则怎样影响结果。我们负责搭建模拟环境。'
 }
 const sections = document.querySelector('#questionnaires')
 const loadStatus = document.querySelector('#load-status')
@@ -44,10 +44,16 @@ function field(parent, name, title, {hint, placeholder, type = 'textarea', optio
 }
 
 function abilityField(parent, name, title) {
-  return field(parent, name, title, {
+  const select = field(parent, name, title, {
     type: 'select',
     options: [['', '请选择能力'], ...abilityOptions.map(option => [option.value, option.textContent])]
   })
+  const link=add(parent,'a','查看能力说明和例子 ↗','guide')
+  link.target='_blank'
+  link.rel='noopener'
+  select.onchange=()=>link.href='./#'+(select.value?'ability-'+select.value:'criteria')
+  select.onchange()
+  return select
 }
 
 function setStatus(node, message, error = false) {
@@ -68,12 +74,12 @@ function formValues(container) {
   return result
 }
 
-function download(proposal) {
+function download(proposal, filename = 'proposal.json') {
   const contents = JSON.stringify(proposal, null, 2) + '\n'
   const url = URL.createObjectURL(new Blob([contents], {type: 'application/json'}))
   const link = document.createElement('a')
   link.href = url
-  link.download = 'proposal.json'
+  link.download = filename
   document.body.append(link)
   link.click()
   link.remove()
@@ -100,6 +106,7 @@ function makeCheck(list, kind, values, example, onChange) {
     next.querySelector('select').focus()
     onChange()
   }
+  select.onchange()
   updateCheckLabels(list)
   return select
 }
@@ -126,18 +133,20 @@ function buildForm(kind, draft = {}) {
   function group(id, title, hint) {
     const section = add(form, 'section', '', 'form-section')
     section.id = kind + '-' + id
-    add(section, 'h2', title)
+    const heading = add(section, 'h2')
+    add(heading,'span', String(groups.length+1).padStart(2,'0'))
+    heading.append(title)
     if (hint) add(section, 'p', hint, 'section-intro')
     groups.push([section.id, title])
     return section
   }
   state.groups = groups
 
-  const task = group('task', '题目和用户委托', '未标选填的字段均为必填。')
+  const task = group('task', '用户想办什么事？', '把任务写成一句委托。只写助手有权知道的信息。标注“选填”的内容可以跳过。')
   const fieldPair = add(task, 'div', '', 'field-pair')
-  field(fieldPair, 'task.scene', isNew ? '场景名与原版本（如扩展）' : '沿用哪个场景与版本？', {type: 'input', placeholder: example.task.scene})
+  const sceneName = field(fieldPair, 'task.scene', isNew ? '场景名与原版本（如扩展）' : '沿用哪个场景与版本？', {type: 'input', placeholder: example.task.scene})
   field(fieldPair, 'task.title', isNew ? '代表题简称' : '题目简称', {type: 'input', placeholder: example.task.title})
-  abilityField(task, 'task.ability', '主考能力')
+  const primary = abilityField(task, 'task.ability', '你最想考哪项能力？')
   field(task, 'task.signal', '必须听到的关键声音、事实或时机', {placeholder: example.task.signal})
   field(task, 'task.request', '用户会怎么说？', {hint: '有追问时按轮次写原话。', placeholder: example.task.request})
   field(task, 'task.context', '助手开场知道什么？', {hint: '写可见的身份、资料、规则和工具。', placeholder: example.task.context})
@@ -166,15 +175,17 @@ function buildForm(kind, draft = {}) {
     mode.addEventListener('change', refreshEnvironment)
   }
 
-  const audio = group('audio', '录音来源与业务顺序')
+  const audio = group('audio', '提供什么录音？', '任选一种来源。我们负责制作提问音频和安排具体播放时间。')
   const source = field(audio, 'data.mode', '录音从哪里来？', {
-    type: 'select', options: [['', '请选择素材来源'], ['host', '请 Host 选材'], ['lead', '提供素材线索'], ['file', '提供音频原件']]
+    type: 'select', options: [['', '请选择素材来源'], ['host', '请 UVB 找录音'], ['lead', '提供素材线索'], ['file', '提供音频原件']]
   })
   const details = field(audio, 'data.details', '素材说明')
   const rights = field(audio, 'data.rights', '使用依据及范围', {
     hint: '提供原件时必填。说明是否允许内部评测、第三方处理或公开播放。', optional: true
   })
   const refreshSource = () => {
+    details.closest('label').querySelector('span').textContent = ({host:'需要我们找什么样的录音？', lead:'从哪里可以找到这段录音？',file:'文件名、来源和关键片段'})[source.value] || '录音需要包含什么？'
+    rights.closest('label').querySelector('span').textContent = '使用依据及范围' + (source.value==='file'?'（必填）':'（选填）')
     details.placeholder = sourceHelp[source.value] || ''
     rights.required = source.value === 'file'
     rights.setCustomValidity('')
@@ -185,30 +196,67 @@ function buildForm(kind, draft = {}) {
     placeholder: example.task.sequence, optional: !isNew
   })
 
-  const output = group('output', '预期输出与逐项判据')
+  const output = group('output', '什么结果算完成？')
   const expected = field(output, 'output.expected', '按情形写正确结果', {
     hint: '写业务终态、可接受的答复和禁止动作。',
     placeholder: example.output.expected
   })
-  add(output, 'p', isNew
+  const metrics = group('metrics', '如何判断对错？')
+  add(metrics, 'p', isNew
     ? '每条判据给出适用条件和正反例。逐情形核对预期输出中的独立要求是否都有判据。'
     : '每条判据单独核一个行为。正例写在上面的预期输出中，再逐条写单项错误例和证据。', 'section-intro check-intro')
-  const checks = add(output, 'div', '', 'check-list')
-  const more = add(output, 'button', '＋ 添加判据')
+  const checks = add(metrics, 'div', '', 'check-list')
+  const more = add(metrics, 'button', '＋ 继续添加一条判据')
   more.type = 'button'
-  const foot = add(form, 'div', '', 'export-panel')
-  add(foot, 'button', '导出 proposal.json', 'primary').type = 'submit'
-  add(foot, 'p', '导出后把文件与获准的附件交给 Host。')
+  const foot = group('export', '检查并导出')
+  const preview = add(foot, 'dl', '', 'preview')
+  const missing = add(foot, 'p', '', 'remaining')
+  add(foot, 'button', '导出 proposal.json ↓', 'btn primary').type = 'submit'
+  add(foot, 'p', '导出只会下载文件。还需要私下发给 UVB。','note')
   const exportStatus = add(foot, 'p', '', 'feedback')
   exportStatus.setAttribute('role', 'status')
 
+  function serialize() {
+    const {task, data, scene, output} = formValues(form)
+    if (!isNew && !task.sequence && !Object.hasOwn(draft.task || {}, 'sequence')) delete task.sequence
+    const rules = Array.from(checks.children, group => formValues(group))
+    return {schema: version, route: kind, task, data, ...(isNew ? {scene} : {}), output, checks: rules}
+  }
+  function refresh() {
+    const data=serialize()
+    const unresolved = node=>Array.from(node.querySelectorAll('[data-path][required]:enabled')).filter(c=>!c.value.trim())
+    const incomplete=unresolved(form)
+    if (route===kind) {
+      for (const link of formNav.querySelectorAll('a')) {
+        const group=form.querySelector(link.hash)
+        if (group) link.classList.toggle('ready',group===foot?incomplete.length===0:unresolved(group).length===0)
+      }
+    }
+    preview.replaceChildren()
+    const rows=[['任务',data.task.title],['委托',data.task.request],['预期结果',data.output.expected],
+      ['核验规则',data.checks.map((c,i)=>(i+1)+'. '+(c.ability||'待选能力')+'　'+(c.criterion||'待填写')).join('\n')],
+      ['交件清单',source.value==='file'?'proposal.json 和获准分享的录音原件':'proposal.json']]
+    for(const [key,value] of rows) {
+      add(preview,'dt',key)
+      add(preview,'dd',value||'待填写')
+    }
+    missing.textContent=incomplete.length?'还有 '+incomplete.length+' 个必填项未完成。':'必填项已填。请检查上面的任务和判据。'
+  }
+  state.serialize=serialize
+  state.refresh=refresh
   function edited() {
     state.dirty = true
     setStatus(loadStatus, '')
     setStatus(exportStatus, '')
     for (const control of form.querySelectorAll('[data-path]:invalid')) control.setCustomValidity('')
+    refresh()
   }
   form.addEventListener('input', edited)
+  form.addEventListener('change', edited)
+  form.addEventListener('invalid', event => {
+    const label=event.target.closest('label')?.querySelector('.field-label')
+    if (label && !exportStatus.textContent) setStatus(exportStatus,'请核对「'+label.textContent+'」。',true)
+  },true)
   more.onclick = () => {
     makeCheck(checks, kind, {}, example.checks[0], edited).focus()
     edited()
@@ -218,10 +266,16 @@ function buildForm(kind, draft = {}) {
     const value = control.dataset.path.split('.').reduce((data, key) => data?.[key], draft)
     if (value !== undefined) control.value = value
   }
+  if(!isNew && !draft.task) sceneName.value=example.task.scene
+  primary.onchange()
   refreshSource()
   refreshEnvironment()
   for (const rule of draft.checks || [{}]) makeCheck(checks, kind, rule, example.checks[0], edited)
 
+  primary.addEventListener('change',()=>{
+    const first=checks.querySelector('select')
+    if (!first.value && primary.value) { first.value=primary.value;first.onchange();refresh() }
+  })
   form.addEventListener('submit', event => {
     event.preventDefault()
     const fail = (control, message) => {
@@ -233,9 +287,8 @@ function buildForm(kind, draft = {}) {
       if (!control.value.trim()) return fail(control, '请填写具体内容。')
     }
     if (rights.value && !rights.value.trim()) return fail(rights, '请填写使用范围，或留空。')
-    const {task, data, scene, output} = formValues(form)
-    if (!isNew && !task.sequence && !Object.hasOwn(draft.task || {}, 'sequence')) delete task.sequence
-    const rules = Array.from(checks.children, group => formValues(group))
+    const proposal=serialize()
+    const {task, checks:rules}=proposal
     const mismatch = rules.findIndex(rule => rule.failure.trim() === (isNew ? rule.positive : expected.value).trim())
     if (mismatch !== -1) {
       return fail(checks.children[mismatch].querySelector('[data-path="failure"]'), '请让这一条的正例和错误例能区分。')
@@ -243,9 +296,9 @@ function buildForm(kind, draft = {}) {
     if (!rules.some(rule => rule.ability === task.ability)) {
       return fail(checks.querySelector('select'), '至少一条判据要对应主考能力。')
     }
-    download({schema: version, route: kind, task, data, ...(isNew ? {scene} : {}), output, checks: rules})
+    download(proposal)
     state.dirty = false
-    setStatus(exportStatus, '已生成 proposal.json，请在浏览器下载列表查看。')
+    setStatus(exportStatus, '已生成 proposal.json。请从下载列表取出文件，按下方说明交件。')
   })
   return state
 }
@@ -300,6 +353,7 @@ function selectRoute(kind) {
   document.querySelector('#instructions').href = 'templates/' + kind + '/README.md'
   formNav.replaceChildren()
   for (const [id, title] of forms.get(kind).groups) add(formNav, 'a', title).href = '#' + id
+  forms.get(kind).refresh()
   setStatus(loadStatus, '')
 }
 
@@ -315,6 +369,21 @@ function loadForm(kind, draft, message, dirty = false) {
   return true
 }
 
+// Keep the browser and Host parser in agreement on duplicate field names.
+function parseFile(text) {
+  const value=JSON.parse(text)
+  const stack=[]
+  for (const m of text.matchAll(/"(?:\\.|[^"\\])*"|[{}]/g)) {
+    if (m[0]==='{') stack.push(new Set())
+    else if (m[0]==='}') stack.pop()
+    else if (/^\s*:/.test(text.slice(m.index+m[0].length))) {
+      const key=JSON.parse(m[0])
+      if(stack.at(-1).has(key)) throw Error('重复字段 '+key)
+      stack.at(-1).add(key)
+    }
+  }
+  return value
+}
 const picker = document.querySelector('#import-file')
 document.querySelector('#import').onclick = () => picker.click()
 picker.onchange = async () => {
@@ -323,8 +392,9 @@ picker.onchange = async () => {
   try {
     let draft
     try {
-      draft = JSON.parse((await file.text()).replace(/^\uFEFF/, ''))
-    } catch {
+      draft = parseFile(new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()))
+    } catch (error) {
+      if (error.message.startsWith('重复字段')) throw error
       throw Error('无法读取 JSON，请检查文件格式。')
     }
     validateDraft(draft)
@@ -338,9 +408,30 @@ picker.onchange = async () => {
 document.querySelector('#sample').onclick = () => loadForm(route, examples[route], '已填入教学示例，可以查看或编辑。')
 document.querySelector('#clear').onclick = () => loadForm(route, {}, '已清空此类表单。')
 for (const button of document.querySelectorAll('[data-route]')) {
-  button.onclick = () => selectRoute(button.dataset.route)
+  button.onclick = () => {
+    selectRoute(button.dataset.route)
+    if(location.protocol.startsWith('http')) history.replaceState(null,'','?route='+route)
+  }
 }
 const params = new URLSearchParams(location.search)
 const initialRoute = params.get('route') === 'new' ? 'new' : 'existing'
 if (params.get('view') === 'example') loadForm(initialRoute, examples[initialRoute], '当前显示教学示例，可以查看或编辑。')
 else selectRoute(initialRoute)
+
+
+document.querySelector('#save').onclick = () => {
+  const current=forms.get(route)
+  download(current.serialize(),'uvb-'+route+'-draft.json')
+  current.dirty=false
+  setStatus(loadStatus,'已生成本机草稿。下次选择“导入草稿或提案”，继续填写。正式交件前请检查并导出。')
+}
+document.querySelector('#copy').onclick=async()=>{
+  const p=forms.get(route).serialize()
+  const message='你好，我想给 Ultimate Voice Bench '+(route==='new'?'提交场景和代表题':'提交一道题')+'。'+(p.task.title?'题名是“'+p.task.title+'”。':'')+'随附 proposal.json'+(p.data.mode==='file'?' 和授权录音':'')+'，请确认收到。'
+  const feedback=document.querySelector('#copy-result')
+  try { await navigator.clipboard.writeText(message);feedback.textContent='交件说明已复制，发送前请附上文件。' }
+  catch { feedback.textContent=message }
+}
+window.addEventListener('beforeunload',event=>{
+  if([...forms.values()].some(x=>x.dirty)){event.preventDefault();event.returnValue=true}
+})
