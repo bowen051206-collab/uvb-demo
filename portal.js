@@ -134,36 +134,167 @@ function taskCard(parent, task) {
   }
 }
 
-async function tasksPage() {
-  const label = $('#task-status')
-  const list = $('#task-list')
-  const catalog = await load('data/tasks-catalog.json','uvb-tasks/0.4')
-  let scene = Object.hasOwn(domains,searchParams.get('scene')) ? searchParams.get('scene') : ''
-  const inputs = ['task-family','task-track','task-visibility'].map(id=>$('#'+id))
-  function paint() {
-    const [group, track, visibility] = inputs.map(input=>input.value)
-    list.replaceChildren()
-    if (visibility === 'held_out') {
-      label.textContent = catalog.held_out.notice
-      if (catalog.held_out.count !== null) node(list,'p','已公布数量 '+catalog.held_out.count)
-      return
+function emptyScene(target) {
+  const panel = node(target,'div',null,'scene-empty')
+  node(panel,'h2','该场景暂未上线评测数据')
+  node(panel,'p','待新场景接入。欢迎提交场景申请。')
+  node(panel,'a','前往 Contribute ↗').href='contribute.html'
+}
+
+function showPilot(target, task, move) {
+  target.replaceChildren()
+  const heading = node(target,'div',null,'pilot-title')
+  node(heading,'p',task.number+' · Meeting 会议','kicker')
+  node(heading,'h2',task.title)
+  node(heading,'p',task.goal)
+  const tags = node(heading,'div',null,'pilot-tags')
+  node(tags,'span','主考 '+task.primary,'status-chip')
+  for(const id of task.ability_ids.filter(id=>id!==task.primary)) node(tags,'span',id,'status-chip')
+  for(const track of task.tracks) node(tags,'span','Track '+track,'status-chip')
+  if(task.note) node(heading,'p',task.note,'note')
+  const armButtons = node(target,'div',null,'portal-tabs case-tabs')
+  armButtons.setAttribute('role','group')
+  armButtons.setAttribute('aria-label','情形')
+  const body = node(target,'div',null,'pilot-content')
+  function render(arm) {
+    body.replaceChildren()
+    const grid = node(body,'div',null,'pilot-elements')
+    const taskPanel = card(grid,'01 Task','考什么')
+    info(taskPanel,'评测目标',task.goal)
+    info(taskPanel,'声音为什么必要',task.voice_signal)
+    node(taskPanel,'a','查看主考能力标准 ↗').href='docs.html#ability-'+task.primary
+
+    const dataPanel = card(grid,'02 Data & Timeline','听什么，何时播放')
+    const timeline = node(dataPanel,'ol',null,'pilot-timeline')
+    for(const row of arm.timeline) {
+      const item = node(timeline,'li')
+      node(item,'strong',row.label)
+      node(item,'p',row.detail)
     }
-    const items = catalog.tasks.filter(task =>
-      (!scene || task.scene===scene) && (!track || task.tracks.includes(track)) &&
-      (!group || task.ability_ids.some(code=>code.startsWith(group+'.'))) && (!visibility || task.visibility===visibility))
-    label.textContent = items.length ? '找到 '+items.length+' 道任务' :
-      visibility==='released_index' ? catalog.pilot25.notice : '当前条件下没有公开任务。'
-    for (const task of items) taskCard(list,task)
-    const linked = document.getElementById(location.hash.slice(1))
-    if (linked?.matches('.task-card')) {
-      linked.open = true
-      linked.scrollIntoView()
+    const tracks = node(dataPanel,'div',null,'pilot-audio')
+    for(const clip of arm.clips) {
+      const panel = node(tracks,'div',null,'pilot-clip')
+      node(panel,'h4',clip.label+' · '+seconds(clip.duration_ms))
+      if(clip.src) {
+        audioPlayer(panel,clip)
+        const link = node(panel,'a','来源与许可')
+        link.href=clip.credits
+      } else node(panel,'p','原声音轨未获准在公开站播放或下载。获授权的项目成员可查内部 Review。','note')
+      const words = node(panel,'details')
+      node(words,'summary',clip.transcript?.length?'查看转录与中文译文':'查看双语脱敏转述')
+      if(clip.transcript?.length){
+        for(const line of clip.transcript){
+          const passage=node(words,'div',null,'transcript-line')
+          node(passage,'span',seconds(line.at_ms),'status-chip')
+          node(passage,'p',line.en).lang='en'
+          node(passage,'p',line.zh)
+        }
+      }else{
+        node(words,'p',clip.zh)
+        node(words,'p',clip.en).lang='en'
+      }
+    }
+
+    const inputPanel = card(grid,'03 Input','助手开场看到什么')
+    info(inputPanel,'身份',arm.input.role)
+    info(inputPanel,'公开规则',arm.input.rules)
+    node(inputPanel,'h4','开场已知信息')
+    node(inputPanel,'pre',arm.input.context)
+    node(inputPanel,'h4','可用工具')
+    if(!arm.input.tools.length) node(inputPanel,'p','本情形无可用工具。')
+    for(const tool of arm.input.tools) {
+      const schema = node(inputPanel,'details')
+      node(schema,'summary',tool.name)
+      if(tool.description)node(schema,'p',tool.description)
+      node(schema,'pre',JSON.stringify(tool.parameters,null,2))
+    }
+
+    const outputPanel = card(grid,'04 Output','预期结果与禁区')
+    info(outputPanel,'业务或交互终态',arm.output.state)
+    info(outputPanel,'可接受答复要点',arm.output.reply)
+    info(outputPanel,'禁止动作与副作用',arm.output.forbidden)
+
+    const rubricPanel = card(grid,'05 Rubrics','怎样判对错')
+    for(const [i,rule] of arm.rubrics.entries()) {
+      const row = node(rubricPanel,'details',null,'rubric-row')
+      node(row,'summary',String(i+1).padStart(2,'0')+' · '+rule.ability+' · 第 '+rule.turn+' 问 · '+rule.method)
+      info(row,'通过标准',rule.criterion)
+      info(row,'错误判定',rule.fail)
+      info(row,'证据',rule.evidence)
+    }
+    const links = node(body,'div',null,'pair task-links')
+    node(links,'a','查看这道题的公开回放状态 ↗').href='traces.html?task='+task.number.toLowerCase()
+    node(links,'a','查看会议榜单进度 ↗').href='leaderboard.html?scene=meeting'
+  }
+  for(const [index,arm] of task.arms.entries()){
+    const control=node(armButtons,'button',arm.label)
+    control.type='button'
+    control.setAttribute('aria-pressed',String(!index))
+    control.onclick=()=>{
+      for(const button of armButtons.children)button.setAttribute('aria-pressed',String(control===button))
+      render(arm)
     }
   }
-  domainTabs($('#task-domains'),scene,true,id=>{ scene=id; paint() })
-  for (const input of inputs) input.onchange = paint
-  node($('#task-pools'),'p',catalog.pilot25.notice)
-  node($('#task-pools'),'p',catalog.held_out.notice)
+  render(task.arms[0])
+  if(move) {
+    const title=heading.querySelector('h2')
+    title.tabIndex=-1
+    title.focus()
+  }
+}
+
+async function tasksPage() {
+  const status = $('#task-status')
+  const list = $('#task-list')
+  const detail = $('#task-detail')
+  const catalog = await load('data/tasks-catalog.json','uvb-tasks/0.4')
+  const items = catalog.tasks.filter(row=>row.visibility==='pilot25')
+  const example = catalog.tasks.find(row=>row.id==='meeting/cost-check')
+  const requested = (searchParams.get('task')||location.hash.slice(1)).toLowerCase()
+  let current = items.find(task=>task.number.toLowerCase()===requested || task.id.replace('/','-')===requested)?.id
+  let scene = Object.hasOwn(domains,searchParams.get('scene')) ? searchParams.get('scene') : 'meeting'
+  const search = $('#task-search')
+  const group = $('#task-family')
+  const track = $('#task-track')
+  function paint() {
+    list.replaceChildren(); detail.replaceChildren()
+    $('#task-controls').hidden=scene!=='meeting'
+    list.hidden=scene!=='meeting'
+    if(scene!=='meeting') { status.textContent=''; emptyScene(detail); return }
+    if((requested==='cost-check'||requested==='meeting-cost-check')&&example&&!search.value&&!group.value&&!track.value) {
+      status.textContent='会议教学样例 · Pilot25 之外'
+      node(list,'a','返回 Pilot25 全部题目').href='tasks.html?scene=meeting'
+      taskCard(detail,example)
+      detail.querySelector('.task-card').open=true
+      return
+    }
+    const query=search.value.toLowerCase().trim()
+    const found=items.filter(task=>
+      (!group.value||task.ability_ids.some(id=>id.startsWith(group.value+'.'))) &&
+      (!track.value||task.tracks.includes(track.value)) &&
+      (!query||[task.number,task.title,task.goal,task.voice_signal,...task.ability_ids].join(' ').toLowerCase().includes(query)))
+    status.textContent=found.length?'显示 '+found.length+' / '+items.length+' 道会议题':'没有符合条件的会议题。'
+    if(!found.length)return
+    if(!found.some(task=>task.id===current))current=found[0].id
+    const buttons=found.map(task=>{
+      const button=node(list,'button',null,'task-index-button')
+      button.type='button'
+      node(button,'code',task.number)
+      node(button,'span',task.title)
+      button.setAttribute('aria-current',task.id===current?'true':'false')
+      button.setAttribute('aria-label',task.number+' '+task.title)
+      button.onclick=()=>{
+        current=task.id
+        history.replaceState(null,'','?scene=meeting&task='+task.number.toLowerCase())
+        for(const item of buttons)item.setAttribute('aria-current',item===button?'true':'false')
+        showPilot(detail,task,true)
+      }
+      return button
+    })
+    showPilot(detail,found.find(task=>task.id===current),false)
+  }
+  domainTabs($('#task-domains'),scene,false,id=>{scene=id;paint()})
+  search.oninput=group.onchange=track.onchange=paint
   paint()
 }
 
@@ -194,10 +325,21 @@ async function leaderboardPage() {
   const body = $('#board-rows')
   const states = {published:'已发布',provisional:'非冻结',blocked:'待定'}
   function paint() {
+    const nonMeeting=scene!=='meeting'
+    for(const selector of ['.queue','#board-controls','.table-scroll','#board-links']) $(selector).hidden=nonMeeting
+    const empty=$('#board-empty')
+    empty.replaceChildren()
+    if(nonMeeting) {
+      report.textContent=''
+      body.replaceChildren()
+      emptyScene(empty)
+      return
+    }
     const table = board.value.tables.find(row=>row.scene===scene && row.track===track.value && row.board===kind.value)
     const metric = track.value==='A'?'TTFA':'TTFT'
     $('#board-latency').textContent = metric+' P50 / P90'
-    report.textContent = table?.notice || '此筛选组合暂无发布记录。'
+    report.textContent = table?.state==='published' ? table.notice :
+      'Pilot25 榜单待 Q18、Q19 正式收尾后发布。当前可查看题目与教学回放。'
     if (table?.version) report.textContent += ' · '+table.version
     body.replaceChildren()
     if (table?.state!=='published' || !table.rows.length) {
@@ -270,11 +412,14 @@ async function tracesPage() {
   const catalog = await load('data/tasks-catalog.json','uvb-tasks/0.4')
   const info = $('#trace-status')
   const target = $('#trace-view')
-  if (!catalog.traces.length) { info.textContent='暂无可展示轨迹。'; return }
+  const list = $('#trace-list')
+  let scene = Object.hasOwn(domains,searchParams.get('scene')) ? searchParams.get('scene') : 'meeting'
+  const targetTask = searchParams.get('task')
+  const isPilot = /^q(?:0[1-9]|1\d|2[0-5])$/.test(targetTask||'')
   let selection = 0
   async function show(trace, button) {
     const turn = ++selection
-    for (const item of $('#trace-list').children) item.setAttribute('aria-pressed', String(item===button))
+    for (const item of list.children) item.setAttribute('aria-pressed', String(item===button))
     info.textContent = '正在加载轨迹。'
     target.replaceChildren()
     try {
@@ -284,18 +429,39 @@ async function tracesPage() {
       info.textContent = data.kind==='teaching_replay' ? '教学回放 · 时间为演示编排，三席未投票。' :
         [data.system,data.track?'Track '+data.track:''].filter(Boolean).join(' · ')
       traceContent(target,data,catalog.tasks.find(t=>t.id===data.task_id)?.assets || [])
+      node(target,'a','查看对应会议样例 ↗').href='tasks.html?task=cost-check'
     } catch {
       if (turn===selection) info.textContent = '暂时无法读取此轨迹。'
     }
   }
-  for (const trace of catalog.traces) {
-    const button = node($('#trace-list'),'button',trace.label)
-    button.type='button'
-    button.onclick=()=>show(trace,button)
+  function paint() {
+    selection++
+    list.replaceChildren(); target.replaceChildren()
+    const nonMeeting = scene!=='meeting'
+    list.parentElement.hidden=nonMeeting
+    $('.page-note').hidden=nonMeeting
+    if(nonMeeting) {
+      info.textContent=''
+      emptyScene(target)
+      return
+    }
+    const traces = catalog.traces.filter(entry=>entry.task_id.startsWith(scene+'/'))
+    for (const trace of traces) {
+      const button = node(list,'button',trace.label)
+      button.type='button'
+      button.onclick=()=>show(trace,button)
+    }
+    if(isPilot) {
+      info.textContent=targetTask.toUpperCase()+' 的正式作答回放待发布。可另选会议教学回放。'
+      node(target,'a','返回 '+targetTask.toUpperCase()+' 题卡').href='tasks.html?task='+targetTask
+      return
+    }
+    if(!traces.length) {info.textContent='暂无公开回放。';return}
+    const index = Math.max(0,traces.findIndex(trace=>trace.id===searchParams.get('trace')))
+    return show(traces[index],list.children[index])
   }
-  const index = catalog.traces.findIndex(trace=>trace.id===searchParams.get('trace'))
-  const active = Math.max(0,index)
-  await show(catalog.traces[active],$('#trace-list').children[active])
+  domainTabs($('#trace-domains'),scene,false,id=>{scene=id;paint()})
+  await paint()
 }
 
 for (const [status, page] of [['#task-status',tasksPage],['#board-status',leaderboardPage],['#trace-status',tracesPage]]) {

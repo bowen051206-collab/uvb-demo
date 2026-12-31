@@ -14,18 +14,19 @@
     <nav aria-label="主导航"><a href="./" title="首页">Home</a><a href="tasks.html" title="题库">Tasks</a><a href="leaderboard.html" aria-current="page" title="榜单">Leaderboard</a><a href="traces.html" title="轨迹">Traces</a><a href="docs.html" title="文档">Docs</a><a href="contribute.html" title="投稿">Contribute</a></nav>
   </div></header>
   <main class="shell portal-page" id="main">
-    <div class="page-head"><h1>榜单</h1><p>结果按场景、轨道与榜型展示。每个系统的分母随行列出。</p></div>
+    <div class="page-head"><h1>榜单</h1><p>会议评测分别展示实时语音和音频入文字出两轨。每个系统的分母随行列出。</p></div>
     <section class="queue" aria-labelledby="queue-label"><div class="chapterhead"><h2 id="queue-label">Live Pipeline Queue</h2><span id="queue-mode" role="status">正在加载</span></div><ol class="flow-diagram queue-grid" id="queue-stages"></ol></section>
     <div id="board-domains" class="portal-tabs" role="group" aria-label="应用场景"></div>
-    <div class="portal-controls">
+    <div class="portal-controls" id="board-controls">
       <label>轨道 <select id="board-track"><option value="A">Track A · 实时语音</option><option value="B">Track B · 音频入文字出</option></select></label>
       <label>榜型 <select id="board-kind"><option value="community_live">Community Live · 社区榜</option><option value="official_frozen">Official Frozen · 冻结榜</option><option value="internal_snapshot">Internal Snapshot · 非冻结</option></select></label>
     </div>
     <p id="board-status" class="portal-status" role="status">正在加载榜单。</p>
+    <div id="board-empty"></div>
     <div class="table-scroll" role="region" tabindex="0" aria-label="榜单表格">
       <table class="portal-table"><thead><tr><th scope="col">系统 / Harness</th><th scope="col">Pass Rate / 分母</th><th scope="col">能力分项</th><th scope="col" id="board-latency">TTFA P50 / P90</th><th scope="col">Token / 覆盖</th><th scope="col">Reference Cost</th><th scope="col">Channel Cost</th><th scope="col">状态</th></tr></thead><tbody id="board-rows"></tbody></table>
     </div>
-    <p class="note"><a href="docs.html#agent">查看首响、Token 和费用口径 ↗</a></p>
+    <p class="note" id="board-links"><a href="tasks.html?scene=meeting">查看 25 道会议题</a> · <a href="traces.html?scene=meeting">查看会议教学回放</a> · <a href="docs.html#agent">查看计量口径</a></p>
   </main>
   <footer class="shell"><span>Ultimate Voice Bench</span><a href="docs.html">评测与投稿规范</a><a href="https://github.com/bowen051206-collab/uvb-demo">GitHub ↗</a></footer>
 </body>

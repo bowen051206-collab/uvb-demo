@@ -14,16 +14,18 @@
     <nav aria-label="主导航"><a href="./" title="首页">Home</a><a href="tasks.html" aria-current="page" title="题库">Tasks</a><a href="leaderboard.html" title="榜单">Leaderboard</a><a href="traces.html" title="轨迹">Traces</a><a href="docs.html" title="文档">Docs</a><a href="contribute.html" title="投稿">Contribute</a></nav>
   </div></header>
   <main class="shell portal-page" id="main">
-    <div class="page-head"><h1>任务库</h1><p>公开教学题可以试听并展开，查看任务、数据、输入、输出与逐项判据。</p></div>
+    <div class="page-head"><h1>任务库</h1><p>查看 Pilot25 的 25 道会议题，包括声音、编排、开场信息、预期结果和评分标准。</p></div>
     <div id="task-domains" class="portal-tabs" role="group" aria-label="应用场景"></div>
-    <div class="portal-controls">
+    <div class="portal-controls" id="task-controls">
+      <label>搜索 <input type="search" id="task-search" placeholder="例如 Q19、在途、4.4"></label>
       <label>能力组 <select id="task-family"><option value="">全部</option><option value="1">1 · 对话交互</option><option value="2">2 · 上下文与记忆</option><option value="3">3 · 语音理解</option><option value="4">4 · 任务执行</option><option value="5">5 · 权限与边界</option></select></label>
       <label>轨道 <select id="task-track"><option value="">全部</option><option value="A">Track A · 实时语音</option><option value="B">Track B · 音频入文字出</option></select></label>
-      <label>公开范围 <select id="task-visibility"><option value="">全部</option><option value="public_sample">公开样题</option><option value="released_index">Pilot25 脱敏目录</option><option value="held_out">留出集汇总</option></select></label>
     </div>
     <p class="portal-status" id="task-status" role="status">正在加载任务目录。</p>
-    <div id="task-list"></div>
-    <aside class="index-note" id="task-pools" aria-label="评测集发布状态"></aside>
+    <div class="task-workspace">
+      <nav id="task-list" aria-label="Pilot25 题号"></nav>
+      <div id="task-detail"></div>
+    </div>
   </main>
   <footer class="shell"><span>Ultimate Voice Bench</span><a href="docs.html">评测与投稿规范</a><a href="https://github.com/bowen051206-collab/uvb-demo">GitHub ↗</a></footer>
 </body>

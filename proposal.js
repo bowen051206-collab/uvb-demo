@@ -51,7 +51,7 @@ function abilityField(parent, name, title) {
   const link=add(parent,'a','查看能力说明和例子 ↗','guide')
   link.target='_blank'
   link.rel='noopener'
-  select.onchange=()=>link.href='./#'+(select.value?'ability-'+select.value:'criteria')
+  select.onchange=()=>link.href='docs.html#'+(select.value?'ability-'+select.value:'criteria')
   select.onchange()
   return select
 }
@@ -144,7 +144,7 @@ function buildForm(kind, draft = {}) {
   }
   state.groups = groups
 
-  const task = group('task', 'Task · 考什么', '选一个主考，写出必须听见的信息。标注“选填”的可跳过。')
+  const task = group('task', 'Task · 考什么', '先想一件现实中会委托语音助手的事，再选最想考的一项能力。')
   const fieldPair = add(task, 'div', '', 'field-pair')
   const sceneName = field(fieldPair, 'task.scene', isNew ? '场景名与原版本（如扩展）' : '沿用哪个场景与版本？', {type: 'input', placeholder: example.task.scene})
   field(fieldPair, 'task.title', isNew ? '代表题简称' : '题目简称', {type: 'input', placeholder: example.task.title})
@@ -175,7 +175,9 @@ function buildForm(kind, draft = {}) {
     mode.addEventListener('change', refreshEnvironment)
   }
 
-  const audio = group('audio', 'Data · 听什么', '任选一种来源。Host 补提问音轨和具体播放时间。')
+  const audio = group('audio', 'Data · 听什么', isNew
+    ? '告诉我们要听见什么，以及哪一步必须先发生。UVB 根据你的说明做音轨和播放时间轴。'
+    : '说明要听见什么即可。UVB 负责设计播放顺序和时间轴；只有时机影响题意时才需补充。')
   const source = field(audio, 'data.mode', '录音从哪里来？', {
     type: 'select', options: [['', '请选择素材来源'], ['host', '请 UVB 找录音'], ['lead', '提供素材线索'], ['file', '提供音频原件']]
   })
@@ -191,14 +193,15 @@ function buildForm(kind, draft = {}) {
     rights.setCustomValidity('')
   }
   source.addEventListener('change', refreshSource)
-  field(audio, 'task.sequence', isNew ? '逐问的业务顺序与分支' : '业务顺序（选填）', {
-    hint: isNew ? '说明何时开始、以什么触发、没触发怎么办、等到何时。Host 制作实际播放时间轴。' : '有追问、插话或改口时注明触发事件。留空时由 Host 拟定后交你确认。',
+  field(audio, 'task.sequence', isNew ? '这些事按什么顺序发生？' : '先后时机有什么讲究？（选填）', {
+    hint: isNew ? '说清用户何时开口、要等到什么、遇到拒绝或没等到又怎么办。具体时间轴由 UVB 制作。' : '例如“助手还在查手册时，用户插问一句”。日常问答可以留空，UVB 拟好后请你确认。',
     placeholder: example.task.sequence, optional: !isNew
   })
 
-  const input = group('input', 'Input · 助手能知道什么')
-  field(input, 'task.request', '用户会怎么说？', {hint: '有追问时按轮次写原话。', placeholder: example.task.request})
-  field(input, 'task.context', '助手开场知道什么？', {hint: '写可见的身份、资料、规则和工具。', placeholder: example.task.context})
+  const input = group('input', 'Input · 委托和开场信息')
+  field(input, 'task.request', '用户怎么说？', {hint: '写下用户会说的原话。后续追问可另起一行，注明是哪一问。', placeholder: example.task.request})
+  field(input, 'task.context', '开场时，助手已经知道什么？', {hint: '例如当前登录的是谁、提前给它的资料、允许的操作、可用工具。', placeholder: example.task.context})
+  add(input, 'p', '工具调用之后才查出的库存、手册条目或回执，不属于开场信息。请在预期结果或场景规则里说明。', 'field-note')
   const output = group('output', 'Output · 什么结果算完成')
   const expected = field(output, 'output.expected', '按情形写正确结果', {
     hint: '写业务终态、可接受的答复和禁止动作。',
@@ -211,7 +214,7 @@ function buildForm(kind, draft = {}) {
   const checks = add(metrics, 'div', '', 'check-list')
   const more = add(metrics, 'button', '＋ 继续添加一条判据')
   more.type = 'button'
-  const foot = group('export', '检查并导出')
+  const foot = group('export', '提交与交件去向', '先在本机检查并下载。通过邀请人的私密渠道交给 UVB；没有邀请人时，可用 GitHub 申请收件渠道。')
   const missing = add(foot, 'p', '', 'remaining')
   add(foot, 'button', '导出 proposal.json ↓', 'btn primary').type = 'submit'
   const attach = add(foot, 'fieldset', '', 'audio-bundle')
@@ -228,7 +231,10 @@ function buildForm(kind, draft = {}) {
   simulation.type = 'button'
   const simulationResult = add(foot, 'div', '', 'simulation-result')
   simulationResult.setAttribute('aria-live', 'polite')
-  add(foot, 'p', '导出只会下载文件。还需要私下发给 UVB。','note')
+  const handoff = add(foot, 'div', '', 'form-handoff')
+  const instructions = add(handoff, 'a', '查看交件方式与 GitHub 申请入口 ↗')
+  instructions.href = '#handoff'
+  add(handoff, 'p', '服务器收件接口接入后，可以在网页直接提交并查看进度。当前公开页只在本机读写文件。','note')
   const exportStatus = add(foot, 'p', '', 'feedback')
   exportStatus.setAttribute('role', 'status')
   let step = 0

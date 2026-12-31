@@ -76,4 +76,6 @@ if (filter && input) {
   $('#empty button').onclick=()=>{filter.value=input.value='';search();input.focus()}
   window.addEventListener('hashchange',reveal)
   reveal()
+} else if (/^#ability-[1-5]\.\d$/.test(location.hash)) {
+  location.replace('docs.html'+location.hash)
 }

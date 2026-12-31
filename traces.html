@@ -14,7 +14,9 @@
     <nav aria-label="主导航"><a href="./" title="首页">Home</a><a href="tasks.html" title="题库">Tasks</a><a href="leaderboard.html" title="榜单">Leaderboard</a><a href="traces.html" aria-current="page" title="轨迹">Traces</a><a href="docs.html" title="文档">Docs</a><a href="contribute.html" title="投稿">Contribute</a></nav>
   </div></header>
   <main class="shell portal-page" id="main">
-    <div class="page-head"><h1>评测轨迹</h1><p>按同一时间轴查看声音、助手答复、工具调用和沙箱变化。</p></div>
+    <div class="page-head"><h1>答卷回放</h1><p>Tasks 是考卷与评分标准。Traces 是某次作答和阅卷的回放，可以看助手说了什么、等了多久、调了哪些工具、每条判据怎样判。</p></div>
+    <div id="trace-domains" class="portal-tabs" role="group" aria-label="应用场景"></div>
+    <p class="page-note">目前只提供会议教学回放。它们使用预设回复和时间，不代表 Pilot25 模型成绩。</p>
     <div class="trace-layout">
       <aside><h2>选择一份轨迹</h2><div id="trace-list" class="trace-links"></div></aside>
       <section aria-label="轨迹详情">

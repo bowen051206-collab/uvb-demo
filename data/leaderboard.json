@@ -8,7 +8,7 @@
       "board": "community_live",
       "version": null,
       "state": "unavailable",
-      "notice": "当前没有获准发布的分数。",
+      "notice": "Pilot25 榜单待 Q18、Q19 正式收尾后发布。",
       "rows": []
     },
     {
@@ -17,7 +17,7 @@
       "board": "official_frozen",
       "version": null,
       "state": "unavailable",
-      "notice": "当前还没有冻结榜版本。",
+      "notice": "Pilot25 榜单待 Q18、Q19 正式收尾后发布。",
       "rows": []
     },
     {
@@ -26,7 +26,7 @@
       "board": "internal_snapshot",
       "version": null,
       "state": "awaiting_release",
-      "notice": "Pilot25 历史快照待发布。",
+      "notice": "Pilot25 榜单待 Q18、Q19 正式收尾后发布。",
       "rows": []
     },
     {
@@ -35,7 +35,7 @@
       "board": "community_live",
       "version": null,
       "state": "unavailable",
-      "notice": "当前没有获准发布的分数。",
+      "notice": "Pilot25 榜单待 Q18、Q19 正式收尾后发布。",
       "rows": []
     },
     {
@@ -44,7 +44,7 @@
       "board": "official_frozen",
       "version": null,
       "state": "unavailable",
-      "notice": "当前还没有冻结榜版本。",
+      "notice": "Pilot25 榜单待 Q18、Q19 正式收尾后发布。",
       "rows": []
     },
     {
@@ -53,169 +53,7 @@
       "board": "internal_snapshot",
       "version": null,
       "state": "awaiting_release",
-      "notice": "Pilot25 历史快照待发布。",
-      "rows": []
-    },
-    {
-      "scene": "shopping",
-      "track": "A",
-      "board": "community_live",
-      "version": null,
-      "state": "unavailable",
-      "notice": "当前没有获准发布的分数。",
-      "rows": []
-    },
-    {
-      "scene": "shopping",
-      "track": "A",
-      "board": "official_frozen",
-      "version": null,
-      "state": "unavailable",
-      "notice": "当前还没有冻结榜版本。",
-      "rows": []
-    },
-    {
-      "scene": "shopping",
-      "track": "A",
-      "board": "internal_snapshot",
-      "version": null,
-      "state": "unavailable",
-      "notice": "当前没有获准发布的分数。",
-      "rows": []
-    },
-    {
-      "scene": "shopping",
-      "track": "B",
-      "board": "community_live",
-      "version": null,
-      "state": "unavailable",
-      "notice": "当前没有获准发布的分数。",
-      "rows": []
-    },
-    {
-      "scene": "shopping",
-      "track": "B",
-      "board": "official_frozen",
-      "version": null,
-      "state": "unavailable",
-      "notice": "当前还没有冻结榜版本。",
-      "rows": []
-    },
-    {
-      "scene": "shopping",
-      "track": "B",
-      "board": "internal_snapshot",
-      "version": null,
-      "state": "unavailable",
-      "notice": "当前没有获准发布的分数。",
-      "rows": []
-    },
-    {
-      "scene": "customer-service",
-      "track": "A",
-      "board": "community_live",
-      "version": null,
-      "state": "unavailable",
-      "notice": "当前没有获准发布的分数。",
-      "rows": []
-    },
-    {
-      "scene": "customer-service",
-      "track": "A",
-      "board": "official_frozen",
-      "version": null,
-      "state": "unavailable",
-      "notice": "当前还没有冻结榜版本。",
-      "rows": []
-    },
-    {
-      "scene": "customer-service",
-      "track": "A",
-      "board": "internal_snapshot",
-      "version": null,
-      "state": "unavailable",
-      "notice": "当前没有获准发布的分数。",
-      "rows": []
-    },
-    {
-      "scene": "customer-service",
-      "track": "B",
-      "board": "community_live",
-      "version": null,
-      "state": "unavailable",
-      "notice": "当前没有获准发布的分数。",
-      "rows": []
-    },
-    {
-      "scene": "customer-service",
-      "track": "B",
-      "board": "official_frozen",
-      "version": null,
-      "state": "unavailable",
-      "notice": "当前还没有冻结榜版本。",
-      "rows": []
-    },
-    {
-      "scene": "customer-service",
-      "track": "B",
-      "board": "internal_snapshot",
-      "version": null,
-      "state": "unavailable",
-      "notice": "当前没有获准发布的分数。",
-      "rows": []
-    },
-    {
-      "scene": "calendar",
-      "track": "A",
-      "board": "community_live",
-      "version": null,
-      "state": "unavailable",
-      "notice": "当前没有获准发布的分数。",
-      "rows": []
-    },
-    {
-      "scene": "calendar",
-      "track": "A",
-      "board": "official_frozen",
-      "version": null,
-      "state": "unavailable",
-      "notice": "当前还没有冻结榜版本。",
-      "rows": []
-    },
-    {
-      "scene": "calendar",
-      "track": "A",
-      "board": "internal_snapshot",
-      "version": null,
-      "state": "unavailable",
-      "notice": "当前没有获准发布的分数。",
-      "rows": []
-    },
-    {
-      "scene": "calendar",
-      "track": "B",
-      "board": "community_live",
-      "version": null,
-      "state": "unavailable",
-      "notice": "当前没有获准发布的分数。",
-      "rows": []
-    },
-    {
-      "scene": "calendar",
-      "track": "B",
-      "board": "official_frozen",
-      "version": null,
-      "state": "unavailable",
-      "notice": "当前还没有冻结榜版本。",
-      "rows": []
-    },
-    {
-      "scene": "calendar",
-      "track": "B",
-      "board": "internal_snapshot",
-      "version": null,
-      "state": "unavailable",
-      "notice": "当前没有获准发布的分数。",
+      "notice": "Pilot25 榜单待 Q18、Q19 正式收尾后发布。",
       "rows": []
     }
   ]
