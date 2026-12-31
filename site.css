@@ -7,10 +7,12 @@
   --soft:#f1f2ee;
   --accent:#b83b1c;
   --ok:#186445;
-  --sans: system-ui, "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
-  --mono: "Cascadia Mono", Consolas, monospace;
-  font-family: "Aptos","PingFang SC","Microsoft YaHei",sans-serif;
-  font-size:16px;
+  --sans:"Inter","Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei UI","Segoe UI",system-ui,sans-serif;
+  --display:"Instrument Serif","Georgia","Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+  --mono:"JetBrains Mono","Source Code Pro","Cascadia Mono","SFMono-Regular",Consolas,monospace;
+  font-family:var(--sans);
+  font-kerning:normal;
+  font-size:15.5px;
   color:var(--ink);
   background:var(--paper);
 }
@@ -18,7 +20,8 @@
 /* Portal pages extend the existing editorial layout. */
 [hidden] {display:none!important}
 body,p,ul,ol,dl,dd,h1,h2,h3,blockquote {margin:0}
-body {line-height:1.7;overflow-wrap:anywhere}
+body {line-height:1.65;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+table,output,.num,.portal-table td,.history-table td,.budget-models strong {font-variant-numeric:tabular-nums lining-nums}
 a {color:inherit;text-decoration:underline;text-decoration-color:#a5a69f;text-underline-offset:.26em}
 a:hover,summary:hover,button.quiet:hover {color:var(--accent);text-decoration-color:currentColor}
 button,input,select,textarea {font:inherit;color:inherit}
@@ -358,10 +361,11 @@ legend {color:var(--accent);padding:0}
   #sample .switch {margin-top:6px}
 }
 
-:root {--sans:system-ui,"Inter","Noto Sans SC","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;--mono:"JetBrains Mono","Cascadia Mono",Consolas,monospace;font-family:var(--sans)}
-.intro h1 {font:750 clamp(50px,6.8vw,95px)/.99 var(--sans);letter-spacing:-.065em}
-.intro h1 em {font-style:normal;font-weight:750}
-.page-head h1 {font:740 clamp(32px,4.8vw,50px)/1.2 var(--sans);letter-spacing:-.045em}
+.intro h1 {font:600 clamp(50px,6.8vw,95px)/1.09 var(--display);letter-spacing:-.012em}
+.intro h1 em {font-style:normal;font-weight:600}
+.page-head h1 {font:600 clamp(32px,4.8vw,50px)/1.22 var(--display);letter-spacing:-.012em}
+.chapterhead h2,.workspace h1,.form-section h2,.handoff h2,.listen h2 {letter-spacing:-.01em;font-weight:600}
+.portal-table,.spec-table,.status-chip,.review-number,.trace-ticks,.timeline-line,.history-chart {font-variant-numeric:tabular-nums lining-nums}
 .brand {font:760 24px/1 var(--sans)}
 .docs-layout .chapter p,.pilot-content p {line-height:1.65}
 .portal-controls input,.portal-controls select {min-height:36px;max-width:100%;padding:5px 8px;background:white;border:1px solid #aaada9;border-radius:4px}
@@ -508,6 +512,7 @@ legend {color:var(--accent);padding:0}
 .wizard-progress {margin-inline-end:auto;align-self:center;color:var(--muted);font:12px var(--mono)}
 .workspace #questionnaires .form-section {border-color:var(--spec-line);border-top-color:var(--spec-teal);box-shadow:0 4px 14px #22323908}
 #form-nav a[aria-current="step"] {color:var(--spec-teal);text-decoration:underline;text-underline-offset:.28em}
+#form-nav a[data-step]::before {content:attr(data-step);font-weight:500;white-space:nowrap}
 .form-handoff a+a {margin-inline-start:12px}
 .showcase-steps {grid-template-columns:repeat(3,minmax(0,1fr))}
 .showcase-steps a {font-weight:750}

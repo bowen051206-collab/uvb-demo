@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="沿时间线查看示例回答、实际会记录的操作和评分">
+  <meta name="description" content="浏览单次执行的事件时间轴、操作及逐项评价依据">
   <title>评测轨迹 · Ultimate Voice Bench</title>
   <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="showcase.css">
+  <link rel="stylesheet" href="review.css">
   <script defer src="portal.js"></script>
 </head>
 <body>
@@ -14,17 +16,33 @@
     <nav aria-label="主导航"><a href="./" title="首页">Home</a><a href="tasks.html" title="题库">Tasks</a><a href="leaderboard.html" title="榜单">Leaderboard</a><a href="traces.html" aria-current="page" title="回放">Traces</a><a href="docs.html" title="文档">Docs</a><a href="contribute.html" title="投稿">Contribute</a></nav>
   </div></header>
   <main class="shell portal-page" id="main">
-    <div class="page-head"><h1>作答回放</h1><p><a href="tasks.html">题库</a>给你看考卷；回放给你看助手每一刻说了什么、做了什么，评委为什么判对或判错。</p></div>
-    <div id="trace-domains" class="portal-tabs" role="group" aria-label="应用场景"></div>
-    <p class="page-note">先对比两份教学回放。同一句“已登记”，一次真的写了一条待办，一次写了两条。这里用的是预设答复和时间，正式评测回放待发布。</p>
-    <div class="trace-layout">
-      <aside><h2>选择一段回放</h2><div id="trace-list" class="trace-links"></div></aside>
-      <section aria-label="回放详情">
-        <p class="portal-status" id="trace-status" role="status">正在载入回放。</p>
-        <div id="trace-view"></div>
-      </section>
-    </div>
+    <header class="page-head compact-head">
+      <div><h1>实测回放与评审</h1><p>按题切换 10+ 家模型答卷、工具调用 JSON 与三席异族盲评票。</p></div>
+      <a class="btn" href="leaderboard.html">返回榜单</a>
+    </header>
+    <section id="local-review" aria-label="UVB 本机回放">
+      <div id="review-access" class="review-access" role="status">检查本机评审档案。</div>
+      <div id="review-tools" class="review-controls" hidden>
+        <label>题目 <select id="review-question" aria-label="选择评测题目"></select></label>
+        <div class="fold-controls" role="group" aria-label="批量折叠与展开">
+          <button type="button" id="review-expand-all">展开全部 JSON/评委票</button>
+          <button type="button" id="review-collapse-all">折叠全部明细</button>
+        </div>
+        <a id="review-full" href="#" target="_blank" rel="noopener">在单独窗口打开复核页 ↗</a>
+      </div>
+      <iframe id="review-frame" title="UVB 多模型实测与三席评审" allow="autoplay" hidden></iframe>
+    </section>
+    <details id="teaching" class="teaching-fold">
+      <summary>教学回放示例</summary>
+      <div class="trace-layout">
+        <aside><div id="trace-list" class="trace-links"></div></aside>
+        <section aria-label="教学回放详情">
+          <p id="trace-status" class="portal-status" role="status"></p>
+          <div id="trace-view"></div>
+        </section>
+      </div>
+    </details>
   </main>
-  <footer class="shell"><span>Ultimate Voice Bench</span><a href="docs.html">怎么测、怎么出题</a><a href="https://github.com/bowen051206-collab/uvb-demo">GitHub ↗</a></footer>
+  <footer class="shell"><span>Ultimate Voice Bench</span><a href="docs.html">评测方法与投稿规范</a><a href="https://github.com/bowen051206-collab/uvb-demo">GitHub ↗</a></footer>
 </body>
 </html>

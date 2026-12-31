@@ -11,8 +11,9 @@
     "sequence": ""
   },
   "data": {
-    "mode": "",
-    "details": ""
+    "mode": "file",
+    "details": "",
+    "rights": ""
   },
   "output": {
     "expected": ""

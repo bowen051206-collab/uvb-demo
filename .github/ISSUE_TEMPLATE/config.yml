@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: UVB 投稿与下载指南
+    url: https://bowen051206-collab.github.io/uvb-demo/contribute.html
+    about: 查看已有场景加题、新场景工程包与 uvb-agent/0.5 接入说明
+  - name: 在线提案表单 (Level 1)
+    url: https://bowen051206-collab.github.io/uvb-demo/proposal.html
+    about: 分步填写提案并导出 proposal.json 或附件 ZIP
+  - name: 评测方法与 25 项冻结能力
+    url: https://bowen051206-collab.github.io/uvb-demo/docs.html
+    about: 查看五大能力支柱、25 项判据和 P1–P3 评测流程

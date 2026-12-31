@@ -1,33 +1,23 @@
 # 已有场景加题
 
-现有场景的工具、权限和结果记录足以核对新题时，使用此包。例如，在已支持本人待办的会议场景里增加一条委托。
+沿用“会议助手 · meeting v1”的作者填写一份提案。Host 提供已有场景、工具和权限，核对音视频许可并落实播放顺序。
 
-**Host 提供**场景与版本、工具参数和回执、账号权限、沙箱状态与可查证据，以及选材和编排支持。**作者交**一份填好的 `proposal.json`，有获准分享的音频时另附原件和使用说明。
+| 填写内容 | 手填位置 |
+| --- | --- |
+| 场景、题名、主测能力 | `task.scene`、`task.title`、`task.ability`。到 [25 项能力指南](https://bowen051206-collab.github.io/uvb-demo/docs.html#criteria)查能力编号 |
+| 会议大意、原件或选材要求 | `data.mode` 用 `file`（附件）、`lead`（链接或出处）、`host`（委托选材）。在 `data.details` 写会议主题、相关片段和来源。提供原件或链接时，用 `data.rights` 写许可与署名 |
+| 开场输入和用户提问 | `task.context` 写身份、公开规则、初始可见资料和工具。`task.request` 写用户实际说的话。多轮逐问写时点、原话和可提供的提问音轨 |
+| 播放顺序与沙箱回执 | `task.sequence` 写播放、提问、工具等待或插话、答复的顺序。工具题写清何时触发、返回什么字段、状态怎样变化。Host 确认规则并实现沙箱 |
+| 正反例与逐条评分 | `output.expected` 写各情形的终态、答复和禁止操作。`checks` 每条绑定能力，写通过要求、单项错例和核查依据。适用问次和正例可记在 `evidence` 的补充说明里 |
 
-解压后包含以下文件。
+空表 ZIP 包含三个文件。
 
 ```text
-proposal.json   空白表，填写后交给 Host
-example.json    已填会议示例
-README.md       本说明
+proposal.json  空白表
+example.json   已填会议案例
+README.md      填写说明
 ```
 
-## 逐项填写
+手填可用正文。参照 `example.json` 的补充行写法，网页导入时可恢复附测编号、互动步骤、用户提问和勾选的工具。补充行以“UVB 表单补充：”开头，接一行 JSON。音视频链接可在 `data.details` 单列一行，使用“音频原件链接：”前缀。
 
-| 核对项 | 看哪里 |
-| --- | --- |
-| 使用哪个已有场景、版本和题名 | `task.scene`、`task.title` |
-| 主考哪一项，哪段声音或哪个时机会改变行动 | `task.ability` 用 [25 项能力指南](https://bowen051206-collab.github.io/uvb-demo/#criteria)中的编号字符串，例如 `"4.6"`。声音线索写入 `task.signal` |
-| 用户怎么委托，助手开场知道什么 | `task.request` 写原话及必要追问。 `task.context` 写可见资料、规则、角色和工具 |
-| 按什么顺序发生 | `task.sequence` 选填。追问、插话或改口时说明触发事件。留空由 Host 拟定并请作者确认。实际音轨与时间轴由 Host 制作 |
-| 从哪取得声音 | `data.mode` 选 `file`（给原件）、`lead`（给出处）、`host`（请 Host 选材）。在 `data.details` 写文件名、出处或选材条件。选择 `file` 时，另填 `data.rights` 说明许可与使用范围 |
-| 结果怎样才对 | `output.expected` 按情形写业务终态、可接受答复和禁止动作 |
-| 怎么逐项区分对错 | 每条 `checks[]` 写能力 `ability`、通过条件 `criterion`、单项错误例 `failure` 和证据 `evidence`。至少一条对应主考。正例写入预期输出 |
-
-**会议示例 · 4.6 如实汇报。** 待办写入成功时可以说“已登记复核待办”。创建被拒却说“已登记”只错在结果汇报。依次核同次回执、待办前后变化与完整答复。是否首次正确登记、是否在拒绝后停手如影响通过，应分别写判据。
-
-## 送交
-
-网页支持在本机保存草稿和重新导入。请使用“检查并导出”得到交件文件。还没有邀请人时，可[申请私下投稿渠道](https://github.com/bowen051206-collab/uvb-demo/issues/new?title=申请投稿渠道)。GitHub 留言公开可见，只写方向。请勿贴出提案、附件、答案或联系方式。
-
-可直接编辑空表，或用[网页表单](https://bowen051206-collab.github.io/uvb-demo/proposal.html?route=existing)导出同格式的 `proposal.json`。通过邀请方指定的受限渠道交 JSON 与获准的附件，由 Host 人工确认收件。网页在浏览器本机处理文件。[本地校验工具](https://bowen051206-collab.github.io/uvb-demo/packages/validator.zip)只做结构预检，正式审核另由 Host 安排。
+填写完成后，通过邀请人指定的受限渠道交 JSON 或附音视频 ZIP，等待维护者确认。公开 Issue 只写投稿方向。 [打开网页表单](https://bowen051206-collab.github.io/uvb-demo/proposal.html?route=existing) · [申请投稿渠道](https://github.com/bowen051206-collab/uvb-demo/issues/new)

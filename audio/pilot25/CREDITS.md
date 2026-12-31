@@ -1,6 +1,24 @@
 # Pilot25 公布音轨的来源与许可
 
-仅逐条核准的会议片段随站提供。双语文字为脱敏转述。未列音轨未随站分发。
+仅逐条核准的输入录音随站提供。双语文字为脱敏转述。未列音轨未随站分发。
+
+<a id="language-coverage"></a>
+题库「题目语言」按原题卡的语音轨语言标签统计，每题计一次。公开录音数量按文件路径去重。 [AISHELL-4 普通话资料](https://www.openslr.org/111/) · [AMI 英语资料](https://groups.inf.ed.ac.uk/ami/corpus/overview.shtml)
+
+## Easy Turn Testset
+
+<a id="q04-1-1"></a>
+**Q04 · q04-1-1.wav**。ASLP-lab / Easy Turn Testset，原条目 `complete_real_128.wav`。仅改文件名。与当次输入的 SHA-256 一致。 [官方条目清单](https://huggingface.co/datasets/ASLP-lab/Easy-Turn-Testset/blob/5812651dbab429b9a4fab293de7127bfb9a56650/testset/complete/complete_test.list) · [Apache 2.0](LICENSE-EASY-TURN.md)
+
+## openSUSE Conference 2018
+
+Antonio Larrosa，《Mycroft: A.I. in the desktop》。以下为原演讲的截取音频，WAV 与评测输入一致。 [演讲原页](https://media.ccc.de/v/1918-mycroft-a-i-in-the-desktop) · [主办方录制许可](https://news.opensuse.org/2018/05/14/status-update-for-opensuse-conference/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+<a id="q22-1-1"></a>
+**Q22 · q22-1-1.wav**。旁听对照，13.60 秒。
+
+<a id="q22-2-1"></a>
+**Q22 · q22-2-1.wav**。直接委托，21.20 秒。提问位于原声 15.20–19.80 秒。
 
 ## AISHELL-4
 

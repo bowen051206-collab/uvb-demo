@@ -1,25 +1,16 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "type": "object",
-  "additionalProperties": false,
-  "required": [
-    "schema",
-    "id",
-    "model",
-    "snapshot",
-    "harness",
-    "track",
-    "audio",
-    "tool_support",
-    "cancellation",
-    "metering",
-    "adapter"
-  ],
-  "properties": {
-    "schema": {
-      "const": "uvb-agent/0.4"
+  "title": "UVB External Agent Manifest (v0.5, backward-compatible with v0.4)",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/manifest_v05"
     },
-    "id": {
+    {
+      "$ref": "#/$defs/manifest_v04"
+    }
+  ],
+  "$defs": {
+    "identifier": {
       "type": "string",
       "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
       "not": {
@@ -29,25 +20,11 @@
         ]
       }
     },
-    "model": {
+    "nonempty": {
       "type": "string",
       "pattern": "\\S"
     },
-    "snapshot": {
-      "type": "string",
-      "pattern": "\\S"
-    },
-    "harness": {
-      "type": "string",
-      "pattern": "\\S"
-    },
-    "track": {
-      "enum": [
-        "A",
-        "B"
-      ]
-    },
-    "audio": {
+    "audio_spec": {
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -73,8 +50,7 @@
           ]
         },
         "encoding": {
-          "type": "string",
-          "pattern": "\\S"
+          "$ref": "#/$defs/nonempty"
         },
         "turn_commit": {
           "enum": [
@@ -85,58 +61,240 @@
         }
       }
     },
-    "tool_support": {
-      "type": "boolean"
+    "cancellation_state": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "const": "unknown"
+        }
+      ]
     },
-    "cancellation": {
-      "type": "array",
-      "items": {
-        "enum": [
-          "inference",
-          "running_tool",
-          "stale_result",
-          "queued_audio"
-        ]
-      },
-      "uniqueItems": true
-    },
-    "metering": {
+    "manifest_v05": {
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "token_fields",
-        "billing_units",
-        "currency"
+        "schema",
+        "id",
+        "model",
+        "snapshot",
+        "harness",
+        "track",
+        "session_protocol",
+        "audio",
+        "tool_support",
+        "returns_platform_tool_ack",
+        "cancellation",
+        "metering",
+        "adapter"
       ],
       "properties": {
-        "token_fields": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "pattern": "\\S"
+        "schema": {
+          "const": "uvb-agent/0.5"
+        },
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "provider": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "model": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "snapshot": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "harness": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "track": {
+          "enum": [
+            "A",
+            "B"
+          ]
+        },
+        "session_protocol": {
+          "enum": [
+            "realtime_ws",
+            "stateful_responses",
+            "stateless_http",
+            "local_agent_client"
+          ]
+        },
+        "audio": {
+          "$ref": "#/$defs/audio_spec"
+        },
+        "tool_support": {
+          "type": "boolean"
+        },
+        "returns_platform_tool_ack": {
+          "type": "boolean"
+        },
+        "cancellation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "inference",
+            "running_tool",
+            "stale_result",
+            "queued_audio",
+            "played_audio"
+          ],
+          "properties": {
+            "inference": {
+              "$ref": "#/$defs/cancellation_state"
+            },
+            "running_tool": {
+              "$ref": "#/$defs/cancellation_state"
+            },
+            "stale_result": {
+              "$ref": "#/$defs/cancellation_state"
+            },
+            "queued_audio": {
+              "$ref": "#/$defs/cancellation_state"
+            },
+            "played_audio": {
+              "$ref": "#/$defs/cancellation_state"
+            }
           }
         },
-        "billing_units": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "pattern": "\\S"
+        "metering": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "billing_mode",
+            "time_anchor",
+            "token_fields",
+            "billing_units",
+            "currency",
+            "rate_version"
+          ],
+          "properties": {
+            "billing_mode": {
+              "enum": [
+                "token",
+                "duration_seconds",
+                "hybrid"
+              ]
+            },
+            "time_anchor": {
+              "const": "effective_speech_end_to_first_valid_output"
+            },
+            "token_fields": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/nonempty"
+              }
+            },
+            "billing_units": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/nonempty"
+              },
+              "minItems": 1
+            },
+            "currency": {
+              "$ref": "#/$defs/nonempty"
+            },
+            "rate_version": {
+              "$ref": "#/$defs/nonempty"
+            }
           }
         },
-        "currency": {
-          "type": "string",
-          "pattern": "\\S"
+        "adapter": {
+          "$ref": "#/$defs/identifier"
+        },
+        "notes": {
+          "type": "string"
         }
       }
     },
-    "adapter": {
-      "type": "string",
-      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
-      "not": {
-        "enum": [
-          "prototype",
-          "constructor"
-        ]
+    "manifest_v04": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "id",
+        "model",
+        "snapshot",
+        "harness",
+        "track",
+        "audio",
+        "tool_support",
+        "cancellation",
+        "metering",
+        "adapter"
+      ],
+      "properties": {
+        "schema": {
+          "const": "uvb-agent/0.4"
+        },
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "model": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "snapshot": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "harness": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "track": {
+          "enum": [
+            "A",
+            "B"
+          ]
+        },
+        "audio": {
+          "$ref": "#/$defs/audio_spec"
+        },
+        "tool_support": {
+          "type": "boolean"
+        },
+        "cancellation": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "inference",
+              "running_tool",
+              "stale_result",
+              "queued_audio"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "metering": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "token_fields",
+            "billing_units",
+            "currency"
+          ],
+          "properties": {
+            "token_fields": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/nonempty"
+              }
+            },
+            "billing_units": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/nonempty"
+              }
+            },
+            "currency": {
+              "$ref": "#/$defs/nonempty"
+            }
+          }
+        },
+        "adapter": {
+          "$ref": "#/$defs/identifier"
+        }
       }
     }
   }

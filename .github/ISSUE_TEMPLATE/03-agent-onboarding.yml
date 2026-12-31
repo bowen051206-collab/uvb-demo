@@ -1,0 +1,76 @@
+name: "03 · 外部 Agent 接入 (Agent Manifest v0.5)"
+description: "申请将新的语音/原生音频 Agent 按 uvb-agent/0.5 清单接入 UVB 评测。"
+title: "[Agent] 厂商 · 模型名（Track A / B）"
+labels: ["contribution", "agent-onboarding"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请对照 [agent-manifest.schema.json](https://github.com/bowen051206-collab/uvb-demo/blob/main/standard/agent-manifest.schema.json) 与 [agent-manifest.example.json](https://github.com/bowen051206-collab/uvb-demo/blob/main/standard/agent-manifest.example.json) 填写。**切勿在此填写任何 API Key、私有 Endpoint 或内部 IP。**
+  - type: input
+    id: model_snapshot
+    attributes:
+      label: 模型名称与固定快照版本
+      placeholder: "例如：Example Realtime Voice Agent / 2027-01-01"
+    validations:
+      required: true
+  - type: dropdown
+    id: track
+    attributes:
+      label: 所属赛道
+      options:
+        - "Track A · 实时双向语音流（Audio-In -> Audio-Out，TTFA）"
+        - "Track B · 原生音频输入、文字与工具输出（Native Audio-In -> Text+Tool Out，TTFT）"
+    validations:
+      required: true
+  - type: dropdown
+    id: session_protocol
+    attributes:
+      label: 会话协议 (session_protocol)
+      options:
+        - "realtime_ws"
+        - "stateful_responses"
+        - "stateless_http"
+        - "local_agent_client"
+    validations:
+      required: true
+  - type: dropdown
+    id: billing_mode
+    attributes:
+      label: 计费模式 (metering.billing_mode)
+      options:
+        - "token"
+        - "duration_seconds"
+        - "hybrid"
+    validations:
+      required: true
+  - type: textarea
+    id: cancellation_layers
+    attributes:
+      label: 五层取消能力声明（逐层写 true / false / unknown）
+      value: |
+        inference: unknown
+        running_tool: unknown
+        stale_result: unknown
+        queued_audio: unknown
+        played_audio: false
+    validations:
+      required: true
+  - type: dropdown
+    id: tool_ack
+    attributes:
+      label: 是否返回服务端同号工具确收 (returns_platform_tool_ack)
+      options:
+        - "true（返回同 call_id 确收）"
+        - "false（不返回，需适配器显式标注）"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 本地自检清单
+      options:
+        - label: "已填写 `uvb-agent/0.5` 格式的 `agent-manifest.json`（`time_anchor` 为 `effective_speech_end_to_first_valid_output`）"
+        - label: "已运行 `node contributing/v0.4/uvb.mjs check agent-manifest.json` 返回 `AGENT_MANIFEST_ONLY`"
+        - label: "确认未在 Issue 中粘贴任何 API Key、凭据或内部服务地址"
+        required: true

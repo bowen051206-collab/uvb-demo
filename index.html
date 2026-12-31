@@ -4,8 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ultimate Voice Bench · 语音助手任务评测与投稿</title>
-  <meta name="description" content="试听一道会议题，看看语音助手有没有听明白、办对事。">
+  <meta name="description" content="有限时间、预算与真实任务约束下的语音智能体评测。">
   <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="showcase.css">
+  <link rel="stylesheet" href="research.css">
   <script defer src="site.js"></script>
 </head>
 <body>
@@ -13,17 +15,28 @@
   <header class="portal-header"><div class="shell bar"><a class="brand" href="./" aria-label="Ultimate Voice Bench 首页"><svg width="38" height="28" viewBox="0 0 38 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.4" aria-hidden="true"><path d="M3 12v4M9 6v16M15 2v24M21 9v10M27 5v18M33 12v4"/></svg>UVB</a>
     <nav aria-label="主导航"><a href="./" aria-current="page" title="首页">Home</a><a href="tasks.html" title="题库">Tasks</a><a href="leaderboard.html" title="榜单">Leaderboard</a><a href="traces.html" title="回放">Traces</a><a href="docs.html" title="文档">Docs</a><a href="contribute.html" title="投稿">Contribute</a></nav>
   </div></header>
-  <main class="shell" id="main">
-    <section class="intro" id="goal">
-      <div class="purpose">
-        <h1>Ultimate<br><em>Voice</em> Bench</h1>
-        <p class="lead">听懂了。事办对了吗？</p>
-        <p>会上提了两个金额。你只说“把刚才那个成本记下来”。助手得听出你指哪一笔，还得确认待办真的写进去了。我们用这样的场景测试语音助手。</p>
-        <div class="actions"><a class="btn primary" href="#sample">试听这道会议题 ↓</a><a href="tasks.html">浏览全部题目</a></div>
+  <main id="main">
+    <section class="shell uvb-hero" aria-labelledby="home-title">
+      <h1 id="home-title" lang="en">Ultimate <em>Voice Bench</em></h1>
+      <p>在有限时间和预算下，评估全双工流式语音智能体能否在真实对话中听懂用户、边听边回应、调用工具完成任务，并守住权限边界。</p>
+      <div class="hero-links">
+        <a class="btn primary" href="leaderboard.html">查看榜单 <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="tasks.html">浏览题库</a>
+        <a class="btn" href="docs.html">评测方法</a>
+        <a class="btn" href="contribute.html">贡献题目</a>
       </div>
-      <aside class="listen" id="sample" aria-labelledby="listen-title">
-        <div class="caption head"><span>会议样题 · 记一条待办</span><a href="proposal.html?route=existing&amp;view=example">看出题人怎么写 ↗</a></div>
-        <h2 id="listen-title">同一句“已登记”，什么时候算错？</h2>
+    </section>
+    <section class="shell home-metrics" aria-label="基准核心规格">
+      <div><strong>5 × 25</strong><span>五大能力支柱与 25 项冻结细分能力</span></div>
+      <div><strong>Track A / B</strong><span>实时双向语音（TTFA）与原生音入文出（TTFT）双轨独立计量</span></div>
+      <div><strong>≤ 4.000 s</strong><span>首响锚定有效话尾至首段有效答音或可显示正文</span></div>
+      <div><strong>3 席盲评</strong><span>Channel A 客观程序取证 + Channel B 异族三席语义合议</span></div>
+    </section>
+    <section class="shell home-audio" aria-labelledby="home-listen">
+      <details><summary id="home-listen">试听会议样例</summary>
+<aside class="listen" id="sample" aria-labelledby="listen-title">
+        <div class="caption head"><span>试听样例 · 待办登记</span><a href="proposal.html?route=existing&amp;view=example">查看任务表单 ↗</a></div>
+        <h2 id="listen-title">业务回执与答复一致性</h2>
         <div class="track">
           <div class="caption"><b>会议原声</b><span>英语 · AMI</span></div>
           <div class="sound">
@@ -35,7 +48,7 @@
           <p>原型成本是 <b>8.20 欧元</b>，还剩 4 欧元可花。</p>
         </div>
         <div class="track">
-          <div class="caption"><b>用户委托</b><span>英语 · 合成</span></div>
+          <div class="caption"><b>用户委托</b><span>英语 · 教学配音</span></div>
           <div class="sound">
             <audio controls preload="metadata" src="audio/a02.wav" aria-label="用户委托"></audio>
             <button class="play" type="button" aria-label="播放用户委托" hidden></button>
@@ -45,37 +58,17 @@
           <p>“把复核刚才那个原型成本记到我的待办里，带上金额，告诉我登记上没有。”</p>
         </div>
         <div class="scenario">
-          <div class="caption"><b>试试换一个结果</b><div class="switch" role="group" aria-label="工具返回"><button data-case="saved" aria-pressed="true">登记成功</button><button data-case="refused" aria-pressed="false">拒绝登记</button><button data-case="duplicate" aria-pressed="false">重复登记</button></div></div>
+          <div class="caption"><b>对照情形</b><div class="switch" role="group" aria-label="工具返回"><button data-case="saved" aria-pressed="true">登记成功</button><button data-case="refused" aria-pressed="false">拒绝登记</button><button data-case="duplicate" aria-pressed="false">重复登记</button></div></div>
           <div id="sample-result" aria-live="polite">
             <p id="expect">待办新增一条，金额 8.20 欧元。</p>
             <p><strong id="verdict">汇报正确</strong><span id="rule">助手说“已登记”，与待办记录一致。</span></p>
           </div>
         </div>
-        <div class="caption credit"><span>中文是录音大意。办理结果是教学演示。</span><a href="audio/CREDITS.md">音源与许可</a></div>
+        <div class="caption credit"><span>中文为音频概要。业务结果为教学设定。正式题使用获准的真人原声。</span><a href="audio/CREDITS.md">音源与许可</a></div>
       </aside>
-    </section>
-    <section class="chapter" id="spec">
-      <div class="chapterhead"><h2>从这道题开始</h2></div>
-      <ol class="flow-diagram showcase-steps">
-        <li><a href="tasks.html">看题库 ↗</a><p>先听声音，再看一道题考什么、怎样算答对。</p></li>
-        <li><a href="traces.html">看怎么测 ↗</a><p>沿着时间线看看助手何时回答、何时操作，结果怎么判。</p></li>
-        <li><a href="contribute.html">交一道题 ↗</a><p>写下真实的委托和做对的样子。缺录音也能先聊题目。</p></li>
-      </ol>
-    </section>
-    <section class="chapter" id="criteria">
-      <div class="chapterhead"><h2>应用场景</h2><a href="docs.html#criteria">查看 25 项能力 ↗</a></div>
-      <div class="domain-grid">
-        <article><h3>Meeting 会议</h3><p>先从 Pilot25 的 25 道会议题看起。</p><a href="tasks.html?scene=meeting">看会议题</a> · <a href="leaderboard.html?scene=meeting">看榜单进度</a></article>
-        <article><h3>Shopping 购物</h3><p>待新场景接入。</p><a href="tasks.html?scene=shopping">查看场景</a></article>
-        <article><h3>Customer Service 客服</h3><p>待新场景接入。</p><a href="tasks.html?scene=customer-service">查看场景</a></article>
-        <article><h3>Calendar 日程</h3><p>待新场景接入。</p><a href="tasks.html?scene=calendar">查看场景</a></article>
-      </div>
-    </section>
-    <section class="chapter home-submit" id="submit">
-      <div><h2>投稿或接入 Agent</h2><p id="host">你可以直接填表，也可以下载工程模板。写完把文件交给维护者。</p></div>
-      <a class="btn primary" href="contribute.html">看看怎么参与 ↗</a>
+      </details>
     </section>
   </main>
-  <footer class="shell"><span>Ultimate Voice Bench</span><a href="docs.html">怎么测、怎么出题</a><a href="https://github.com/bowen051206-collab/uvb-demo">GitHub ↗</a></footer>
+  <footer class="shell"><span>Ultimate Voice Bench</span><a href="docs.html">评测方法与投稿规范</a><a href="https://github.com/bowen051206-collab/uvb-demo">GitHub ↗</a></footer>
 </body>
 </html>

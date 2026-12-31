@@ -5,8 +5,9 @@ UVB 对照原声、工具操作、业务记录和完整答复，评估助手是�
 ## 两档交付
 
 - **Level 1 · 网页提案。** 分步填写、保存草稿或导入续写。导出统一的 `voice-proposal/0.3.1`，也可将获准音频附在 ZIP 中，通过邀请方指定的受限渠道交件。 [打开投稿页](https://bowen051206-collab.github.io/uvb-demo/contribute.html)
-- **Level 2 · GitHub 侧目录包。** 交 `uvb-package/0.4`。先在本机运行 `uvb check`，通过 GitHub 联系维护者交件。公开留言只写方向。 [已有场景 ZIP](packages/engineering-existing.zip) · [新建或扩展 ZIP](packages/engineering-new.zip) · [下载检查工具](packages/uvb-check.zip)
-- **外部 Agent。** 交 `agent-manifest.json`、薄适配器和计量映射。 [清单示例](standard/agent-manifest.example.json)
+- **Level 2 · GitHub 侧目录包。** 交 `uvb-package/0.4`。可先用 `node contributing/v0.4/uvb.mjs init-package <proposal.json> <out-dir> --audio-dir <wavs>` 生成骨架，再运行 `uvb check` 预检，通过 GitHub 三类结构化表单（`.github/ISSUE_TEMPLATE/`）联系维护者交件。公开留言只写方向。 [已有场景 ZIP](packages/engineering-existing.zip) · [新建或扩展 ZIP](packages/engineering-new.zip) · [下载检查工具](packages/uvb-check.zip)
+- **外部 Agent。** 交 `uvb-agent/0.5` 清单（支持 `track`、`session_protocol`、`returns_platform_tool_ack`、完整五层 `cancellation` 与 `token / duration_seconds / hybrid` 计费模式，向下兼容 `0.4`）、薄适配器和计量映射。 [清单示例 v0.5](standard/agent-manifest.example.json) · [Schema](standard/agent-manifest.schema.json)
+- **100×10 双轨榜单同步。** `node scripts/sync-100x10-portal.mjs` 自动校验并同步 T4 产出的 `uvb-leaderboard-100x10/1` 总表（拒绝私钥/内网 IP，严格分列 `Channel Cost` 与 `Reference Cost`）。
 
 [工程包规范](standard/PACKAGE_ZH.md) · [网站只读数据契约](standard/PUBLIC-DATA_ZH.md)
 

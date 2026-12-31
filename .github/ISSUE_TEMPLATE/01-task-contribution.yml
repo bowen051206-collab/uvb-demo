@@ -1,0 +1,66 @@
+name: "01 · 已有场景加题 (Existing Scene Task Package)"
+description: "向已有场景（如 meeting v1）贡献新语音任务提案或 uvb-package/0.4 工程包。"
+title: "[Task] 场景名称 · 简短题名（主考能力编号）"
+labels: ["contribution", "task"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        公开 Issue **只填写投稿方向与元信息**。请勿在此上传私有音频、参考答案、私密链接、API Key 或个人联系方式。维护者确认方向后会回复私密交件渠道。
+  - type: dropdown
+    id: delivery_level
+    attributes:
+      label: 交付层级
+      options:
+        - "Level 1 · 网页提案 proposal.json（可附获准音视频 ZIP）"
+        - "Level 2 · 工程包 uvb-package/0.4（已通过本地 uvb check）"
+    validations:
+      required: true
+  - type: input
+    id: base_scene
+    attributes:
+      label: 目标场景与版本
+      placeholder: "例如：meeting · v1"
+    validations:
+      required: true
+  - type: input
+    id: primary_ability
+    attributes:
+      label: 主考能力与附测能力（25 项冻结编号）
+      placeholder: "例如：主考 4.4 · 附测 4.6, 1.4"
+    validations:
+      required: true
+  - type: checkboxes
+    id: tracks
+    attributes:
+      label: 适用轨道
+      options:
+        - label: "Track A · 实时双向语音流（Audio-In -> Audio-Out）"
+        - label: "Track B · 原生音频输入、文字与工具输出（Native Audio-In -> Text+Tool Out）"
+  - type: textarea
+    id: summary
+    attributes:
+      label: 考察方向与声音线索概要（勿泄露答案）
+      placeholder: "用 2–3 句话说明真实业务场景、为什么必须听声音才能判断，以及大致的对照情形设计。"
+    validations:
+      required: true
+  - type: dropdown
+    id: audio_source
+    attributes:
+      label: 音视频来源与许可状态
+      options:
+        - "自有合规真人原声（已取得评测/展示授权）"
+        - "公开语料片段（如 CC BY 4.0，已准备 CREDITS.md）"
+        - "仅有来源线索，需 Host 核验"
+        - "暂无素材，委托 Host 匹配"
+    validations:
+      required: true
+  - type: checkboxes
+    id: precheck
+    attributes:
+      label: 本地自检清单
+      options:
+        - label: "已运行 `node contributing/v0.4/uvb.mjs check <path>` 并通过结构预检"
+        - label: "若由提案生成骨架，已用 `uvb init-package` 并核对 `CREDITS.md` 与 16 kHz 单声道 WAV"
+        - label: "确认本 Issue 不包含私有录音、参考答案、密钥或内部地址"
+        required: true

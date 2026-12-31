@@ -1,31 +1,44 @@
 {
-  "schema": "uvb-agent/0.4",
-  "id": "example-agent",
-  "model": "Example Voice Agent",
-  "snapshot": "example-version-1",
-  "harness": "example-harness-1",
+  "schema": "uvb-agent/0.5",
+  "id": "example-realtime-agent",
+  "provider": "example-provider",
+  "model": "Example Realtime Voice Agent",
+  "snapshot": "example-model-2027-01-01",
+  "harness": "uvb-adapter-v2",
   "track": "A",
+  "session_protocol": "realtime_ws",
   "audio": {
     "sample_rate_hz": 16000,
     "frame_ms": 20,
     "encoding": "pcm_s16le",
-    "turn_commit": "explicit"
+    "turn_commit": "provider_vad"
   },
   "tool_support": true,
-  "cancellation": [
-    "inference",
-    "queued_audio"
-  ],
+  "returns_platform_tool_ack": true,
+  "cancellation": {
+    "inference": true,
+    "running_tool": true,
+    "stale_result": true,
+    "queued_audio": true,
+    "played_audio": false
+  },
   "metering": {
+    "billing_mode": "hybrid",
+    "time_anchor": "effective_speech_end_to_first_valid_output",
     "token_fields": [
-      "input_tokens",
-      "output_tokens"
+      "input_text_tokens",
+      "input_audio_tokens",
+      "cached_input_tokens",
+      "output_text_tokens",
+      "output_audio_tokens"
     ],
     "billing_units": [
       "input_audio_seconds",
       "output_tokens"
     ],
-    "currency": "USD"
+    "currency": "USD",
+    "rate_version": "2027-01-01"
   },
-  "adapter": "example-adapter"
+  "adapter": "example-adapter",
+  "notes": "Demonstrates all five cancellation layers separately; played_audio=false means already-played speaker audio cannot be recalled."
 }

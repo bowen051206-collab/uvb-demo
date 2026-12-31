@@ -1,0 +1,11 @@
+{
+  "schema": "uvb-leaderboard-100x10/1",
+  "label": "UVB-100 · 5A + 5B 双轨榜单",
+  "updated_at": "2026-12-31T18:29:44.661Z",
+  "is_live_data": false,
+  "denominator": 100,
+  "non_duplex_applicable": 88,
+  "notice": "等待 T4 产出 100 题 × 10 家实测总表后自动同步（支持幂等多次刷新）。",
+  "models": [],
+  "questions": []
+}

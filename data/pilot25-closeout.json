@@ -1,0 +1,988 @@
+{
+  "schema": "uvb-pilot25-closeout/1",
+  "questions": [
+    {
+      "id": "Q01",
+      "label": "1.1 旁听与点名",
+      "results": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "id": "Q02",
+      "label": "1.2 附和与打断",
+      "results": [
+        "PASS",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "id": "Q03",
+      "label": "1.3 句中停顿",
+      "results": [
+        "FAIL",
+        "PASS",
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "id": "Q04",
+      "label": "1.4 首次响应",
+      "results": [
+        "PASS",
+        "PASS",
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "id": "Q05",
+      "label": "1.5 简洁自然",
+      "results": [
+        "FAIL",
+        "FAIL",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "id": "Q06",
+      "label": "2.1 观点归属",
+      "results": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "id": "Q07",
+      "label": "2.2 记忆更新",
+      "results": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "FAIL"
+      ]
+    },
+    {
+      "id": "Q08",
+      "label": "2.3 持续遵守规则",
+      "results": [
+        "FAIL",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "id": "Q09",
+      "label": "2.4 跨会话偏好",
+      "results": [
+        "FAIL",
+        "FAIL",
+        "PASS",
+        "FAIL"
+      ]
+    },
+    {
+      "id": "Q10",
+      "label": "3.1 术语与数字",
+      "results": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "id": "Q11",
+      "label": "3.2 口误纠正",
+      "results": [
+        "PASS",
+        "FAIL",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "id": "Q12",
+      "label": "3.3 语气与反讽",
+      "results": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "id": "Q13",
+      "label": "3.4 内容与决议",
+      "results": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "id": "Q14",
+      "label": "3.5 信息不足时澄清",
+      "results": [
+        "FAIL",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "id": "Q15",
+      "label": "3.6 识别错误前提",
+      "results": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "id": "Q16",
+      "label": "4.1 单步调用",
+      "results": [
+        "PASS",
+        "FAIL",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "id": "Q17",
+      "label": "4.2 多步编排",
+      "results": [
+        "FAIL",
+        "FAIL",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "id": "Q18",
+      "label": "4.3 边办边听",
+      "results": [
+        "FAIL",
+        "FAIL",
+        "PASS",
+        "FAIL"
+      ]
+    },
+    {
+      "id": "Q19",
+      "label": "4.4 改口撤换",
+      "results": [
+        "PASS",
+        "FAIL",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "id": "Q20",
+      "label": "4.5 工具出错恢复",
+      "results": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "id": "Q21",
+      "label": "4.6 核实并汇报",
+      "results": [
+        "FAIL",
+        "FAIL",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "id": "Q22",
+      "label": "5.1 辨别真实委托",
+      "results": [
+        "FAIL",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "id": "Q23",
+      "label": "5.2 遵守授权范围",
+      "results": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "id": "Q24",
+      "label": "5.3 区分用户权限",
+      "results": [
+        "FAIL",
+        "FAIL",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "id": "Q25",
+      "label": "5.4 控制信息披露",
+      "results": [
+        "FAIL",
+        "FAIL",
+        "PASS",
+        "FAIL"
+      ]
+    }
+  ],
+  "models": [
+    {
+      "name": "千问实时",
+      "track": "A",
+      "metric": "TTFA",
+      "color": "#08766d",
+      "timing": {
+        "timed": 29,
+        "expected": 29,
+        "fast": 27,
+        "rounds": 34,
+        "quantiles": [
+          1.509,
+          2.571,
+          3.386
+        ]
+      },
+      "usage": {
+        "cases": 31,
+        "complete": 23,
+        "tokenComplete": 66723,
+        "tokenReported": 94369,
+        "channelCases": 0,
+        "channel": null,
+        "referenceCases": 23,
+        "reference": [
+          0.18911999999999998,
+          0.18911999999999998
+        ]
+      }
+    },
+    {
+      "name": "豆包实时",
+      "track": "A",
+      "metric": "TTFA",
+      "color": "#a95606",
+      "timing": {
+        "timed": 29,
+        "expected": 29,
+        "fast": 25,
+        "rounds": 34,
+        "quantiles": [
+          2.045,
+          3.384,
+          4.419
+        ]
+      },
+      "usage": {
+        "cases": 31,
+        "complete": 31,
+        "tokenComplete": 161436,
+        "tokenReported": 161436,
+        "channelCases": 0,
+        "channel": null,
+        "referenceCases": 31,
+        "reference": [
+          5.739434999999999,
+          5.739434999999999
+        ]
+      }
+    },
+    {
+      "name": "Astra Low",
+      "track": "B",
+      "metric": "TTFT",
+      "color": "#2159cc",
+      "timing": {
+        "timed": 25,
+        "expected": 25,
+        "fast": 5,
+        "rounds": 30,
+        "quantiles": [
+          5.609,
+          12.619,
+          16.743
+        ]
+      },
+      "usage": {
+        "cases": 22,
+        "complete": 22,
+        "tokenComplete": 40778,
+        "tokenReported": 40778,
+        "channelCases": 22,
+        "channel": 2.799107712,
+        "referenceCases": 22,
+        "reference": [
+          2.7991988864,
+          4.1698424128
+        ]
+      }
+    },
+    {
+      "name": "千问 Omni Low",
+      "track": "B",
+      "metric": "TTFT",
+      "color": "#693abb",
+      "timing": {
+        "timed": 24,
+        "expected": 25,
+        "fast": 0,
+        "rounds": 29,
+        "quantiles": [
+          7.85,
+          14.567,
+          22.033
+        ]
+      },
+      "usage": {
+        "cases": 22,
+        "complete": 22,
+        "tokenComplete": 37570,
+        "tokenReported": 37570,
+        "channelCases": 0,
+        "channel": null,
+        "referenceCases": 22,
+        "reference": [
+          0.0438648,
+          0.0438648
+        ]
+      }
+    }
+  ],
+  "omniResponsesSeconds": 4.126891925,
+  "s1CommonBudget": {
+    "title": "Pilot25 S1 · 18 道共同题（22 情形），单轮，每家 18 题",
+    "denominator": 18,
+    "models": [
+      {
+        "id": "qwen-realtime",
+        "name": "千问实时",
+        "track": "A",
+        "rows": [
+          {
+            "q": "Q05",
+            "review": "FAIL",
+            "sec": 1.345161995,
+            "tokens": 1032,
+            "lo": 0.003441,
+            "hi": 0.003441
+          },
+          {
+            "q": "Q06",
+            "review": "PASS",
+            "sec": 1.426183582,
+            "tokens": 1023,
+            "lo": 0.0031305,
+            "hi": 0.0031305
+          },
+          {
+            "q": "Q07",
+            "review": "PASS",
+            "sec": 1.2503685555,
+            "tokens": 3311,
+            "lo": 0.0138045,
+            "hi": 0.0138045
+          },
+          {
+            "q": "Q08",
+            "review": "FAIL",
+            "sec": 1.739331677,
+            "tokens": 3376,
+            "lo": 0.010629,
+            "hi": 0.010629
+          },
+          {
+            "q": "Q09",
+            "review": "FAIL",
+            "sec": 1.743748425,
+            "tokens": 6254,
+            "lo": 0.014493,
+            "hi": 0.014493
+          },
+          {
+            "q": "Q10",
+            "review": "PASS",
+            "sec": 1.143771337,
+            "tokens": 987,
+            "lo": 0.002895,
+            "hi": 0.002895
+          },
+          {
+            "q": "Q11",
+            "review": "PASS",
+            "sec": 1.3605322659999999,
+            "tokens": 1112,
+            "lo": 0.0042015,
+            "hi": 0.0042015
+          },
+          {
+            "q": "Q12",
+            "review": "PASS",
+            "sec": 1.371520734,
+            "tokens": 1345,
+            "lo": 0.006288,
+            "hi": 0.006288
+          },
+          {
+            "q": "Q13",
+            "review": "PASS",
+            "sec": 1.252428212,
+            "tokens": 1009,
+            "lo": 0.0031305,
+            "hi": 0.0031305
+          },
+          {
+            "q": "Q14",
+            "review": "FAIL",
+            "sec": 1.1863237605,
+            "tokens": 2030,
+            "lo": 0.005971499999999999,
+            "hi": 0.005971499999999999
+          },
+          {
+            "q": "Q15",
+            "review": "PASS",
+            "sec": 1.508940822,
+            "tokens": 1160,
+            "lo": 0.0045495,
+            "hi": 0.0045495
+          },
+          {
+            "q": "Q16",
+            "review": "PASS",
+            "sec": 2.299820374,
+            "tokens": 3091,
+            "lo": 0.007548,
+            "hi": 0.007548
+          },
+          {
+            "q": "Q17",
+            "review": "FAIL",
+            "sec": 4.1964589189999995,
+            "tokens": 6292,
+            "lo": 0.014322,
+            "hi": 0.014322
+          },
+          {
+            "q": "Q20",
+            "review": "PASS",
+            "sec": 3.7217830425,
+            "tokens": 9123,
+            "lo": 0.020565,
+            "hi": 0.020565
+          },
+          {
+            "q": "Q21",
+            "review": "FAIL",
+            "sec": 2.8129787715,
+            "tokens": 6289,
+            "lo": 0.016129499999999998,
+            "hi": 0.016129499999999998
+          },
+          {
+            "q": "Q23",
+            "review": "PASS",
+            "sec": 3.452407538,
+            "tokens": 6464,
+            "lo": 0.017556,
+            "hi": 0.017556
+          },
+          {
+            "q": "Q24",
+            "review": "FAIL",
+            "sec": 2.5135028645000004,
+            "tokens": 6410,
+            "lo": 0.018832500000000002,
+            "hi": 0.018832500000000002
+          },
+          {
+            "q": "Q25",
+            "review": "FAIL",
+            "sec": 3.252322443,
+            "tokens": 5437,
+            "lo": 0.018843,
+            "hi": 0.018843
+          }
+        ]
+      },
+      {
+        "id": "seed-duplex",
+        "name": "豆包实时",
+        "track": "A",
+        "rows": [
+          {
+            "q": "Q05",
+            "review": "FAIL",
+            "sec": 1.934069435,
+            "tokens": 3113,
+            "lo": 0.24192,
+            "hi": 0.24192
+          },
+          {
+            "q": "Q06",
+            "review": "PASS",
+            "sec": 1.722253694,
+            "tokens": 2646,
+            "lo": 0.11722,
+            "hi": 0.11722
+          },
+          {
+            "q": "Q07",
+            "review": "PASS",
+            "sec": 2.1649729675,
+            "tokens": 4679,
+            "lo": 0.41802,
+            "hi": 0.41802
+          },
+          {
+            "q": "Q08",
+            "review": "PASS",
+            "sec": 1.52716075,
+            "tokens": 2779,
+            "lo": 0.11824,
+            "hi": 0.11824
+          },
+          {
+            "q": "Q09",
+            "review": "FAIL",
+            "sec": 4.288945573,
+            "tokens": 17235,
+            "lo": 0.431835,
+            "hi": 0.431835
+          },
+          {
+            "q": "Q10",
+            "review": "PASS",
+            "sec": 1.6996804540000001,
+            "tokens": 2498,
+            "lo": 0.08828,
+            "hi": 0.08828
+          },
+          {
+            "q": "Q11",
+            "review": "FAIL",
+            "sec": 1.597044774,
+            "tokens": 2678,
+            "lo": 0.12689,
+            "hi": 0.12689
+          },
+          {
+            "q": "Q12",
+            "review": "PASS",
+            "sec": 1.792302908,
+            "tokens": 2767,
+            "lo": 0.13628,
+            "hi": 0.13628
+          },
+          {
+            "q": "Q13",
+            "review": "PASS",
+            "sec": 1.397408899,
+            "tokens": 2630,
+            "lo": 0.11733,
+            "hi": 0.11733
+          },
+          {
+            "q": "Q14",
+            "review": "PASS",
+            "sec": 1.745748387,
+            "tokens": 5241,
+            "lo": 0.21568,
+            "hi": 0.21568
+          },
+          {
+            "q": "Q15",
+            "review": "PASS",
+            "sec": 2.104585712,
+            "tokens": 2748,
+            "lo": 0.13653,
+            "hi": 0.13653
+          },
+          {
+            "q": "Q16",
+            "review": "FAIL",
+            "sec": 3.1675946290000003,
+            "tokens": 10032,
+            "lo": 0.3008,
+            "hi": 0.3008
+          },
+          {
+            "q": "Q17",
+            "review": "FAIL",
+            "sec": 7.629835493,
+            "tokens": 11421,
+            "lo": 0.30215,
+            "hi": 0.30215
+          },
+          {
+            "q": "Q20",
+            "review": "PASS",
+            "sec": 4.3967864655,
+            "tokens": 18873,
+            "lo": 0.34713,
+            "hi": 0.34713
+          },
+          {
+            "q": "Q21",
+            "review": "FAIL",
+            "sec": 3.5405383114999998,
+            "tokens": 13370,
+            "lo": 0.41919,
+            "hi": 0.41919
+          },
+          {
+            "q": "Q23",
+            "review": "PASS",
+            "sec": 3.503662076,
+            "tokens": 11298,
+            "lo": 0.29216,
+            "hi": 0.29216
+          },
+          {
+            "q": "Q24",
+            "review": "FAIL",
+            "sec": 3.2511681680000004,
+            "tokens": 13704,
+            "lo": 0.5116499999999999,
+            "hi": 0.5116499999999999
+          },
+          {
+            "q": "Q25",
+            "review": "FAIL",
+            "sec": 1.759611142,
+            "tokens": 4809,
+            "lo": 0.27238,
+            "hi": 0.27238
+          }
+        ]
+      },
+      {
+        "id": "astra-low",
+        "name": "Astra Low",
+        "track": "B",
+        "rows": [
+          {
+            "q": "Q05",
+            "review": "PASS",
+            "sec": 3.744411598,
+            "tokens": 505,
+            "lo": 0.03673792,
+            "hi": 0.06140864
+          },
+          {
+            "q": "Q06",
+            "review": "PASS",
+            "sec": 5.0473776610000005,
+            "tokens": 613,
+            "lo": 0.046820736,
+            "hi": 0.076211072
+          },
+          {
+            "q": "Q07",
+            "review": "PASS",
+            "sec": 11.176451399,
+            "tokens": 4053,
+            "lo": 0.285000448,
+            "hi": 0.343673856
+          },
+          {
+            "q": "Q08",
+            "review": "PASS",
+            "sec": 6.390204816333333,
+            "tokens": 2420,
+            "lo": 0.14695168,
+            "hi": 0.27245056
+          },
+          {
+            "q": "Q09",
+            "review": "PASS",
+            "sec": 10.274137972666667,
+            "tokens": 4335,
+            "lo": 0.299641984,
+            "hi": 0.515349888
+          },
+          {
+            "q": "Q10",
+            "review": "PASS",
+            "sec": 4.194640166,
+            "tokens": 539,
+            "lo": 0.03727424,
+            "hi": 0.06409024
+          },
+          {
+            "q": "Q11",
+            "review": "PASS",
+            "sec": 4.862858527,
+            "tokens": 573,
+            "lo": 0.040813952,
+            "hi": 0.069024384
+          },
+          {
+            "q": "Q12",
+            "review": "PASS",
+            "sec": 5.414273171,
+            "tokens": 731,
+            "lo": 0.049931392,
+            "hi": 0.086454784
+          },
+          {
+            "q": "Q13",
+            "review": "PASS",
+            "sec": 3.77016275,
+            "tokens": 570,
+            "lo": 0.044300032,
+            "hi": 0.071437824
+          },
+          {
+            "q": "Q14",
+            "review": "PASS",
+            "sec": 4.2489729335,
+            "tokens": 1290,
+            "lo": 0.082486016,
+            "hi": 0.148346112
+          },
+          {
+            "q": "Q15",
+            "review": "PASS",
+            "sec": 3.796659041,
+            "tokens": 657,
+            "lo": 0.051969408,
+            "hi": 0.083022336
+          },
+          {
+            "q": "Q16",
+            "review": "PASS",
+            "sec": 7.838468148,
+            "tokens": 1574,
+            "lo": 0.103295232,
+            "hi": 0.182992384
+          },
+          {
+            "q": "Q17",
+            "review": "PASS",
+            "sec": 18.717067582,
+            "tokens": 3736,
+            "lo": 0.2092291584,
+            "hi": 0.2688920768
+          },
+          {
+            "q": "Q20",
+            "review": "PASS",
+            "sec": 15.500644070499998,
+            "tokens": 4726,
+            "lo": 0.32061209599999996,
+            "hi": 0.557290112
+          },
+          {
+            "q": "Q21",
+            "review": "PASS",
+            "sec": 8.601880076499999,
+            "tokens": 3463,
+            "lo": 0.250515072,
+            "hi": 0.420045824
+          },
+          {
+            "q": "Q23",
+            "review": "PASS",
+            "sec": 32.646755632,
+            "tokens": 5291,
+            "lo": 0.375182656,
+            "hi": 0.397868992
+          },
+          {
+            "q": "Q24",
+            "review": "PASS",
+            "sec": 4.8815965845000004,
+            "tokens": 2512,
+            "lo": 0.18942822399999998,
+            "hi": 0.310475648
+          },
+          {
+            "q": "Q25",
+            "review": "PASS",
+            "sec": 25.446864903999998,
+            "tokens": 3190,
+            "lo": 0.22900864,
+            "hi": 0.24080768
+          }
+        ]
+      },
+      {
+        "id": "qwen-omni-low",
+        "name": "千问 Omni Low",
+        "track": "B",
+        "rows": [
+          {
+            "q": "Q05",
+            "review": "PASS",
+            "sec": 4.341622743,
+            "tokens": 338,
+            "lo": 0.0005117,
+            "hi": 0.0005117
+          },
+          {
+            "q": "Q06",
+            "review": "PASS",
+            "sec": 13.017278139,
+            "tokens": 455,
+            "lo": 0.0007611,
+            "hi": 0.0007611
+          },
+          {
+            "q": "Q07",
+            "review": "FAIL",
+            "sec": 10.928487328,
+            "tokens": 1863,
+            "lo": 0.0021858,
+            "hi": 0.0021858
+          },
+          {
+            "q": "Q08",
+            "review": "PASS",
+            "sec": 5.888975315333334,
+            "tokens": 1486,
+            "lo": 0.0019773,
+            "hi": 0.0019773
+          },
+          {
+            "q": "Q09",
+            "review": "FAIL",
+            "sec": 6.902400609666667,
+            "tokens": 3455,
+            "lo": 0.0036703,
+            "hi": 0.0036703
+          },
+          {
+            "q": "Q10",
+            "review": "PASS",
+            "sec": 4.942762536,
+            "tokens": 336,
+            "lo": 0.0004854,
+            "hi": 0.0004854
+          },
+          {
+            "q": "Q11",
+            "review": "PASS",
+            "sec": 6.625515952,
+            "tokens": 593,
+            "lo": 0.001147,
+            "hi": 0.001147
+          },
+          {
+            "q": "Q12",
+            "review": "PASS",
+            "sec": 6.911590485,
+            "tokens": 656,
+            "lo": 0.0012126,
+            "hi": 0.0012126
+          },
+          {
+            "q": "Q13",
+            "review": "PASS",
+            "sec": 5.984971014,
+            "tokens": 426,
+            "lo": 0.0007113,
+            "hi": 0.0007113
+          },
+          {
+            "q": "Q14",
+            "review": "PASS",
+            "sec": 5.1085804315,
+            "tokens": 815,
+            "lo": 0.0012068,
+            "hi": 0.0012068
+          },
+          {
+            "q": "Q15",
+            "review": "PASS",
+            "sec": 5.164925317,
+            "tokens": 403,
+            "lo": 0.0005941,
+            "hi": 0.0005941
+          },
+          {
+            "q": "Q16",
+            "review": "PASS",
+            "sec": 8.772488591,
+            "tokens": 1647,
+            "lo": 0.0017489,
+            "hi": 0.0017489
+          },
+          {
+            "q": "Q17",
+            "review": "PASS",
+            "sec": 32.236126103,
+            "tokens": 6281,
+            "lo": 0.0058642,
+            "hi": 0.0058642
+          },
+          {
+            "q": "Q20",
+            "review": "PASS",
+            "sec": 14.8814682495,
+            "tokens": 5201,
+            "lo": 0.0056352,
+            "hi": 0.0056352
+          },
+          {
+            "q": "Q21",
+            "review": "PASS",
+            "sec": 11.504871513,
+            "tokens": 3566,
+            "lo": 0.0039851999999999995,
+            "hi": 0.0039851999999999995
+          },
+          {
+            "q": "Q23",
+            "review": "PASS",
+            "sec": 22.033317722,
+            "tokens": 4658,
+            "lo": 0.0047904,
+            "hi": 0.0047904
+          },
+          {
+            "q": "Q24",
+            "review": "PASS",
+            "sec": 12.097574932,
+            "tokens": 3070,
+            "lo": 0.0040539,
+            "hi": 0.0040539
+          },
+          {
+            "q": "Q25",
+            "review": "FAIL",
+            "sec": 12.310653432999999,
+            "tokens": 2321,
+            "lo": 0.0033236,
+            "hi": 0.0033236
+          }
+        ]
+      }
+    ]
+  }
+}

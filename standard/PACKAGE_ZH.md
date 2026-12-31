@@ -26,7 +26,7 @@
 | 听什么、何时听 | 写录音、线索或请维护者找。新场景必填业务顺序。已有题有不能变的时机也请注明 | 写每个情形、每一问用哪段音、何时触发、等到哪儿结束、断线怎么处理 |
 | 助手一开始知道什么 | 用户会讲的原话、账号、提前给的资料和可用工具 | 写角色、规则、开场资料、工具引用。用户原声按时间轴播放，仓库和库存等工具回来的值留在后来 |
 | 怎么算办成 | 写不同情形下正确结果、可接受答复和禁止动作 | 各情形分别列起始状态、最终状态、答复、禁止动作和参考 |
-| 每项怎么判 | 每条绑定能力，写通过条件、单错例、去哪儿查。至少一条对应主考。新场景另填触发和正例 | 写问次、情形、适用轨道、通过、正例、单错例和证据。分别注明整题必查与能力计分 |
+| 每项怎么判 | 每条绑定能力与适用问次或情形，写通过条件、正例、单错例与证据。至少一条对应主测 | 写问次、情形、适用轨道、通过、正例、单错例和证据。分别注明整题必查与能力计分 |
 
 专用软件要告诉维护者版本、操作系统、依赖、访问条件和复位办法。普通的播放顺序由维护者安排；你知道非得插在某一刻的地方，就在提案里写清。
 
@@ -57,22 +57,36 @@ uvb-package.zip
 
 题卡五要素是 `task / data / input / output / rubrics`。工程题标 `uvb-task/0.4`；正式提案的 `kind` 为 `submission`，带音频的教学例为 `demo`。兼容 `voice-task/0.3` 单题或同包旧题，使用 `metrics`，不要和 `rubrics` 同时出现。每段 WAV 用中性文件名，写在 `data.assets[].file` 并计算 WAV 文件 SHA-256。
 
-网页与手填用同一 `voice-proposal/0.3.1`，将五要素写入 `task`、`data`、`task.sequence`、`task.request`、`task.context`、`output.expected` 与 `checks[]`。编译器接受提案但需要维护者补题。会议工程包能离线准备审题材料。非会议教学工程包可通过 `uvb check`，仍需登记场景并实现适配；当前 P88 编译器不为它生成评测材料。
+网页与手填用同一 `voice-proposal/0.3.1`，将五要素写入 `task`、`data`、`task.sequence`、`task.request`、`task.context`、`output.expected` 与 `checks[]`。扩展表单信息保存在既有文本字段的末行，写法见 [已有场景模板](../templates/existing/README.md)和 [新场景模板](../templates/new/README.md)。编译器接收提案后由维护者补题。会议工程包能离线准备审题材料。非会议教学工程包可通过 `uvb check`，接入 P88 前需登记场景并实现适配。
 
 ### 本机检查
 
-解压 `uvb-check.zip`，用 Node.js 22 在解压目录运行 `node contributing/v0.4/uvb.mjs check` 加参数。也可用 `npm install --global --offline --ignore-scripts --no-audit ./contributing/v0.4` 后使用：
+解压 `uvb-check.zip`，用 Node.js 22 在解压目录运行 `node contributing/v0.4/uvb.mjs` 加子命令。也可用 `npm install --global --offline --ignore-scripts --no-audit ./contributing/v0.4` 后使用：
 
 ```sh
+# 1. 从 Level 1 提案一键生成 Level 2 工程包骨架（支持 --audio-dir 接入真实 16 kHz WAV）
+uvb init-package ./proposal.json ./my-package --scene ./host-registered-scene.json --audio-dir ./wavs
+
+# 2. 结构预检（同时支持 uvb-agent/0.5 与旧版 0.4）
 uvb check ./proposal.json
 uvb check ./author-package --scene ./host-registered-scene.json
 uvb check ./new-package
 uvb check ./extended-package --base-scene ./original-scene.json
+uvb check ./agent-manifest.json
 uvb check ./teaching-example --scene ./registry/meeting.json --demo
 ```
 
-程序检查文件树、场景摘要、题号、问次和情形引用、能力绑定、WAV 与摘要、显式答案标记和禁用字段。轻量问卷输出 `PROPOSAL_ONLY`，工程包为 `STRUCTURE_ONLY`，教学例为 `DEMO_ONLY`。这些结果只说明结构，仍需复听、核权和审题。通过预检不会触发交接、运行或评分。文件树和命令也可在 [工程示例](../docs.html#engineering-examples) 复制。
+程序检查文件树、场景摘要、题号、问次和情形引用、能力绑定、WAV 与摘要、显式答案标记和禁用字段。轻量问卷输出 `PROPOSAL_ONLY`，工程包为 `STRUCTURE_ONLY`，教学例为 `DEMO_ONLY`。这些结果只说明结构，仍需复听、核权和审题。通过预检不会触发交接、运行或评分。工程示例及检查工具可在 [交付文件](../contribute.html#engineering) 下载。
 
 ### 维护者交接
 
-收件后，维护者核权、定版本并安排独立审核。助手收到可见资料和录音；执行端另有后台初态、时间轴和工具配置；参考答案、反例和判据交评分端。新场景先审沙箱。留出题、内部作答和未批准的原件保存在受限区。 [怎样出题](AUTHORING_ZH.md) · [平台如何接上](PLATFORM-BRIDGE_ZH.md)
+先对提案运行 `uvb check`，或使用 v0.3.1 的 `verify-proposal.mjs`。正式收件保存原 JSON、附件和工作单。P88 将提案标为「待制题」，须另核结构预检回执。Host 按以下对照制作候选题卡。
+
+| 作者给什么 | v0.3.1 字段 | Host 还要核什么 |
+| --- | --- | --- |
+| 会议大意、原声线索、许可、每问原话和录音位置 | `data.details`、`data.rights`、`task.signal`、`task.request` | 核对许可与实际附件。将会议原声、逐问真人音轨和插话按文件与片段对应。尚无音轨的提案可收件，正式审题前要补齐 |
+| 助手身份、开场可见资料、公开规则和可用工具 | `task.context`，新建或扩展另有 `scene.*` | 已有场景核正式版本及工具列表。新场景核角色权限、入参与返回、初态、重置和适配器。扩展另核原版本及改动 |
+| 播放顺序、问次与触发、建议的沙箱回执和时机 | `task.sequence` | 实现并核验音频触发和工具运行脚本。沙箱按设定时点返回工具结果，开场资料只放当时可知的信息 |
+| 各情形的终态、答复、禁止操作及逐条判法 | `output.expected`、`checks[]` | 为每条匹配问次、情形、轨道、公开题面依据和独立证据。核对终态、答复与禁止操作都有判项，再完成两轮独立审题和人工确认 |
+
+网页填的扩展信息沿用各文本字段里的「UVB 表单补充」行。收件工作单保留这些内容，由 Host 核对并落实到题卡。播放时间轴、可执行沙箱及审签材料要另行准备。助手只接收核准的开场输入、原声和本轮实际工具回执。私有预期、反例和判据单独交评审。 [怎样出题](AUTHORING_ZH.md) · [P1 五步](../docs.html#proposal-intake) · [平台如何接上](PLATFORM-BRIDGE_ZH.md)

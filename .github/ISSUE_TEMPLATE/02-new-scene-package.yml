@@ -1,0 +1,62 @@
+name: "02 · 新建或扩展场景 (New / Extended Scene Package)"
+description: "提交全新业务场景或扩展已有场景版本（含 scene.json、工具契约与代表题）。"
+title: "[Scene] 新建/扩展 · 场景 ID（v1 / v2）"
+labels: ["contribution", "scene"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        新建或扩展场景需同时说明角色权限、工具入参/返回字段、初始状态重置方式、对照情形矩阵与至少一道代表题。**公开 Issue 仅填方向，私有沙箱代码与原声走私密渠道交付。**
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 变更类型
+      options:
+        - "新建场景 (new)"
+        - "扩展已有场景 (extend，沿用场景 ID 并递增版本)"
+    validations:
+      required: true
+  - type: input
+    id: scene_id
+    attributes:
+      label: 场景 ID 与版本号
+      placeholder: "例如：shopping v1 或 meeting v2"
+    validations:
+      required: true
+  - type: input
+    id: runtime_env
+    attributes:
+      label: 运行环境
+      placeholder: "例如：uvb-python（默认隔离沙箱）或专用软件名称/版本/系统"
+    validations:
+      required: true
+  - type: textarea
+    id: scope_and_tools
+    attributes:
+      label: 场景范围、权限边界与核心工具（含读写属性）
+      placeholder: "列出允许/禁止的操作、核心工具名（如 read/write）与关键状态/故障注入需求。"
+    validations:
+      required: true
+  - type: textarea
+    id: variants
+    attributes:
+      label: 对照情形与代表题设计
+      placeholder: "例如：C1 库存充足 -> 生成待支付订单；C2 缺货 -> 拒绝且无新订单。附主考能力编号。"
+    validations:
+      required: true
+  - type: checkboxes
+    id: tracks
+    attributes:
+      label: 适用轨道
+      options:
+        - label: "Track A · 实时双向语音流"
+        - label: "Track B · 原生音频输入、文字与工具输出"
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 本地自检清单
+      options:
+        - label: "已准备 `manifest.json` + `scene.json` + `tasks/<task-id>/` 完整目录（新场景 `scene.samples` 与 `manifest.tasks` 一致）"
+        - label: "已通过 `node contributing/v0.4/uvb.mjs check <pkg-dir>`（扩展场景附 `--base-scene`）"
+        - label: "确认本 Issue 不含密钥、私有录音、参考答案或未授权代码"
+        required: true

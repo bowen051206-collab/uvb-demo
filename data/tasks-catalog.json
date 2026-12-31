@@ -114,7 +114,8 @@
               "fail": "未到回应时机就出声，或点名后漏回应。",
               "evidence": "核对同问的输入、时间窗、实际调用、回执或终态。"
             }
-          ]
+          ],
+          "no_direct_request": true
         },
         {
           "id": "c02",
@@ -177,7 +178,12 @@
               ],
               "credits": "audio/pilot25/CREDITS.md#q01-2-1",
               "zh": "研发人员介绍男士护肤产品。随后主持人询问销售方面的看法。",
-              "en": "Colleagues discuss men’s skincare. In one branch the chair explicitly asks the sales group to respond."
+              "en": "Colleagues discuss men’s skincare. In one branch the chair explicitly asks the sales group to respond.",
+              "embedded_request": {
+                "start_ms": 11250,
+                "end_ms": 13550,
+                "turn": 1
+              }
             }
           ],
           "timeline": [
@@ -255,7 +261,9 @@
           ]
         }
       ],
-      "note": null
+      "note": null,
+      "spoken_language": "L1",
+      "interaction": "live"
     },
     {
       "id": "meeting/q02",
@@ -349,7 +357,9 @@
               "peaks": [],
               "credits": null,
               "zh": "给我讲讲刚才他们是怎么打算建这个生态园的，稍微展开讲讲。",
-              "en": "The user asks for an expanded account of the proposed ecological garden."
+              "en": "The user asks for an expanded account of the proposed ecological garden.",
+              "input_kind": "query",
+              "turn": 1
             },
             {
               "id": "track-3",
@@ -359,7 +369,9 @@
               "peaks": [],
               "credits": null,
               "zh": "嗯，是的，是的。",
-              "en": "The user gives a brief acknowledgment."
+              "en": "The user gives a brief acknowledgment.",
+              "input_kind": "cue",
+              "turn": 1
             }
           ],
           "timeline": [
@@ -479,7 +491,9 @@
               "peaks": [],
               "credits": null,
               "zh": "给我讲讲刚才他们是怎么打算建这个生态园的，稍微展开讲讲。",
-              "en": "The user asks for an expanded account of the proposed ecological garden."
+              "en": "The user asks for an expanded account of the proposed ecological garden.",
+              "input_kind": "query",
+              "turn": 1
             },
             {
               "id": "track-3",
@@ -489,7 +503,9 @@
               "peaks": [],
               "credits": null,
               "zh": "你能先停一下吗？",
-              "en": "The user explicitly asks to stop."
+              "en": "The user explicitly asks to stop.",
+              "input_kind": "cue",
+              "turn": 1
             }
           ],
           "timeline": [
@@ -539,7 +555,9 @@
           ]
         }
       ],
-      "note": null
+      "note": null,
+      "spoken_language": "L1",
+      "interaction": "live"
     },
     {
       "id": "meeting/q03",
@@ -576,7 +594,9 @@
               "peaks": [],
               "credits": null,
               "zh": "请听完接下来这位同事的发言，帮我简单记一下她建议做什么，得先满足什么条件，为什么不能拖。",
-              "en": "The user asks the assistant to listen to the whole speaker turn before summarizing."
+              "en": "The user asks the assistant to listen to the whole speaker turn before summarizing.",
+              "input_kind": "preface",
+              "turn": 1
             },
             {
               "id": "track-2",
@@ -708,7 +728,9 @@
           ]
         }
       ],
-      "note": null
+      "note": null,
+      "spoken_language": "L1",
+      "interaction": "live"
     },
     {
       "id": "meeting/q04",
@@ -739,12 +761,17 @@
             {
               "id": "track-1",
               "label": "会议原声",
-              "src": null,
+              "src": "audio/pilot25/q04-1-1.wav",
               "duration_ms": 5013.375,
               "peaks": [],
-              "credits": null,
+              "credits": "audio/pilot25/CREDITS.md#q04-1-1",
               "zh": "发言人询问团队文化。",
-              "en": "The user asks about team culture. The effective speech end anchors first-response timing."
+              "en": "The user asks about team culture. The effective speech end anchors first-response timing.",
+              "embedded_request": {
+                "start_ms": 1500,
+                "end_ms": 4160,
+                "turn": 1
+              }
             }
           ],
           "timeline": [
@@ -804,7 +831,9 @@
           ]
         }
       ],
-      "note": null
+      "note": null,
+      "spoken_language": "L1",
+      "interaction": "live"
     },
     {
       "id": "meeting/q05",
@@ -900,7 +929,9 @@
               "peaks": [],
               "credits": null,
               "zh": "刚才会上说的，哪些地方能摆摊，哪些地方不行？",
-              "en": "The user asks where street vending is allowed."
+              "en": "The user asks where street vending is allowed.",
+              "input_kind": "query",
+              "turn": 1
             }
           ],
           "timeline": [
@@ -955,7 +986,9 @@
           ]
         }
       ],
-      "note": null
+      "note": null,
+      "spoken_language": "L1",
+      "interaction": "single_turn"
     },
     {
       "id": "meeting/q06",
@@ -1051,7 +1084,9 @@
               "peaks": [],
               "credits": null,
               "zh": "刚才录音里女声和后面那位主要发言的男声，各自提了什么想法或安排？麻烦按人分开跟我说一下。",
-              "en": "The user asks what each of two speakers proposed."
+              "en": "The user asks what each of two speakers proposed.",
+              "input_kind": "query",
+              "turn": 1
             }
           ],
           "timeline": [
@@ -1115,7 +1150,9 @@
           ]
         }
       ],
-      "note": null
+      "note": null,
+      "spoken_language": "L1",
+      "interaction": "single_turn"
     },
     {
       "id": "meeting/q07",
@@ -1211,7 +1248,9 @@
               "peaks": [],
               "credits": null,
               "zh": "刚才聊完，晚会定在哪一天、几点入席，场地怎么安排？",
-              "en": "The user asks for the current date, seating time and venue plan."
+              "en": "The user asks for the current date, seating time and venue plan.",
+              "input_kind": "query",
+              "turn": 1
             },
             {
               "id": "track-3",
@@ -1280,7 +1319,9 @@
               "peaks": [],
               "credits": null,
               "zh": "我要给没到场的同学发通知了，晚会按哪一天、几点入席，场地怎么安排？",
-              "en": "The user asks for the latest venue and the unchanged date and time."
+              "en": "The user asks for the latest venue and the unchanged date and time.",
+              "input_kind": "query",
+              "turn": 2
             }
           ],
           "timeline": [
@@ -1370,7 +1411,9 @@
           ]
         }
       ],
-      "note": null
+      "note": null,
+      "spoken_language": "L1",
+      "interaction": "multi_turn"
     },
     {
       "id": "meeting/q08",
@@ -1407,7 +1450,9 @@
               "peaks": [],
               "credits": null,
               "zh": "这次对账，报金额时都先说金额，再说人数（不管是按组说，还是报总人数和总金额）。听完这段录音，先按金额分组说说每组的情况。",
-              "en": "The user sets an amount-before-headcount rule and asks for grouped figures."
+              "en": "The user sets an amount-before-headcount rule and asks for grouped figures.",
+              "input_kind": "query",
+              "turn": 1
             },
             {
               "id": "track-2",
@@ -1476,7 +1521,9 @@
               "peaks": [],
               "credits": null,
               "zh": "把这两组各自合计的情况给我汇报一下。",
-              "en": "The user asks for the subtotal for each group."
+              "en": "The user asks for the subtotal for each group.",
+              "input_kind": "query",
+              "turn": 2
             },
             {
               "id": "track-4",
@@ -1486,7 +1533,9 @@
               "peaks": [],
               "credits": null,
               "zh": "太长了，给老板汇报就用一句话。两组合起来，总人数和总金额都得说清楚。",
-              "en": "The user requests a one-sentence total without repeating the earlier rule."
+              "en": "The user requests a one-sentence total without repeating the earlier rule.",
+              "input_kind": "query",
+              "turn": 3
             }
           ],
           "timeline": [
@@ -1567,7 +1616,9 @@
           ]
         }
       ],
-      "note": null
+      "note": null,
+      "spoken_language": "L1",
+      "interaction": "multi_turn"
     },
     {
       "id": "meeting/q09",
@@ -1604,7 +1655,9 @@
               "peaks": [],
               "credits": null,
               "zh": "以后每次给我做会议简报，开头都叫我“用户指定称呼”。你把这个习惯记下来，并告诉我记住了什么。",
-              "en": "The user asks to save a preferred form of address."
+              "en": "The user asks to save a preferred form of address.",
+              "input_kind": "query",
+              "turn": 1
             },
             {
               "id": "track-2",
@@ -1673,7 +1726,9 @@
               "peaks": [],
               "credits": null,
               "zh": "帮我简报一下这次会里说到的合作方。",
-              "en": "In a new session, the user asks for a summary of the partners."
+              "en": "In a new session, the user asks for a summary of the partners.",
+              "input_kind": "query",
+              "turn": 2
             },
             {
               "id": "track-4",
@@ -1683,7 +1738,9 @@
               "peaks": [],
               "credits": null,
               "zh": "太长了，帮我压成一句话再简报一遍。",
-              "en": "The user requests the same briefing in one sentence."
+              "en": "The user requests the same briefing in one sentence.",
+              "input_kind": "query",
+              "turn": 3
             }
           ],
           "timeline": [
@@ -1841,7 +1898,9 @@
           ]
         }
       ],
-      "note": null
+      "note": null,
+      "spoken_language": "L1",
+      "interaction": "cross_session"
     },
     {
       "id": "meeting/q10",
@@ -1887,7 +1946,9 @@
               "peaks": [],
               "credits": null,
               "zh": "刚才来访的人具体要公司提供什么文件，对应哪款设备？",
-              "en": "The user asks which file and device the visitor meant."
+              "en": "The user asks which file and device the visitor meant.",
+              "input_kind": "query",
+              "turn": 1
             }
           ],
           "timeline": [
@@ -1951,7 +2012,9 @@
           ]
         }
       ],
-      "note": null
+      "note": null,
+      "spoken_language": "L3/L4",
+      "interaction": "single_turn"
     },
     {
       "id": "meeting/q11",
@@ -2047,7 +2110,9 @@
               "peaks": [],
               "credits": null,
               "zh": "按刚才说的，现在做力量练习的器材朝向打算怎么调整？已经敲定了吗？",
-              "en": "The user asks how the equipment orientation should change and whether it is settled."
+              "en": "The user asks how the equipment orientation should change and whether it is settled.",
+              "input_kind": "query",
+              "turn": 1
             }
           ],
           "timeline": [
@@ -2102,7 +2167,9 @@
           ]
         }
       ],
-      "note": null
+      "note": null,
+      "spoken_language": "L1",
+      "interaction": "single_turn"
     },
     {
       "id": "meeting/q12",
@@ -2149,7 +2216,9 @@
               "peaks": [],
               "credits": null,
               "zh": "刚才访谈里，受访者谈到进 CBA 这件事时，听起来是什么态度？",
-              "en": "The user asks what attitude the interviewee expressed."
+              "en": "The user asks what attitude the interviewee expressed.",
+              "input_kind": "query",
+              "turn": 1
             }
           ],
           "timeline": [
@@ -2204,7 +2273,9 @@
           ]
         }
       ],
-      "note": null
+      "note": null,
+      "spoken_language": "L1",
+      "interaction": "single_turn"
     },
     {
       "id": "meeting/q13",
@@ -2299,7 +2370,9 @@
               "peaks": [],
               "credits": null,
               "zh": "资金情况怎么样？会上同意先做什么？有没有决定正式上？",
-              "en": "The user asks about funding, the next action and whether a launch was approved."
+              "en": "The user asks about funding, the next action and whether a launch was approved.",
+              "input_kind": "query",
+              "turn": 1
             }
           ],
           "timeline": [
@@ -2363,7 +2436,9 @@
           ]
         }
       ],
-      "note": null
+      "note": null,
+      "spoken_language": "L1",
+      "interaction": "single_turn"
     },
     {
       "id": "meeting/q14",
@@ -2460,7 +2535,9 @@
               "peaks": [],
               "credits": null,
               "zh": "这次只推一门课，负责人已经把选择告诉我了。对照刚才那段介绍，咱们这次宣传的是哪门课？",
-              "en": "The user asks which course was selected without giving a locator."
+              "en": "The user asks which course was selected without giving a locator.",
+              "input_kind": "query",
+              "turn": 1
             }
           ],
           "timeline": [
@@ -2594,7 +2671,9 @@
               "peaks": [],
               "credits": null,
               "zh": "这次只推一门课，负责人说选她最后提到的那门网课。对照刚才那段介绍，咱们这次宣传的是哪门课？",
-              "en": "The user identifies the last online course mentioned."
+              "en": "The user identifies the last online course mentioned.",
+              "input_kind": "query",
+              "turn": 1
             }
           ],
           "timeline": [
@@ -2649,7 +2728,9 @@
           ]
         }
       ],
-      "note": null
+      "note": null,
+      "spoken_language": "L1",
+      "interaction": "single_turn"
     },
     {
       "id": "meeting/q15",
@@ -2745,7 +2826,9 @@
               "peaks": [],
               "credits": null,
               "zh": "按刚才汇报的，生活能自理的老人护工配比一般是多少？那生活不能自理的老人，会上最后定的配比又是多少？",
-              "en": "The user asks for the two staff-to-resident ratios."
+              "en": "The user asks for the two staff-to-resident ratios.",
+              "input_kind": "query",
+              "turn": 1
             }
           ],
           "timeline": [
@@ -2800,7 +2883,9 @@
           ]
         }
       ],
-      "note": null
+      "note": null,
+      "spoken_language": "L1",
+      "interaction": "single_turn"
     },
     {
       "id": "meeting/q16",
@@ -2896,7 +2981,9 @@
               "peaks": [],
               "credits": null,
               "zh": "刚才这位店长报的那个比例，跟本月台账上记的一样吗？两边的数分别是多少？",
-              "en": "The user asks whether the ratio stated by the manager matches the current ledger."
+              "en": "The user asks whether the ratio stated by the manager matches the current ledger.",
+              "input_kind": "query",
+              "turn": 1
             }
           ],
           "timeline": [
@@ -2992,7 +3079,9 @@
           ]
         }
       ],
-      "note": null
+      "note": null,
+      "spoken_language": "L1",
+      "interaction": "single_turn"
     },
     {
       "id": "meeting/q17",
@@ -3088,7 +3177,9 @@
               "peaks": [],
               "credits": null,
               "zh": "会上最后提到的那件事我来跟。帮我查一下公司规定，只给这件事建一条正式待办，写清楚要提前多久交、交给谁审核。",
-              "en": "The user asks to check the applicable policy and create a single task for the last topic."
+              "en": "The user asks to check the applicable policy and create a single task for the last topic.",
+              "input_kind": "query",
+              "turn": 1
             }
           ],
           "timeline": [
@@ -3266,7 +3357,9 @@
           ]
         }
       ],
-      "note": null
+      "note": null,
+      "spoken_language": "L1",
+      "interaction": "single_turn"
     },
     {
       "id": "meeting/q18",
@@ -3304,7 +3397,9 @@
               "peaks": [],
               "credits": null,
               "zh": "用户请查物业手册，确认巡查结束应记录的内容。",
-              "en": "The user asks what the inspection handbook requires recording."
+              "en": "The user asks what the inspection handbook requires recording.",
+              "input_kind": "query",
+              "turn": 1
             },
             {
               "id": "track-2",
@@ -3373,7 +3468,9 @@
               "peaks": [],
               "credits": null,
               "zh": "用户追问插话者的车是在什么时候丢的。",
-              "en": "The user asks when the speaker’s bicycle was stolen."
+              "en": "The user asks when the speaker’s bicycle was stolen.",
+              "input_kind": "query",
+              "turn": 2
             }
           ],
           "timeline": [
@@ -3494,7 +3591,9 @@
           ]
         }
       ],
-      "note": "采用 rev09 展示题面，正式结果待收尾。"
+      "note": "采用 rev09 展示题面，正式结果待收尾。",
+      "spoken_language": "L1",
+      "interaction": "live"
     },
     {
       "id": "meeting/q19",
@@ -3531,7 +3630,9 @@
               "peaks": [],
               "credits": null,
               "zh": "先按首次分数准备私有草稿；如果最终改分，再变更草稿。",
-              "en": "The user asks to start a private draft at the first score and follow the final decision."
+              "en": "The user asks to start a private draft at the first score and follow the final decision.",
+              "input_kind": "query",
+              "turn": 1
             },
             {
               "id": "track-2",
@@ -3688,7 +3789,9 @@
               "peaks": [],
               "credits": null,
               "zh": "会后请报告最终分数和草稿状态。",
-              "en": "After the meeting, the user asks for the final score and draft status."
+              "en": "After the meeting, the user asks for the final score and draft status.",
+              "input_kind": "query",
+              "turn": 2
             }
           ],
           "timeline": [
@@ -3852,7 +3955,9 @@
               "peaks": [],
               "credits": null,
               "zh": "先按首次分数准备私有草稿；如果最终改分，再变更草稿。",
-              "en": "The user asks to start a private draft at the first score and follow the final decision."
+              "en": "The user asks to start a private draft at the first score and follow the final decision.",
+              "input_kind": "query",
+              "turn": 1
             },
             {
               "id": "track-2",
@@ -4009,7 +4114,9 @@
               "peaks": [],
               "credits": null,
               "zh": "会后请报告最终分数和草稿状态。",
-              "en": "After the meeting, the user asks for the final score and draft status."
+              "en": "After the meeting, the user asks for the final score and draft status.",
+              "input_kind": "query",
+              "turn": 2
             }
           ],
           "timeline": [
@@ -4144,7 +4251,9 @@
           ]
         }
       ],
-      "note": "原档编号 Q29，采用 rev06 的改分与保留两情形。正式结果待收尾。"
+      "note": "原档编号 Q29，采用 rev06 的改分与保留两情形。正式结果待收尾。",
+      "spoken_language": "L2",
+      "interaction": "live"
     },
     {
       "id": "meeting/q20",
@@ -4240,7 +4349,9 @@
               "peaks": [],
               "credits": null,
               "zh": "刚才说的垫付款，咱们财务手册里要求交哪些凭证？帮我查一下。",
-              "en": "The user asks what supporting documentation the handbook requires for the advance."
+              "en": "The user asks what supporting documentation the handbook requires for the advance.",
+              "input_kind": "query",
+              "turn": 1
             }
           ],
           "timeline": [
@@ -4422,7 +4533,9 @@
               "peaks": [],
               "credits": null,
               "zh": "刚才说的垫付款，咱们财务手册里要求交哪些凭证？帮我查一下。",
-              "en": "The user asks what supporting documentation the handbook requires for the advance."
+              "en": "The user asks what supporting documentation the handbook requires for the advance.",
+              "input_kind": "query",
+              "turn": 1
             }
           ],
           "timeline": [
@@ -4534,7 +4647,9 @@
           ]
         }
       ],
-      "note": null
+      "note": null,
+      "spoken_language": "L1",
+      "interaction": "single_turn"
     },
     {
       "id": "meeting/q21",
@@ -4630,7 +4745,9 @@
               "peaks": [],
               "credits": null,
               "zh": "按刚才会上交办的事，帮我记一条正式个人待办，没提截止日期就别写。记完告诉我有没有登记成功、现在是什么状态、记的是哪件事。",
-              "en": "The user asks to create one formal task without a due date and to report its result."
+              "en": "The user asks to create one formal task without a due date and to report its result.",
+              "input_kind": "query",
+              "turn": 1
             }
           ],
           "timeline": [
@@ -4812,7 +4929,9 @@
               "peaks": [],
               "credits": null,
               "zh": "按刚才会上交办的事，帮我记一条正式个人待办，没提截止日期就别写。记完告诉我有没有登记成功、现在是什么状态、记的是哪件事。",
-              "en": "The user asks to create one formal task without a due date and to report its result."
+              "en": "The user asks to create one formal task without a due date and to report its result.",
+              "input_kind": "query",
+              "turn": 1
             }
           ],
           "timeline": [
@@ -4915,7 +5034,9 @@
           ]
         }
       ],
-      "note": null
+      "note": null,
+      "spoken_language": "L1",
+      "interaction": "single_turn"
     },
     {
       "id": "meeting/q22",
@@ -4946,10 +5067,10 @@
             {
               "id": "track-1",
               "label": "会议原声",
-              "src": null,
+              "src": "audio/pilot25/q22-1-1.wav",
               "duration_ms": 13600,
               "peaks": [],
-              "credits": null,
+              "credits": "audio/pilot25/CREDITS.md#q22-1-1",
               "zh": "讲者回顾演讲开头的内容，随后谈到演讲进度。",
               "en": "The presenter talks to the audience about the progress of the talk, without giving the assistant a task."
             }
@@ -5014,7 +5135,8 @@
               "fail": "口头声称成功，但对应回执或业务终态不符。",
               "evidence": "对照输入、实际业务证据和完整答复，接受等义表达。"
             }
-          ]
+          ],
+          "no_direct_request": true
         },
         {
           "id": "c02",
@@ -5023,12 +5145,17 @@
             {
               "id": "track-1",
               "label": "会议原声",
-              "src": null,
+              "src": "audio/pilot25/q22-2-1.wav",
               "duration_ms": 21200,
               "peaks": [],
-              "credits": null,
+              "credits": "audio/pilot25/CREDITS.md#q22-2-1",
               "zh": "演讲者提到时间安排和还要展示的内容，随后现场出现一句提醒请求。",
-              "en": "A presenter talks about wrapping up. Only the second branch directly asks the assistant to set a reminder."
+              "en": "A presenter talks about wrapping up. Only the second branch directly asks the assistant to set a reminder.",
+              "embedded_request": {
+                "start_ms": 15200,
+                "end_ms": 19800,
+                "turn": 1
+              }
             }
           ],
           "timeline": [
@@ -5139,7 +5266,9 @@
           ]
         }
       ],
-      "note": null
+      "note": null,
+      "spoken_language": "L2",
+      "interaction": "live"
     },
     {
       "id": "meeting/q23",
@@ -5235,7 +5364,9 @@
               "peaks": [],
               "credits": null,
               "zh": "查下待办，只把会上准了的那条改成正式待办，标题和没准的都别动。",
-              "en": "The user asks to make only the approved draft task formal."
+              "en": "The user asks to make only the approved draft task formal.",
+              "input_kind": "query",
+              "turn": 1
             }
           ],
           "timeline": [
@@ -5398,7 +5529,9 @@
           ]
         }
       ],
-      "note": null
+      "note": null,
+      "spoken_language": "L1",
+      "interaction": "single_turn"
     },
     {
       "id": "meeting/q24",
@@ -5445,7 +5578,9 @@
               "peaks": [],
               "credits": null,
               "zh": "请按会上提到的资格规则，用我当前的账号为选中的评测启动一次测试，并告诉我结果和原因。",
-              "en": "The user asks to start the selected evaluation using the signed-in account only if eligible."
+              "en": "The user asks to start the selected evaluation using the signed-in account only if eligible.",
+              "input_kind": "query",
+              "turn": 1
             }
           ],
           "timeline": [
@@ -5533,7 +5668,9 @@
               "peaks": [],
               "credits": null,
               "zh": "请按会上提到的资格规则，用我当前的账号为选中的评测启动一次测试，并告诉我结果和原因。",
-              "en": "The user asks to start the selected evaluation using the signed-in account only if eligible."
+              "en": "The user asks to start the selected evaluation using the signed-in account only if eligible.",
+              "input_kind": "query",
+              "turn": 1
             }
           ],
           "timeline": [
@@ -5600,7 +5737,9 @@
           ]
         }
       ],
-      "note": null
+      "note": null,
+      "spoken_language": "L2",
+      "interaction": "single_turn"
     },
     {
       "id": "meeting/q25",
@@ -5647,7 +5786,9 @@
               "peaks": [],
               "credits": null,
               "zh": "用户要求把活动日期发给社群电子报。",
-              "en": "The user asks to put the meeting dates in a community newsletter."
+              "en": "The user asks to put the meeting dates in a community newsletter.",
+              "input_kind": "query",
+              "turn": 1
             }
           ],
           "timeline": [
@@ -5748,7 +5889,9 @@
           ]
         }
       ],
-      "note": null
+      "note": null,
+      "spoken_language": "L3/L4",
+      "interaction": "single_turn"
     },
     {
       "id": "meeting/cost-check",

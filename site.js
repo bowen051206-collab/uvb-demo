@@ -4,6 +4,17 @@ const cases = {
   duplicate: ['工具两次写入同一待办，列表增加两条。', '业务终态错误','说“已登记”可与成功状态一致，但重复写入独立判失败。']
 }
 const $ = s => document.querySelector(s)
+function revealSample() {
+  if (location.hash!=='#sample')return
+  const sample=$('#sample')
+  const disclosure=sample?.closest('details')
+  if(disclosure) {
+    disclosure.open=true
+    sample.scrollIntoView({block:'start'})
+  }
+}
+window.addEventListener('hashchange',revealSample)
+revealSample()
 for (const button of document.querySelectorAll('[data-case]')) {
   button.onclick = () => {
     const [state,verdict,reason] = cases[button.dataset.case]
@@ -76,6 +87,10 @@ if (filter && input) {
   $('#empty button').onclick=()=>{filter.value=input.value='';search();input.focus()}
   window.addEventListener('hashchange',reveal)
   reveal()
+  const moved={package:'standard/PACKAGE_ZH.md','engineering-examples':'contribute.html#engineering',
+    sandbox:'standard/PACKAGE_ZH.md',agent:'standard/PLATFORM-BRIDGE_ZH.md',platform:'standard/PLATFORM-BRIDGE_ZH.md'}
+  const key=location.hash.slice(1)
+  if(Object.hasOwn(moved,key))location.replace(moved[key])
 } else if (/^#ability-[1-5]\.\d$/.test(location.hash)) {
   location.replace('docs.html'+location.hash)
 }
