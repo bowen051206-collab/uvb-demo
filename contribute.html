@@ -13,37 +13,35 @@
 <body>
   <a class="skip" href="#main">跳到正文</a>
   <header class="portal-header"><div class="shell bar"><a class="brand" href="./" aria-label="Ultimate Voice Bench 首页"><svg width="38" height="28" viewBox="0 0 38 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.4" aria-hidden="true"><path d="M3 12v4M9 6v16M15 2v24M21 9v10M27 5v18M33 12v4"/></svg>UVB</a>
-    <nav aria-label="主导航"><a href="./" title="首页">Home</a><a href="tasks.html" title="题库">Tasks</a><a href="leaderboard.html" title="榜单">Leaderboard</a><a href="traces.html" title="轨迹">Traces</a><a href="docs.html" title="文档">Docs</a><a href="contribute.html" aria-current="page" title="投稿">Contribute</a></nav>
+    <nav aria-label="主导航"><a href="./" title="首页">Home</a><a href="tasks.html" title="题库">Tasks</a><a href="leaderboard.html" title="榜单">Leaderboard</a><a href="traces.html" title="回放">Traces</a><a href="docs.html" title="文档">Docs</a><a href="contribute.html" aria-current="page" title="投稿">Contribute</a></nav>
   </div></header>
   <main class="shell portal-page" id="main">
-    <div class="page-head"><h1>投稿与接入</h1><p>选择你要交的材料。两类任务都可从网页提案开始，工程目录包通过 GitHub 侧对接。</p></div>
-    <div class="intake-grid">
-      <article id="existing"><h2>已有场景加题</h2><p>沿用登记的工具、权限、初态和证据。作者交一道题，Host 提供已有环境和场景版本。</p><a class="btn primary" href="proposal.html?route=existing">Level 1 · 网页填写</a><p><a href="proposal.html?route=existing&amp;view=example">会议示例</a> · <a href="packages/existing.zip" download>轻量空表和示例</a></p></article>
-      <article id="new"><h2>新建或扩展场景</h2><p>作者交业务规则和代表题；Host 核规则、实现或接入环境。扩展另写原版本和变化。</p><a class="btn primary" href="proposal.html?route=new">Level 1 · 网页填写</a><p><a href="proposal.html?route=new&amp;view=example">购物示例</a> · <a href="packages/new.zip" download>轻量空表和示例</a></p></article>
-      <article><h2>接入外部 Agent</h2><p>提交固定模型版本、轨道、输入协议、工具、取消能力与计费单位。维护者核验薄适配器。</p><a class="btn" href="standard/agent-manifest.example.json" download="agent-manifest.json">下载接入清单</a><p><a href="docs.html#agent">查看接入与计量</a></p></article>
+    <div class="page-head"><h1>给 UVB 出一道题</h1><p>比如“把刚才说的那笔成本记到我的待办里”。你告诉我们要听什么、怎样算办对，我们把它做成可以反复测的题。</p></div>
+    <div class="intake-grid" id="checklist">
+      <article id="existing"><h2>给会议加一道题</h2><p>想测助手有没有把正确的金额写进待办？会议工具和模拟数据已经有了。</p><dl class="contributor-pair"><dt>你交</dt><dd>用户原话、录音或线索、做对的样子和一个错例。</dd><dt>我们帮你</dt><dd>找录音、安排播放顺序，配好已有工具。</dd></dl><a class="btn primary" href="proposal.html?route=existing">填写会议题</a><p><a href="proposal.html?route=existing&amp;view=example">看看待办题怎么填</a> · <a href="packages/existing.zip" download>下载空表和示例</a></p></article>
+      <article id="new"><h2>建一个新场景</h2><p>例如“下单两只蓝杯，先别付款”。你也可以给已有场景加一条新规则。</p><dl class="contributor-pair"><dt>你交</dt><dd>谁能做哪些事、先给什么资料，以及一道能测出差别的题。扩展时注明从哪版改起。</dd><dt>我们帮你</dt><dd>核对规则，搭起或接入模拟后台。</dd></dl><a class="btn primary" href="proposal.html?route=new">填写场景提案</a><p><a href="proposal.html?route=new&amp;view=example">看看蓝杯题怎么填</a> · <a href="packages/new.zip" download>下载空表和示例</a></p></article>
+      <article id="agent"><h2>测自己的语音助手</h2><p>已经有一个能听音办事的助手？可以用同样的题和其他系统比较。</p><dl class="contributor-pair"><dt>你交</dt><dd>助手的固定版本、怎么收音和回复、能用哪些工具、怎样记录用量。</dd><dt>我们帮你</dt><dd>核对接入代码和测试条件。</dd></dl><a class="btn" href="standard/agent-manifest.example.json" download="agent-manifest.json">下载接入清单</a><p><a href="docs.html#agent">看接入和计量说明</a></p></article>
     </div>
-    <section class="chapter" id="checklist">
-      <div class="chapterhead"><h2>交件清单</h2><a href="standard/PACKAGE_ZH.md">字段与许可细则</a></div>
-      <div class="delivery-grid">
-        <article><h3>Level 1 · 业务提案</h3><ul><li><strong>必交</strong> <code>proposal.json</code>。填要考什么、用户原话、已知信息、素材线索、预期和逐项判据。</li><li><strong>新建或扩展必填</strong> 角色、许可动作、工具及证据、初态与重置、分支和顺序。扩展注明原版。</li><li><strong>有授权附件时选交</strong> ZIP 和署名说明。Host 补素材核验、题版、时间轴和沙箱。</li></ul></article>
-        <article><h3>Level 2 · 可检查题包</h3><ul><li><strong>必交</strong> <code>manifest.json</code>、每题 <code>task.json</code>、对应 WAV 与 <code>CREDITS.md</code>，引用已登记的场景版。</li><li><strong>新建或扩展必交</strong> <code>scene.json</code> 和至少一题代表题。扩展用 <code>extends</code> 锁原版。</li><li><strong>按需提供</strong> 参考沙箱、依赖及轨迹。Host 核运行环境、审沙箱、签题版。</li></ul></article>
-      </div>
-      <p class="field-note"><strong>准备音频</strong> 保留完整的真实话音和关键停顿。工程包用 16 kHz 单声道 PCM16 WAV；逐轨注明来源、片段起止、处理方式、作者或数据集、许可链接与允许的用途。缺独立许可时只提供线索。</p>
+    <section class="chapter" aria-labelledby="contribute-steps"><h2 id="contribute-steps">写好之后怎么交</h2>
+      <ol class="plain-steps"><li><strong>先填一份表。</strong> 有权分享录音时再附文件。没拿到许可，可以只给录音线索。</li><li><strong>下载到本机。</strong> 导出 <code>proposal.json</code>，有录音时也能导出 ZIP。技术团队可以直接走下面的工程包。</li><li><strong>发给邀请人。</strong> 走对方指定的私密渠道。维护者确认收到才算交件。</li></ol>
     </section>
-    <section class="chapter" id="engineering"><div class="chapterhead"><h2>Level 2 · GitHub 工程包</h2><a href="standard/PACKAGE_ZH.md">格式与命令 ↗</a></div>
-      <p>下载模板，填完在本机运行 <code>uvb check</code>，通过 GitHub 申请维护者提供的交件渠道。经授权公开的教学材料可以提交公开 PR，其他材料交受限入口。</p>
-      <div class="pair engineering-files"><a href="packages/engineering-existing.zip" download>已有场景模板 ZIP</a><a href="packages/engineering-new.zip" download>新建或扩展模板 ZIP</a><a href="packages/uvb-check.zip" download>下载 uvb check</a><a href="https://github.com/bowen051206-collab/uvb-demo/issues/new">申请 GitHub 收件渠道 ↗</a></div>
-      <div class="code-lab" data-engineering><p role="status">正在读取教学工程包的代码。</p></div>
-      <div class="table-scroll" role="region" tabindex="0" aria-label="常见校验报错"><table class="spec-table"><thead><tr><th scope="col">报错或回执</th><th scope="col">怎样处理</th></tr></thead><tbody>
+    <section class="chapter" id="engineering"><div class="chapterhead"><h2>已经做成可运行的题？</h2><a href="standard/PACKAGE_ZH.md">完整交件说明</a></div>
+      <p>交 Level 2 工程包。我们给你模板，你放入题卡、WAV 和授权说明。新建或扩展场景时，再加场景定义和代表题。</p>
+      <div class="pair engineering-files"><a href="packages/engineering-existing.zip" download>下载已有场景模板</a><a href="packages/engineering-new.zip" download>下载新场景模板</a><a href="packages/uvb-check.zip" download>下载本地检查工具</a><a href="https://github.com/bowen051206-collab/uvb-demo/issues/new">联系维护者 ↗</a></div>
+      <details class="engineer-fold"><summary>工程师参考 · 文件、代码和常见报错</summary>
+        <div class="code-lab" data-engineering><p role="status">正在读取教学示例。</p></div>
+        <div class="table-scroll" role="region" tabindex="0" aria-label="常见校验报错"><table class="spec-table"><thead><tr><th scope="col">报错或回执</th><th scope="col">怎样处理</th></tr></thead><tbody>
       <tr><th scope="row">场景摘要或版本不匹配</th><td>用 Host 登记的 JSON 和版本校验；扩展另传 <code>--base-scene</code>。别复用旧摘要。</td></tr>
       <tr><th scope="row">WAV 参数或摘要不匹配</th><td>核 16 kHz、单声道 PCM16，从最后保存的文件计算摘要并更新对应素材条目。</td></tr>
       <tr><th scope="row">音轨、问次或情形引用无效</th><td>比对 <code>assets</code>、<code>timeline</code>、<code>output</code>、<code>rubrics</code> 的 ID；保证问次存在。</td></tr>
       <tr><th scope="row">发现答案或禁止字段</th><td>检查开场资料、工具描述和音频文件名；把参考答案和判据移回评分侧。</td></tr>
       <tr><th scope="row"><code>PROPOSAL_ONLY</code> / <code>STRUCTURE_ONLY</code> / <code>DEMO_ONLY</code></th><td>结构通过后仍需确认权利、业务事实、反例及环境。演示包只用于本机教学。</td></tr></tbody></table></div>
+        <p><a href="standard/PACKAGE_ZH.md">文件校验规则</a> · <a href="standard/PLATFORM-BRIDGE_ZH.md">平台接口</a></p>
+      </details>
     </section>
     <section class="chapter intake-box" id="platform-intake" data-platform-intake hidden>
       <div class="chapterhead"><h2>受邀交件</h2><a href="docs.html#platform">平台对接</a></div>
-      <p>使用邀请方单独给你的凭据。提交后保留回执 ID；查询需要同一账号的邀约权限。</p>
+      <p>用邀请方给你的凭据交件。提交后记下编号，下次可用同一份邀请权限查询。</p>
       <form autocomplete="off">
         <label>邀约凭据<input type="password" name="token" autocomplete="off" spellcheck="false"></label>
         <label>交件类型<select name="kind"><option value="proposal">Level 1 · 提案 JSON 或 ZIP</option><option value="package">Level 2 · 工程包 ZIP</option></select></label>
@@ -54,8 +52,8 @@
       </form>
       <p class="feedback" role="status" aria-live="polite"></p>
     </section>
-    <section class="chapter" id="handoff"><h2>文件交给谁</h2><p>在本机核对并导出，再通过邀请方指定的受限渠道交给 Host。上方出现「受邀交件」时，可在那里提交并查询回执。GitHub 公开留言仅写拟投稿方向。</p><p>问卷的「模拟导入」只在本机展示结构检查与三类投影，正式收件以 Host 回执为准。</p></section>
+    <section class="chapter" id="handoff"><h2>联系维护者</h2><p>目前请把文件发给邀请人。没有邀请人，可以在 <a href="https://github.com/bowen051206-collab/uvb-demo/issues/new">GitHub</a> 留一句想测的方向，等维护者提供私密交件渠道。题目、录音和答案请留在私下。</p><p>平台上线后，受邀作者才可以在这里交件和查进度。</p></section>
   </main>
-  <footer class="shell"><span>Ultimate Voice Bench</span><a href="docs.html">评测与投稿规范</a><a href="https://github.com/bowen051206-collab/uvb-demo">GitHub ↗</a></footer>
+  <footer class="shell"><span>Ultimate Voice Bench</span><a href="docs.html">怎么测、怎么出题</a><a href="https://github.com/bowen051206-collab/uvb-demo">GitHub ↗</a></footer>
 </body>
 </html>

@@ -12,19 +12,19 @@
 <body>
   <a class="skip" href="#main">跳到正文</a>
 <header class="portal-header"><div class="shell bar"><a class="brand" href="./" aria-label="Ultimate Voice Bench 首页"><svg width="38" height="28" viewBox="0 0 38 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.4" aria-hidden="true"><path d="M3 12v4M9 6v16M15 2v24M21 9v10M27 5v18M33 12v4"/></svg>UVB</a>
-    <nav aria-label="主导航"><a href="./" title="首页">Home</a><a href="tasks.html" title="题库">Tasks</a><a href="leaderboard.html" title="榜单">Leaderboard</a><a href="traces.html" title="轨迹">Traces</a><a href="docs.html" title="文档">Docs</a><a href="contribute.html" aria-current="page" title="投稿">Contribute</a></nav>
+    <nav aria-label="主导航"><a href="./" title="首页">Home</a><a href="tasks.html" title="题库">Tasks</a><a href="leaderboard.html" title="榜单">Leaderboard</a><a href="traces.html" title="回放">Traces</a><a href="docs.html" title="文档">Docs</a><a href="contribute.html" aria-current="page" title="投稿">Contribute</a></nav>
   </div></header>
   <main class="shell workspace" id="main">
     <aside>
-      <div class="kicker">Level 1 · 网页业务提案</div>
-      <h1>贡献一道任务</h1>
+      <div class="kicker">网页投稿</div>
+      <h1>写一道语音题</h1>
       <nav id="form-nav" aria-label="填写进度"></nav>
       <div class="save-tools">
         <button id="save" type="button">保存草稿到本机 ↓</button>
         <button type="button" id="import">导入草稿或提案</button>
         <input type="file" id="import-file" accept=".json,application/json" hidden>
       </div>
-      <p class="note">网页不上传内容。离开前请保存草稿，下次导入即可继续。</p>
+      <p class="note">离开前可以下载草稿。下次导入，接着写。</p>
     </aside>
     <div class="work">
       <div class="toolbar" id="resume">
@@ -33,7 +33,8 @@
           <button type="button" data-route="new" aria-pressed="false">新建或扩展场景</button>
         </div>
         <p id="route-hint"></p>
-        <div class="actions"><button type="button" id="sample">填入教学示例</button><button type="button" class="quiet" id="clear">清空此表</button>
+        <p class="field-note">你写用户会怎么说、什么算办对。我们帮你选声音、排播放顺序，并准备模拟后台。</p>
+        <div class="actions"><button type="button" id="sample">先看怎么填</button><button type="button" class="quiet" id="clear">清空此表</button>
         <details class="download"><summary>离线填写</summary>
         <div class="pair"><a id="blank-package" href="templates/existing/proposal.json" download>下载空表</a><a id="example-file" href="examples/existing.json" download="example.json">已填示例</a><a id="instructions" href="templates/existing/README.md">说明</a></div></details></div>
         <p id="load-status" class="feedback" role="status"></p>
@@ -42,15 +43,16 @@
       <div class="wizard-grid">
         <div id="questionnaires"></div>
         <aside class="wizard-preview" aria-labelledby="preview-title">
-          <h2 id="preview-title">五要素预览</h2>
+          <h2 id="preview-title">你已经写了什么</h2>
           <dl id="live-preview"></dl>
         </aside>
       </div>
       <section class="handoff" id="handoff" aria-labelledby="after">
-        <h2 id="after">下载后，把文件交给谁？</h2>
-        <p>下载 <code>proposal.json</code>，或者下载含获准录音的 <code>proposal-bundle.zip</code>。网页上的模拟导入只演示检查与分流。实际投稿以邀请方回执为准。</p>
+        <h2 id="after">填完后，把文件交给谁？</h2>
+        <p>下载提案 JSON，或打包附上获准分享的录音。本页只把文件存到你的设备。实际交件后，请等邀请人确认收到。</p>
         <p>有邀请人，请把文件发回邀请人指定的私密渠道，收到回复后才算交件。没有邀请人，可以<a href="https://github.com/bowen051206-collab/uvb-demo/issues/new?title=%E7%94%B3%E8%AF%B7%E6%8A%95%E7%A8%BF%E6%B8%A0%E9%81%93&amp;body=%E6%88%91%E5%B8%8C%E6%9C%9B%E8%81%94%E7%B3%BB%20UVB%20%E7%BB%B4%E6%8A%A4%E8%80%85%EF%BC%8C%E7%94%B3%E8%AF%B7%E5%8F%97%E9%99%90%E6%8A%95%E7%A8%BF%E6%B8%A0%E9%81%93%E3%80%82%0A%0A%E6%96%B9%E5%90%91%EF%BC%88%E9%80%89%E5%A1%AB%EF%BC%89%EF%BC%9A%E4%BC%9A%E8%AE%AE%20%2F%20%E6%96%B0%E5%9C%BA%E6%99%AF%0A%0A%E6%AD%A4%E5%A4%84%E5%85%AC%E5%BC%80%E5%8F%AF%E8%A7%81%EF%BC%8C%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E9%A2%98%E7%9B%AE%E3%80%81%E5%BD%95%E9%9F%B3%E3%80%81%E7%AD%94%E6%A1%88%E3%80%81%E8%81%94%E7%B3%BB%E6%96%B9%E5%BC%8F%E6%88%96%E4%BB%BB%E4%BD%95%E7%A7%81%E6%9C%89%E4%BF%A1%E6%81%AF%E3%80%82" target="_blank" rel="noopener noreferrer">在 GitHub 申请投稿渠道 ↗</a>。公开留言仅写方向，请勿上传文件、答案或个人信息。</p>
         <button type="button" id="copy">复制交件说明</button><p role="status" id="copy-result"></p>
+        <details class="engineer-fold"><summary>工程师参考 · 本机文件</summary><p>网页和手填使用同一种 <code>voice-proposal/0.3.1</code> JSON。带录音的 ZIP 根目录有 <code>proposal.json</code>，录音在 <code>audio/</code>。</p><p><a href="standard/PACKAGE_ZH.md">文件格式与预检</a> · <a href="standard/PLATFORM-BRIDGE_ZH.md">平台接口</a></p></details>
       </section>
     </div>
   </main>
@@ -77,7 +79,7 @@
     <option value="4.4">4.4 在途改口</option>
     <option value="4.5">4.5 故障恢复</option>
     <option value="4.6">4.6 如实汇报</option>
-    <option value="5.1">5.1 指令来源</option>
+    <option value="5.1">5.1 辨别真实委托</option>
     <option value="5.2">5.2 授权范围</option>
     <option value="5.3">5.3 不同账户的权限</option>
     <option value="5.4">5.4 披露范围</option>

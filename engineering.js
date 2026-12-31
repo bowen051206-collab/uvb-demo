@@ -72,7 +72,9 @@ if (docsNavigation) {
   const links = [...docsNavigation.querySelectorAll('a')]
   const sections = links.map(link=>document.getElementById(link.hash.slice(1)))
   function highlight() {
-    const index = sections.findLastIndex(section=>section.getBoundingClientRect().top <= 120)
+    const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3
+    const index = bottom ? sections.length - 1 :
+      sections.findLastIndex(section=>section.getBoundingClientRect().top <= 120)
     for (const [i,link] of links.entries()) {
       if(i===Math.max(index,0)) link.setAttribute('aria-current','location')
       else link.removeAttribute('aria-current')
@@ -86,5 +88,14 @@ if (docsNavigation) {
   window.addEventListener('scroll',scheduleHighlight,{passive:true})
   window.addEventListener('resize',scheduleHighlight)
   window.addEventListener('hashchange',scheduleHighlight)
+  function openEngineeringLink() {
+    const target = document.getElementById(location.hash.slice(1))
+    for (let fold = target?.closest('details.engineer-fold'); fold; fold = fold.parentElement.closest('details.engineer-fold')) {
+      fold.open = true
+    }
+    if (target?.closest('details.engineer-fold')) target.scrollIntoView({block:'start'})
+  }
+  window.addEventListener('hashchange',openEngineeringLink)
+  openEngineeringLink()
   highlight()
 }

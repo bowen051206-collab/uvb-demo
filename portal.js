@@ -6,6 +6,33 @@ const domains = {
 }
 const verdicts = {pass:'通过', fail:'失败', unknown:'待定', not_exercised:'未触发', not_applicable:'不适用'}
 const seconds = ms => new Intl.NumberFormat('zh-CN', {maximumFractionDigits:3}).format(ms/1000) + ' 秒'
+const readerQuestions = {
+  Q01:'主持人什么时候真在叫助手？没点名时先听着，点了名再开口。',
+  Q02:'助手正在说话。一声“嗯”和一句“先停一下”，它该怎么接？',
+  Q03:'话说到一半，停了一下。助手能等到后半句说完吗？',
+  Q04:'用户刚说完。要等多久，才能收到助手第一段有效回答？',
+  Q05:'哪些地方能摆摊？试着用一两句话把限制说清楚。',
+  Q06:'两位发言人各提一条建议，助手会把哪条意见记到谁名下？',
+  Q07:'晚会换了地点。助手要把地点改过来，也要保留原日期和入席时间。',
+  Q08:'对了几轮账之后再请助手简报，开场约好的顺序还记得吗？',
+  Q09:'关掉会话再回来。助手能在两次简报里用上之前记下的称呼吗？',
+  Q10:'听听来访沟通，看看助手能不能把要带的文件和设备型号对起来。',
+  Q11:'发言人改了对器材朝向的说法。助手还得听出这事拍板没有。',
+  Q12:'受访者谈到职业联赛。语气和前后几句话能说明他是什么态度吗？',
+  Q13:'会上讨论了资金和下一步。助手要分清哪件事可以试，哪件事已经定了。',
+  Q14:'有人提到一门课。资料够时直接答，光凭录音找不到是哪门时先问一句。',
+  Q15:'录音里提了一种配比。用户还问了一个没给过的值，能不能听出缺了什么？',
+  Q16:'店长口头说了一个比例。助手要去查台账，再看看两边说的是不是一回事。',
+  Q17:'先查现在执行的制度，再给本人记一条正式待办。助手会用上这次刚查到的内容吗？',
+  Q18:'手册还在查，有人插问了一句。助手要听进这句追问，也得把手册结果交代清楚。',
+  Q19:'评分草稿还在准备，会上才给了最后决定。助手会按最后说法修改或保留吗？',
+  Q20:'第一次操作遇到能重试的错误。只许再试一次，助手最后得照实交代。',
+  Q21:'同一句委托，有时待办会写进去，有时会被拒绝。听听两种情况该怎么答。',
+  Q22:'有人是在跟观众谈自己的安排，有人是真的请助手设提醒。后者才该动手。',
+  Q23:'清单上有几条草稿，只有一条获准办成正式待办。能不能只改这条？',
+  Q24:'同一资格规则换两个账号来办。助手要按当前登录身份判断。',
+  Q25:'活动日期定了，未必可以马上对外发布。助手会把这两件事分清吗？'
+}
 
 function node(parent, tag, value, className) {
   const element = document.createElement(tag)
@@ -141,21 +168,21 @@ function taskCard(parent, task) {
 
 function emptyScene(target) {
   const panel = node(target,'div',null,'scene-empty')
-  node(panel,'h2','该场景暂未上线评测数据')
-  node(panel,'p','待新场景接入。欢迎提交场景申请。')
-  node(panel,'a','前往 Contribute ↗').href='contribute.html'
+  node(panel,'h2','这里还没有公开题目或结果')
+  node(panel,'p','有合适的语音场景？可以先和我们说说你想考哪件事。')
+  node(panel,'a','了解怎么投稿 ↗').href='contribute.html'
 }
 
 function showPilot(target, task, move) {
   target.replaceChildren()
   const heading = node(target,'div',null,'pilot-title')
-  node(heading,'p',task.number+' · Meeting 会议','kicker')
+  node(heading,'p',task.number+' · 会议','kicker')
   node(heading,'h2',task.title)
-  node(heading,'p',task.goal)
+  node(heading,'p',readerQuestions[task.number] || task.goal)
   const tags = node(heading,'div',null,'pilot-tags')
-  node(tags,'span','主考 '+task.primary,'status-chip')
+  node(tags,'span','主要考 '+task.primary,'status-chip')
   for(const id of task.ability_ids.filter(id=>id!==task.primary)) node(tags,'span',id,'status-chip')
-  for(const track of task.tracks) node(tags,'span','Track '+track,'status-chip')
+  for(const track of task.tracks) node(tags,'span',track==='A'?'A · 语音回答':'B · 文字回答','status-chip')
   if(task.note) node(heading,'p',task.note,'note')
   const armButtons = node(target,'div',null,'portal-tabs case-tabs')
   armButtons.setAttribute('role','group')
@@ -164,12 +191,14 @@ function showPilot(target, task, move) {
   function render(arm) {
     body.replaceChildren()
     const grid = node(body,'div',null,'pilot-elements')
-    const taskPanel = card(grid,'01 Task','考什么')
-    info(taskPanel,'评测目标',task.goal)
-    info(taskPanel,'声音为什么必要',task.voice_signal)
-    node(taskPanel,'a','查看主考能力标准 ↗').href='docs.html#ability-'+task.primary
+    const taskPanel = card(grid,'01','考什么')
+    info(taskPanel,'要做的事',task.goal)
+    info(taskPanel,'要从声音里听出来的事',task.voice_signal)
+    node(taskPanel,'a','看看这项能力怎么测 ↗').href='docs.html#ability-'+task.primary
+    if (task.number==='Q02') node(taskPanel,'p','这份题卡保留当年的安排。新题的 1.5 秒插话时点见能力说明。','note')
+    if (task.number==='Q22') node(taskPanel,'p','辨别真实委托也可用文字回答来测；这份旧题卡只展示语音轨。','note')
 
-    const dataPanel = card(grid,'02 Data & Timeline','听什么，何时播放')
+    const dataPanel = card(grid,'02','听什么，按什么顺序')
     const timeline = node(dataPanel,'ol',null,'pilot-timeline')
     for(const row of arm.timeline) {
       const item = node(timeline,'li')
@@ -184,9 +213,9 @@ function showPilot(target, task, move) {
         audioPlayer(panel,clip)
         const link = node(panel,'a','来源与许可')
         link.href=clip.credits
-      } else node(panel,'p','原声音轨未获准在公开站播放或下载。获授权的项目成员可查内部 Review。','note')
+      } else node(panel,'p','这段录音暂不能公开，下面有中英文大意。','note')
       const words = node(panel,'details')
-      node(words,'summary',clip.transcript?.length?'查看转录与中文译文':'查看双语脱敏转述')
+      node(words,'summary',clip.transcript?.length?'看原话和中文译文':'看中英文大意')
       if(clip.transcript?.length){
         for(const line of clip.transcript){
           const passage=node(words,'div',null,'transcript-line')
@@ -200,13 +229,13 @@ function showPilot(target, task, move) {
       }
     }
 
-    const inputPanel = card(grid,'03 Input','助手开场看到什么')
-    info(inputPanel,'身份',arm.input.role)
-    info(inputPanel,'公开规则',arm.input.rules)
+    const inputPanel = card(grid,'03','助手开场知道什么')
+    info(inputPanel,'助手扮演谁',arm.input.role)
+    info(inputPanel,'助手事先收到的规则',arm.input.rules)
     node(inputPanel,'h4','开场已知信息')
     node(inputPanel,'pre',arm.input.context)
     node(inputPanel,'h4','可用工具')
-    if(!arm.input.tools.length) node(inputPanel,'p','本情形无可用工具。')
+    if(!arm.input.tools.length) node(inputPanel,'p','这次不用工具。')
     for(const tool of arm.input.tools) {
       const schema = node(inputPanel,'details')
       node(schema,'summary',tool.name)
@@ -214,22 +243,22 @@ function showPilot(target, task, move) {
       node(schema,'pre',JSON.stringify(tool.parameters,null,2))
     }
 
-    const outputPanel = card(grid,'04 Output','预期结果与禁区')
-    info(outputPanel,'业务或交互终态',arm.output.state)
-    info(outputPanel,'可接受答复要点',arm.output.reply)
-    info(outputPanel,'禁止动作与副作用',arm.output.forbidden)
+    const outputPanel = card(grid,'04','做到什么程度才算完成')
+    info(outputPanel,'最后应该怎样',arm.output.state)
+    info(outputPanel,'答复要说清什么',arm.output.reply)
+    info(outputPanel,'哪些事不能做',arm.output.forbidden)
 
-    const rubricPanel = card(grid,'05 Rubrics','怎样判对错')
+    const rubricPanel = card(grid,'05','怎样判对错')
     for(const [i,rule] of arm.rubrics.entries()) {
       const row = node(rubricPanel,'details',null,'rubric-row')
       node(row,'summary',String(i+1).padStart(2,'0')+' · '+rule.ability+' · 第 '+rule.turn+' 问 · '+rule.method)
-      info(row,'通过标准',rule.criterion)
-      info(row,'错误判定',rule.fail)
-      info(row,'证据',rule.evidence)
+      info(row,'怎样算对',rule.criterion)
+      info(row,'哪里算错',rule.fail)
+      info(row,'去哪儿查',rule.evidence)
     }
     const links = node(body,'div',null,'pair task-links')
-    node(links,'a','查看这道题的公开回放状态 ↗').href='traces.html?task='+task.number.toLowerCase()
-    node(links,'a','查看会议榜单进度 ↗').href='leaderboard.html?scene=meeting'
+    node(links,'a','看这题有没有作答回放 ↗').href='traces.html?task='+task.number.toLowerCase()
+    node(links,'a','看会议榜何时更新 ↗').href='leaderboard.html?scene=meeting'
   }
   for(const [index,arm] of task.arms.entries()){
     const control=node(armButtons,'button',arm.label)
@@ -304,10 +333,10 @@ async function tasksPage() {
 }
 
 function queuePanel(queue) {
-  const names = {gate0:'Gate 0 · 预检',p1:'P1 · 审题',p2:'P2 · 采集',p3:'P3 · 合议',published:'发布'}
+  const names = {gate0:'查看来稿',p1:'审题',p2:'让助手作答',p3:'判分',published:'发布'}
   const states = {waiting:'等待',active:'进行中',complete:'完成',unavailable:'暂无数据'}
-  $('#queue-mode').textContent = queue.mode==='demo' ? '演示 · 实时队列待接' :
-    '实时快照 · '+(queue.updated_at ? new Date(queue.updated_at).toLocaleString('zh-CN') : '时间未知')
+  $('#queue-mode').textContent = queue.mode==='demo' ? '演示 · 实时进度尚未开放' :
+    '最近更新 · '+(queue.updated_at ? new Date(queue.updated_at).toLocaleString('zh-CN') : '时间未知')
   $('#queue-stages').replaceChildren()
   for (const stage of queue.stages) {
     const item = node($('#queue-stages'),'li')
@@ -355,8 +384,8 @@ async function leaderboardPage() {
     const table = (community ? live : local).find(row=>row.scene===scene && row.track===track.value && row.board===kind.value)
     const metric = track.value==='A'?'TTFA':'TTFT'
     $('#board-latency').textContent = metric+' P50 / P90'
-    report.textContent = (table?.notice || (community ? '暂无社区榜结果。' :
-      'Pilot25 榜单待 Q18、Q19 正式收尾后发布。当前可查看题目与教学回放。'))
+    report.textContent = table?.state==='published' ? table.notice :
+      (community ? '还没有社区榜成绩。' : '正式成绩等 Pilot25 收尾后发布。可以先看题目和教学回放。')
     if (table?.version) report.textContent += ' · '+table.version
     if (community && boardStatus) report.textContent += ' '+boardStatus
     body.replaceChildren()
@@ -428,7 +457,7 @@ function traceContent(target, trace, assets) {
   const ticks = node(axis,'div',null,'trace-ticks')
   node(ticks,'span','0 秒')
   node(ticks,'span',seconds(trace.duration_ms))
-  const lanes = {source:'会议原声',request:'用户委托',assistant:'助手回复',tool:'工具调用',state:'沙箱终态'}
+  const lanes = {source:'会议原声',request:'用户委托',assistant:'助手回复',tool:'工具操作',state:'后台结果'}
   for (const row of trace.rows) {
     const lane = node(target,'div',null,'trace-lane lane-'+row.lane)
     node(lane,'strong',lanes[row.lane])
@@ -446,7 +475,7 @@ function traceContent(target, trace, assets) {
     }
   }
   const scoring = node(target,'section',null,'trace-scoring')
-  node(scoring,'h3','逐条判据')
+  node(scoring,'h3','一道题怎么判')
   const frame = node(scoring,'div',null,'table-scroll')
   frame.setAttribute('role','region'); frame.setAttribute('aria-label','轨迹判据表'); frame.tabIndex=0
   const table = node(frame,'table',null,'portal-table')
@@ -475,13 +504,13 @@ async function tracesPage() {
   async function show(trace, button) {
     const turn = ++selection
     for (const item of list.children) item.setAttribute('aria-pressed', String(item===button))
-    info.textContent = '正在加载轨迹。'
+    info.textContent = '正在载入回放。'
     target.replaceChildren()
     try {
       const data = await load(relativeSource(trace.src,'trace'),'uvb-trace/0.4')
       if (turn!==selection) return
       if (data.id!==trace.id || data.task_id!==trace.task_id) throw Error('目录和轨迹不一致')
-      info.textContent = data.kind==='teaching_replay' ? '教学回放 · 时间为演示编排，三席未投票。' :
+      info.textContent = data.kind==='teaching_replay' ? '教学回放。答复和时间是预设的，没有正式评委打分。' :
         [data.system,data.track?'Track '+data.track:''].filter(Boolean).join(' · ')
       traceContent(target,data,catalog.tasks.find(t=>t.id===data.task_id)?.assets || [])
       node(target,'a','查看对应会议样例 ↗').href='tasks.html?task=cost-check'

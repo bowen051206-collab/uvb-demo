@@ -115,7 +115,7 @@ function makeCheck(list, kind, values, example, onChange) {
 function updateCheckLabels(list) {
   const groups = Array.from(list.children)
   groups.forEach((group, index) => {
-    const name = '业务判据 ' + (index + 1)
+    const name = '评分规则 ' + (index + 1)
     group.querySelector('legend').textContent = name
     const button = group.querySelector('button')
     button.hidden = groups.length === 1
@@ -136,7 +136,6 @@ function buildForm(kind, draft = {}) {
     const section = add(form, 'section', '', 'form-section')
     section.id = kind + '-' + id
     const heading = add(section, 'h2')
-    add(heading,'span', String(groups.length+1).padStart(2,'0'))
     heading.append(title)
     if (hint) add(section, 'p', hint, 'section-intro')
     groups.push([section.id, title])
@@ -144,7 +143,7 @@ function buildForm(kind, draft = {}) {
   }
   state.groups = groups
 
-  const task = group('task', 'Task · 考什么', '先想一件现实中会委托语音助手的事，再选最想考的一项能力。')
+  const task = group('task', '考什么', '先想一件你真会请助手做的事。比如把会议里说的那笔成本记到待办。')
   const fieldPair = add(task, 'div', '', 'field-pair')
   const sceneName = field(fieldPair, 'task.scene', isNew ? '场景名与原版本（如扩展）' : '沿用哪个场景与版本？', {type: 'input', placeholder: example.task.scene})
   field(fieldPair, 'task.title', isNew ? '代表题简称' : '题目简称', {type: 'input', placeholder: example.task.title})
@@ -153,13 +152,13 @@ function buildForm(kind, draft = {}) {
 
   let refreshEnvironment = () => {}
   if (isNew) {
-    const scene = group('environment', '场景与运行环境', '用业务语言定义可重置的环境。代表题应覆盖新增规则。')
+    const scene = group('environment', '谁能办哪些事', '比如顾客只能改自己的订单。写清允许做什么，并用一道题验证新规则。')
     const description = (key, label, hint) => field(scene, 'scene.' + key, label, {hint, placeholder: example.scene[key]})
     description('scope', '角色、业务范围与扩展内容')
     description('permissions', '账号权限与禁止事项')
-    description('initial', '起始数据与重置', '说明各情形从哪些数据起步，下一次恢复到哪里。')
-    description('tools', '可用操作与回执', '逐个写操作的输入、返回字段、读写效果。没有工具可填“无”。')
-    description('outcomes', '业务状态及取证办法', '例如已下单与已付款分别用什么记录证明。')
+    description('initial', '每次测试从哪儿开始', '比如每次重新放回两只蓝杯，清空订单和付款记录。')
+    description('tools', '助手可以怎么操作', '写下操作需要什么、会返回什么、后台会改什么。不用工具就填“无”。')
+    description('outcomes', '用什么证明办成了', '例如订单记录证明已下单，付款记录才能证明已经付款。')
     const mode = field(scene, 'scene.environment.mode', '运行方式', {
       type: 'select', options: [['uvb-python', '由 UVB 提供 Python 沙箱'], ['special', '需要专用软件或系统']]
     })
@@ -175,9 +174,9 @@ function buildForm(kind, draft = {}) {
     mode.addEventListener('change', refreshEnvironment)
   }
 
-  const audio = group('audio', 'Data · 听什么', isNew
+  const audio = group('audio', '听什么', isNew
     ? '告诉我们要听见什么，以及哪一步必须先发生。UVB 根据你的说明做音轨和播放时间轴。'
-    : '说明要听见什么即可。UVB 负责设计播放顺序和时间轴；只有时机影响题意时才需补充。')
+    : '先说要听到哪句。有固定时机时也请告诉我们，例如必须等手册查询开始后再插话。')
   const source = field(audio, 'data.mode', '录音从哪里来？', {
     type: 'select', options: [['', '请选择素材来源'], ['host', '请 UVB 找录音'], ['lead', '提供素材线索'], ['file', '提供音频原件']]
   })
@@ -198,23 +197,23 @@ function buildForm(kind, draft = {}) {
     placeholder: example.task.sequence, optional: !isNew
   })
 
-  const input = group('input', 'Input · 委托和开场信息')
+  const input = group('input', '用户怎么说，助手知道什么')
   field(input, 'task.request', '用户怎么说？', {hint: '写下用户会说的原话。后续追问可另起一行，注明是哪一问。', placeholder: example.task.request})
   field(input, 'task.context', '开场时，助手已经知道什么？', {hint: '例如当前登录的是谁、提前给它的资料、允许的操作、可用工具。', placeholder: example.task.context})
-  add(input, 'p', '工具调用之后才查出的库存、手册条目或回执，不属于开场信息。请在预期结果或场景规则里说明。', 'field-note')
-  const output = group('output', 'Output · 什么结果算完成')
+  add(input, 'p', '比如库存得查购物车后才知道。把这类信息写在预期结果或场景规则里，开场只写已经给助手的资料。', 'field-note')
+  const output = group('output', '什么结果算完成')
   const expected = field(output, 'output.expected', '按情形写正确结果', {
-    hint: '写业务终态、可接受的答复和禁止动作。',
+    hint: '例如只新增一笔待支付订单。可以说“已下单，等你付款”；不能去付款。',
     placeholder: example.output.expected
   })
-  const metrics = group('metrics', 'Rubrics · 如何逐项判断')
+  const metrics = group('metrics', '怎样判对错')
   add(metrics, 'p', isNew
-    ? '每条判据给出适用条件和正反例。逐情形核对预期输出中的独立要求是否都有判据。'
-    : '每条判据单独核一个行为。正例写在上面的预期输出中，再逐条写单项错误例和证据。', 'section-intro check-intro')
+    ? '每条只问一件事。写清在哪种情况判、什么算对、哪里算错、去哪儿查。'
+    : '一条只查一件事。例如“助手说已登记”要查那次待办是否真写入。正确例子可写在前一步。', 'section-intro check-intro')
   const checks = add(metrics, 'div', '', 'check-list')
   const more = add(metrics, 'button', '＋ 继续添加一条判据')
   more.type = 'button'
-  const foot = group('export', '提交与交件去向', '先在本机检查并下载。通过邀请人的私密渠道交给 UVB；没有邀请人时，可用 GitHub 申请收件渠道。')
+  const foot = group('export', '下载并交给维护者', '先下载文件。已经收到邀请的话，从邀请人指定的私密渠道发回。')
   const missing = add(foot, 'p', '', 'remaining')
   add(foot, 'button', '导出 proposal.json ↓', 'btn primary').type = 'submit'
   const attach = add(foot, 'fieldset', '', 'audio-bundle')
@@ -227,7 +226,7 @@ function buildForm(kind, draft = {}) {
   attachment.multiple = true
   const zip = add(attach, 'button', '检查并下载附音频 ZIP')
   zip.type = 'button'
-  const simulation = add(foot, 'button', '模拟导入 Pipeline')
+  const simulation = add(foot, 'button', '预览维护者怎样处理')
   simulation.type = 'button'
   const simulationResult = add(foot, 'div', '', 'simulation-result')
   simulationResult.setAttribute('aria-live', 'polite')
@@ -236,7 +235,7 @@ function buildForm(kind, draft = {}) {
   instructions.href = '#handoff'
   const online = add(handoff, 'a', '查看受邀渠道 ↗')
   online.href = 'contribute.html#handoff'
-  add(handoff, 'p', '本页只在本机读写。Platform 启用后，可用上一步导出的文件在 Contribute 交件和查询。','note')
+  add(handoff, 'p', '本页只在本机读写。平台上线后，才能在投稿页交件和查进度。','note')
   const exportStatus = add(foot, 'p', '', 'feedback')
   exportStatus.setAttribute('role', 'status')
   let step = 0
@@ -400,14 +399,14 @@ function buildForm(kind, draft = {}) {
     const proposal = verified()
     if (!proposal) return
     simulationResult.replaceChildren()
-    add(simulationResult,'strong','本机模拟 · 无上传、无派发')
+    add(simulationResult,'strong','表格格式通过。以下是交件后的步骤预览。')
     const steps = add(simulationResult,'ol')
     for (const description of [
-      'Gate 0 · 表单结构检查通过，素材授权和题意等待 Host 复核。',
-      'P1 · 公开投影包括助手口径、可见资料和授权音轨。业务顺序会编入播放时间轴。',
-      'P2 · 运行投影保留初态、分支、工具与回执。'+(proposal.route==='new'?'先核新场景适配。':'绑定既有场景版本。'),
-      'P3 · 私有投影保留预期结果与 '+proposal.checks.length+' 条作者判据，核验后再审签。',
-      '模拟状态 · PENDING_AUTHORING。实际收件等 Host 确认。'
+      '维护者先核对录音许可和题意。',
+      '出题人定好播放顺序。助手只收到做题需要的声音、资料和规则。',
+      proposal.route==='new'?'维护者先核对新场景，再准备模拟后台。':'维护者选定已有场景的版本，准备后台和工具。',
+      '预期结果和你写的 '+proposal.checks.length+' 条评分规则留给评委。',
+      '这份预览只在你设备上生成。交件后，请等维护者确认收到。'
     ]) add(steps,'li',description)
   }
   return state

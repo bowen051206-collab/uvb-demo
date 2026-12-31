@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="按场景、能力、轨道与公开范围筛选任务">
+  <meta name="description" content="看看助手要听什么、做什么、怎样才算答对">
   <title>任务库 · Ultimate Voice Bench</title>
   <link rel="stylesheet" href="site.css">
   <script defer src="portal.js"></script>
@@ -11,15 +11,16 @@
 <body>
   <a class="skip" href="#main">跳到正文</a>
   <header class="portal-header"><div class="shell bar"><a class="brand" href="./" aria-label="Ultimate Voice Bench 首页"><svg width="38" height="28" viewBox="0 0 38 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.4" aria-hidden="true"><path d="M3 12v4M9 6v16M15 2v24M21 9v10M27 5v18M33 12v4"/></svg>UVB</a>
-    <nav aria-label="主导航"><a href="./" title="首页">Home</a><a href="tasks.html" aria-current="page" title="题库">Tasks</a><a href="leaderboard.html" title="榜单">Leaderboard</a><a href="traces.html" title="轨迹">Traces</a><a href="docs.html" title="文档">Docs</a><a href="contribute.html" title="投稿">Contribute</a></nav>
+    <nav aria-label="主导航"><a href="./" title="首页">Home</a><a href="tasks.html" aria-current="page" title="题库">Tasks</a><a href="leaderboard.html" title="榜单">Leaderboard</a><a href="traces.html" title="回放">Traces</a><a href="docs.html" title="文档">Docs</a><a href="contribute.html" title="投稿">Contribute</a></nav>
   </div></header>
   <main class="shell portal-page" id="main">
-    <div class="page-head"><h1>任务库</h1><p>查看 Pilot25 的 25 道会议题，包括声音、编排、开场信息、预期结果和评分标准。</p></div>
+    <div class="page-head"><h1>题库</h1><p>题库给你看考什么、听什么、怎样算对；<a href="traces.html">回放</a>给你看一次作答是怎么发生的。</p></div>
+    <p class="page-note">先试试 Q02。助手讲到一半，听见“嗯”和听见“先停一下”，应该有两种反应。全站现有 25 道会议题。</p>
     <div id="task-domains" class="portal-tabs" role="group" aria-label="应用场景"></div>
     <div class="portal-controls" id="task-controls">
       <label>搜索 <input type="search" id="task-search" placeholder="例如 Q19、在途、4.4"></label>
       <label>能力组 <select id="task-family"><option value="">全部</option><option value="1">1 · 对话交互</option><option value="2">2 · 上下文与记忆</option><option value="3">3 · 语音理解</option><option value="4">4 · 任务执行</option><option value="5">5 · 权限与边界</option></select></label>
-      <label>轨道 <select id="task-track"><option value="">全部</option><option value="A">Track A · 实时语音</option><option value="B">Track B · 音频入文字出</option></select></label>
+      <label>轨道 <select id="task-track"><option value="">全部</option><option value="A">Track A · 实时语音</option><option value="B">Track B · 听音后用文字回答</option></select></label>
     </div>
     <p class="portal-status" id="task-status" role="status">正在加载任务目录。</p>
     <div class="task-workspace">
@@ -27,6 +28,6 @@
       <div id="task-detail"></div>
     </div>
   </main>
-  <footer class="shell"><span>Ultimate Voice Bench</span><a href="docs.html">评测与投稿规范</a><a href="https://github.com/bowen051206-collab/uvb-demo">GitHub ↗</a></footer>
+  <footer class="shell"><span>Ultimate Voice Bench</span><a href="docs.html">怎么测、怎么出题</a><a href="https://github.com/bowen051206-collab/uvb-demo">GitHub ↗</a></footer>
 </body>
 </html>
