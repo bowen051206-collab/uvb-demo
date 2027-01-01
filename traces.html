@@ -3,23 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="浏览单次执行的事件时间轴、操作及逐项评价依据">
-  <title>评测轨迹 · Ultimate Voice Bench</title>
+  <meta name="description" content="按 P3.4 冻结审核页结构回放会议输入、四行共轴时间轴、四家分轨答卷与三席异族评审团投票">
+  <title>评测轨迹与评审 · Ultimate Voice Bench</title>
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="showcase.css">
   <link rel="stylesheet" href="review.css">
   <script defer src="portal.js"></script>
+  <script defer src="replay-archive.js"></script>
+  <script defer src="replays.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
   <header class="portal-header"><div class="shell bar"><a class="brand" href="./" aria-label="Ultimate Voice Bench 首页"><svg width="38" height="28" viewBox="0 0 38 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.4" aria-hidden="true"><path d="M3 12v4M9 6v16M15 2v24M21 9v10M27 5v18M33 12v4"/></svg>UVB</a>
     <nav aria-label="主导航"><a href="./" title="首页">Home</a><a href="tasks.html" title="题库">Tasks</a><a href="leaderboard.html" title="榜单">Leaderboard</a><a href="traces.html" aria-current="page" title="回放">Traces</a><a href="docs.html" title="文档">Docs</a><a href="contribute.html" title="投稿">Contribute</a></nav>
   </div></header>
-  <main class="shell portal-page" id="main">
+  <main class="shell portal-page traces-workbench" id="main">
     <header class="page-head compact-head">
-      <div><h1>实测回放与评审</h1><p>按题切换 10+ 家模型答卷、工具调用 JSON 与三席异族盲评票。</p></div>
-      <a class="btn" href="leaderboard.html">返回榜单</a>
+      <div>
+        <h1>答卷回放与多模型评审</h1>
+        <p>参照 P3.4 冻结审核工作台结构，同屏对照会议原声输入、四行共轴时间轴、Track A / Track B 四家实测答复，以及 Code Judge (A) 与三席异族 LLM Judge (B) 逐项投票。</p>
+      </div>
+      <div class="traces-head-actions">
+        <button type="button" id="replay-blind" class="btn" aria-pressed="false">进入盲听</button>
+        <a class="btn" href="leaderboard.html">查看榜单 ↗</a>
+      </div>
     </header>
+
+    <section class="replay-reader" aria-label="选择题目与情形">
+      <div class="wb-topbar">
+        <div class="wb-topbar-row">
+          <span class="wb-bar-label">代表题快选</span>
+          <nav id="replay-picks" aria-label="代表题"></nav>
+        </div>
+        <div class="wb-topbar-controls">
+          <label>全部 Pilot25 题
+            <select id="replay-question"></select>
+          </label>
+          <label>评测情形
+            <select id="replay-arm"></select>
+          </label>
+          <label>时间轴 / 票面聚焦模型
+            <select id="replay-model"></select>
+          </label>
+        </div>
+        <div id="replay-qstrip" class="wb-qstrip" role="navigation" aria-label="Pilot25 全部 25 题"></div>
+      </div>
+
+      <div id="replay-jumpbar" class="wb-jumpbar" hidden>
+        <div id="replay-arm-tabs" class="wb-arm-tabs" role="group" aria-label="切换情形"></div>
+        <nav class="wb-anchors" aria-label="审核区块导航">
+          <a href="#wb-sec-1">01 输入摘要</a>
+          <a href="#wb-sec-2">02 四行时间轴</a>
+          <a href="#wb-sec-3">03 四家对比</a>
+          <a href="#wb-sec-4">04 判据与评审团</a>
+        </nav>
+      </div>
+
+      <p id="replay-status" class="review-muted" role="status">正在读取题目与评审数据…</p>
+      <div id="replay-view" class="wb-view" aria-label="多模型对比审核视图"></div>
+    </section>
+
+    <details id="legacy-archive" hidden><summary>打开旧版本机审核工作台</summary>
     <section id="local-review" aria-label="UVB 本机回放">
       <div id="review-access" class="review-access" role="status">检查本机评审档案。</div>
       <div id="review-tools" class="review-controls" hidden>
@@ -32,11 +76,13 @@
       </div>
       <iframe id="review-frame" title="UVB 多模型实测与三席评审" allow="autoplay" hidden></iframe>
     </section>
+    </details>
+
     <details id="teaching" class="teaching-fold">
-      <summary>教学回放示例</summary>
+      <summary>教学演示 · 对比正确登记和重复登记</summary>
       <div class="trace-layout">
         <aside><div id="trace-list" class="trace-links"></div></aside>
-        <section aria-label="教学回放详情">
+        <section aria-label="代表样题回放详情">
           <p id="trace-status" class="portal-status" role="status"></p>
           <div id="trace-view"></div>
         </section>

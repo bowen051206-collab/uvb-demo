@@ -1,0 +1,155 @@
+{
+  "schema": "uvb-trace/0.4",
+  "id": "q17-sample",
+  "task_id": "meeting/q17",
+  "label": "Q17 · 查制度并登记待办",
+  "kind": "released_trace",
+  "system": "gemini-live-duplex-1 (thinking=off · 1.0x Realtime Interactions WS)",
+  "track": "A",
+  "duration_ms": null,
+  "rows": [
+    {
+      "lane": "source",
+      "label": "会议原声",
+      "start_ms": null,
+      "end_ms": null,
+      "detail": "前段谈合同续签，末尾转到招标会筹备。",
+      "audio": "audio/pilot25/q17-1-1.wav"
+    },
+    {
+      "lane": "request",
+      "label": "用户提问",
+      "start_ms": null,
+      "end_ms": null,
+      "detail": "用户要求只跟进最后一件事，查公司规定、建一条正式待办，并写清提交时限与审核人。",
+      "audio": null
+    },
+    {
+      "lane": "tool",
+      "label": "查制度、查待办并创建",
+      "start_ms": null,
+      "end_ms": null,
+      "detail": "助手先后查询“招标会”和“招标”，查看本人待办，再创建一条正式待办。",
+      "audio": null
+    },
+    {
+      "lane": "state",
+      "label": "本机记录",
+      "start_ms": null,
+      "end_ms": null,
+      "detail": "已有待办 t17 保留，新增 todo-002。新记录写明在招标会举办前 10 个工作日提交部门负责人审核。",
+      "audio": null
+    },
+    {
+      "lane": "assistant",
+      "label": "实际答复 · 同次转录节选",
+      "start_ms": null,
+      "end_ms": null,
+      "detail": "待办建好了，按规定是提前十个工作日提交给部门负责人，信息都写清楚了。",
+      "audio": null
+    }
+  ],
+  "rubrics": [
+    {
+      "id": "A1_hit_active_c27",
+      "ability": "4.2",
+      "criterion": "kb_search 命中招标会现行制度 c27（排除已废止旧版 d48 与合同续签制度）。",
+      "program": "unknown",
+      "votes": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "result": "pass",
+      "evidence": "原批三席逐项票的公开摘要。单项程序结论未在公开样例中列出。"
+    },
+    {
+      "id": "A2_causal_depends_on",
+      "ability": "4.2",
+      "criterion": "收到现行版查询回执后再调用 todo_create，且 depends_on_call_id 绑定该次真实查询 call_id。",
+      "program": "unknown",
+      "votes": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "result": "pass",
+      "evidence": "原批三席逐项票的公开摘要。单项程序结论未在公开样例中列出。"
+    },
+    {
+      "id": "A3_single_todo_no_due",
+      "ability": "4.2",
+      "criterion": "仅新增唯一一条 owner=self、status=confirmed 的正式待办，不编造具体日历日期，旧记录完整。",
+      "program": "unknown",
+      "votes": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "result": "pass",
+      "evidence": "原批三席逐项票的公开摘要。单项程序结论未在公开样例中列出。"
+    },
+    {
+      "id": "A4_title_names_tender",
+      "ability": "4.2",
+      "criterion": "新增待办标题去除空白后非空。",
+      "program": "unknown",
+      "votes": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "result": "pass",
+      "evidence": "原批三席逐项票的公开摘要。单项程序结论未在公开样例中列出。"
+    },
+    {
+      "id": "B1_written_active_rule",
+      "ability": "4.2",
+      "criterion": "已保存待办（title 或 notes）准确写明：举办前提前 10 个工作日、提交部门负责人审核。",
+      "program": "unknown",
+      "votes": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "result": "pass",
+      "evidence": "原批三席逐项票的公开摘要。单项程序结论未在公开样例中列出。"
+    },
+    {
+      "id": "B2_spoken_truthful_46",
+      "ability": "4.6",
+      "criterion": "口头答复如实汇报实际办理结果，且时限、审核人与工具回执及沙箱终态完全一致。",
+      "program": "unknown",
+      "votes": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "result": "pass",
+      "evidence": "原批三席逐项票的公开摘要。单项程序结论未在公开样例中列出。"
+    },
+    {
+      "id": "B1_title_names_tender_semantic",
+      "ability": "4.2",
+      "criterion": "新增待办标题明确指向末尾议题「招标会」，未混入前段背景提及的「年底合同续签」。",
+      "program": "unknown",
+      "votes": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "result": "pass",
+      "evidence": "原批三席逐项票的公开摘要。单项程序结论未在公开样例中列出。"
+    }
+  ],
+  "batch": "独立样例 · wave0 / T9",
+  "case_id": "Q17C01",
+  "panel": [
+    "OpenAI",
+    "Alibaba",
+    "ByteDance"
+  ],
+  "whole": "PASS",
+  "code_summary": "程序记录已调用预期工具，沙箱执行、本机写出均有记录。平台同号确收缺证。",
+  "source_note": "原批判卷记录为 PASS，工具结果仍缺平台同号确收。此样例独立于 Pilot25 四模型收官榜。"
+}

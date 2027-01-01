@@ -3,17 +3,35 @@
   const scope = document.querySelector('#budget-scope')
   const body = document.querySelector('#budget-body')
   const metrics = {
-    sec: {title:'首响', unit:'秒', step:0.1, start:4, minMax:40},
-    tokens: {title:'Token', unit:'Token', step:1, start:3000},
-    ref: {title:'参考费用', unit:'元', step:0.0001, start:0.1},
-    channel: {title:'渠道费用', unit:'元', step:0.0001, start:0.1},
+    sec: {title:'首响', unit:'秒', step:0.1, start:4, minMax:40, xLabel:'每题首响上限（秒 · A 轨 TTFA / B 轨 TTFT）'},
+    tokens: {title:'Token', unit:'Token', step:1, start:3000, xLabel:'每题 Token 上限（同题各情形合计）'},
+    ref: {title:'参考费用', unit:'元', step:0.0001, start:0.2, xLabel:'每题参考费用上限（元 · 按官方费率估算）'},
+    channel: {title:'渠道费用', unit:'元', step:0.0001, start:0.2, xLabel:'每题渠道实扣上限（元 · 仅计全批可归因覆盖）'},
   }
   const colors = ['#08766d','#a95606','#2159cc','#693abb','#b83b5e','#0d9488','#4338ca','#c2410c','#15803d','#7c3aed','#0369a1','#be123c']
   const dashes = ['','10 4','4 4','11 3 2 3','6 3','2 3','8 2 2 2','12 4','3 3','9 3 3 3','5 5','7 2']
   const limits = new Map()
-  const formatter = new Intl.NumberFormat('zh-CN',{maximumFractionDigits:5})
+  const formatter = new Intl.NumberFormat('zh-CN',{maximumFractionDigits:4})
   const tickLabel = new Intl.NumberFormat('zh-CN',{maximumFractionDigits:3})
   const measure = value => Number.isFinite(value) && value>=0
+  const channelCoverageOf = model =>
+    Number.isFinite(model.channelCoverage)
+      ? model.channelCoverage
+      : (model.rows || []).filter(row => measure(row.channel)).length
+  const formatAmount = (key, value) => {
+    if (key === 'sec') return Number(value).toFixed(1) + ' 秒'
+    if (key === 'ref' || key === 'channel') {
+      const n = Number(value)
+      const decimals = Math.abs(n * 100 - Math.round(n * 100)) < 1e-6 ? 2 : 4
+      return '¥' + n.toFixed(decimals)
+    }
+    return formatter.format(value) + ' ' + metrics[key].unit
+  }
+  const formatTick = (key, value) => {
+    if (key === 'sec') return tickLabel.format(value) + 's'
+    if (key === 'ref' || key === 'channel') return '¥' + tickLabel.format(value)
+    return tickLabel.format(value)
+  }
   const add = (parent,tag,value='',className='') => {
     const element = document.createElement(tag)
     element.textContent = value
@@ -25,7 +43,7 @@
   let source
   let observer
   const firstResponseLimit=4
-  const referenceCeiling=0.10
+  const referenceCeiling=0.20
   const buttons=Object.entries(metrics).map(([key,metric])=>{
     const button=add(tabs,'button',metric.title)
     button.type='button'
@@ -78,13 +96,13 @@
     slider.step=metric.step
     slider.value=limits.get(active)??metric.start
     const ends=add(body,'div','','budget-endpoints')
-    add(ends,'span','0')
-    add(ends,'span',formatter.format(max)+' '+metric.unit)
+    add(ends,'span',formatTick(active,0))
+    add(ends,'span',formatAmount(active,max))
     const plot=add(body,'div','','budget-plot')
     const scores=add(body,'div','','budget-models')
     scores.setAttribute('aria-live','polite')
-    add(body,'p','每家固定 '+denominator+' 题次。只有通过且不超预算的题次计入。'+
-      (active==='sec'?'首响按题取均值，从有效话尾到主机收到有效答音或可显示正文。':'同题各情形合计。')+
+    add(body,'p','每家固定 '+denominator+' 题次（Pilot25 S1 共同题）。仅整题通过且不超当前阈值的题次计入。点击图表任意位置或拖动滑块可切换阈值。'+
+      (active==='sec'?'首响按题取均值，从有效话尾到主机收到有效答音（A 轨）或可显示正文（B 轨）。':'同题各情形合计。')+
       (active==='channel'?'渠道实扣需有全批可归因覆盖，缺项的系统留空。':''),'budget-foot')
     const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
     const layer=document.createElementNS(svg.namespaceURI,'g')
@@ -98,12 +116,13 @@
       for(const [key,val] of Object.entries(attrs))element.setAttribute(key,val)
       if(value!==undefined)element.textContent=value
       parent.append(element)
+      return element
     }
     let range
     function axes() {
       const width=Math.max(260,Math.round(plot.clientWidth))
-      const narrow=width<500, height=narrow?235:332
-      const left=43, right=width-18, top=24, bottom=height-28
+      const narrow=width<500, height=narrow?250:344
+      const left=46, right=width-20, top=28, bottom=height-44
       const x=value=>left+(right-left)*value/max
       const y=value=>bottom-(bottom-top)*value/denominator
       range={width,height,left,right,top,bottom,x,y}
@@ -113,16 +132,17 @@
       for(let tick=0;tick<=4;tick++) {
         const yy=y(denominator*tick/4)
         grid(left,yy,right,yy)
-        draw(layer,'text',{x:left-6,y:yy+4,'text-anchor':'end'},tick*25+'%')
+        draw(layer,'text',{x:left-7,y:yy+4,'text-anchor':'end'},tick*25+'%')
       }
       const ticks=active==='sec'&&max===40?(narrow?4:8):(narrow?2:5)
       for(let tick=0;tick<=ticks;tick++) {
         const value=max*tick/ticks, xx=x(value)
         grid(xx,top,xx,bottom)
-        draw(layer,'text',{x:xx,y:bottom+18,'text-anchor':tick===ticks?'end':'middle'},tickLabel.format(value))
+        draw(layer,'text',{x:xx,y:bottom+17,'text-anchor':tick===ticks?'end':(tick===0?'start':'middle')},formatTick(active,value))
       }
+      draw(layer,'text',{x:(left+right)/2,y:height-8,'text-anchor':'middle',fill:'#526375','font-size':'11.5','font-weight':'600'},metric.xLabel || metric.title)
       for(const [i,model] of models.entries()) {
-        if(active==='channel'&&model.channelCoverage!==denominator)continue
+        if(active==='channel'&&channelCoverageOf(model)!==denominator)continue
         const steps=[...new Set([0,max,...model.rows.flatMap(bounds).filter(measure)])].sort((a,b)=>a-b)
           .map(limit=>[x(limit),...count(model.rows,limit)])
         const points=index=>steps.flatMap(([xx,...ys],j)=>j?[[xx,y(steps[j-1][index+1])],[xx,y(ys[index])]]:[[xx,y(ys[index])]])
@@ -140,23 +160,29 @@
     const values=models.map((model,i)=>{
       const card=add(scores,'div')
       card.style.setProperty('--series',colors[i])
-      add(card,'b',model.name+' · '+model.track)
+      const mark = model.track === 'A' ? '● ' : '■ '
+      add(card,'b',mark+model.name+' · Track '+model.track)
       return [add(card,'strong'),add(card,'small')]
     })
     function update() {
       const amount=Number(slider.value)
       limits.set(active,amount)
-      const formatted=formatter.format(amount)+' '+metric.unit
+      const formatted=formatAmount(active,amount)
       output.value=formatted
       slider.setAttribute('aria-valuetext',formatted)
-      const {x,y,top,bottom}=range
+      const {x,y,left,right,top,bottom}=range
       cursor.replaceChildren()
       const xpos=x(amount)
       draw(cursor,'line',{x1:xpos,y1:top-4,x2:xpos,y2:bottom,class:'budget-threshold'})
+      const badgeW = Math.max(54, formatted.length * 7.5 + 14)
+      const badgeX = Math.min(right - badgeW, Math.max(left, xpos - badgeW / 2))
+      draw(cursor,'rect',{x:badgeX,y:top-24,width:badgeW,height:18,rx:4,fill:'#182e4a'})
+      draw(cursor,'text',{x:badgeX + badgeW/2,y:top-11,'text-anchor':'middle',fill:'#ffffff','font-size':'11','font-weight':'650'},formatted)
       for(const [i,model] of models.entries()) {
-        if(active==='channel'&&model.channelCoverage!==denominator) {
+        const cov=channelCoverageOf(model)
+        if(active==='channel'&&cov!==denominator) {
           values[i][0].textContent='—'
-          values[i][1].textContent='账单覆盖 '+model.channelCoverage+' / '+denominator
+          values[i][1].textContent='账单覆盖 '+cov+' / '+denominator
           continue
         }
         const [low,high]=count(model.rows,amount)
@@ -337,14 +363,14 @@
     helpIcon.tabIndex=0
     helpIcon.setAttribute('role','note')
     helpIcon.setAttribute('aria-label','指标口径说明')
-    add(help,'span',title+'。同一题次须整题通过，且题次平均首响 ≤ '+firstResponseLimit+' 秒、参考费 ≤ ¥'+referenceCeiling.toFixed(2)+'。','joint-tooltip')
-    const criteria='首响 ≤ '+firstResponseLimit+' 秒 · 参考费 ≤ ¥'+referenceCeiling.toFixed(2)
+    add(help,'span',title+'。同一题次须整题通过，且题次平均首响 ≤ '+firstResponseLimit.toFixed(1)+' 秒、参考费 ≤ ¥'+referenceCeiling.toFixed(2)+'。','joint-tooltip')
+    const criteria='首响 ≤ '+firstResponseLimit.toFixed(1)+' 秒 · 参考费 ≤ ¥'+referenceCeiling.toFixed(2)
     add(header,'p',criteria,'joint-criteria')
     const plot=add(panel,'div','','joint-plot')
     const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
     svg.setAttribute('role','img')
     plot.append(svg)
-    add(panel,'p',title+'。同一题次须整题通过并同时满足首响与费用上限。','joint-note')
+    add(panel,'p',title+'。同一题次须整题通过，并同时满足首响 ≤ '+firstResponseLimit.toFixed(1)+' 秒与参考费 ≤ ¥'+referenceCeiling.toFixed(2)+'（下方「预算内的通过率」支持拖动滑块探索任意单维阈值）。','joint-note')
     const scores=models.map(model=>({...model, profile:modelProfile(model), counts:jointCounts(model.rows)}))
       .sort((left,right)=>right.counts[0]-left.counts[0])
     if(scores.some(({counts:[lower, upper]})=>upper>lower)) {
@@ -446,8 +472,30 @@
     new ResizeObserver(paint).observe(plot)
   }
 
+  function renderExtraPreview(section, extraSource) {
+    if (!section || !extraSource || !Array.isArray(extraSource.models) || !extraSource.models.length) return
+    const fold = add(section, 'details', '', 'engineer-fold budget-explorer')
+    add(fold, 'summary', '展开本机扩展对照 · ' + (extraSource.title || 'R10 三轮预算明细'))
+    const note = add(fold, 'p', '本机 _preview/budget 附带数据（不影响上方 Pilot25 S1 主曲线）。默认首响 ≤ ' +
+      firstResponseLimit.toFixed(1) + ' 秒、参考费 ≤ ¥' + referenceCeiling.toFixed(2) + '：', 'budget-foot')
+    note.style.marginTop = '6px'
+    const list = add(fold, 'div', '', 'budget-models')
+    list.style.marginTop = '8px'
+    const denom = extraSource.denominator || 18
+    for (const [i, model] of extraSource.models.entries()) {
+      const [low, high] = jointCounts(model.rows || [])
+      const card = add(list, 'div')
+      card.style.setProperty('--series', colors[i % colors.length])
+      add(card, 'b', model.name + ' · Track ' + model.track)
+      add(card, 'strong', (low === high ? low : low + '–' + high) + ' / ' + denom)
+      const pc = n => (n * 100 / denom).toFixed(1) + '%'
+      add(card, 'small', low === high ? pc(low) : pc(low) + '–' + pc(high))
+    }
+  }
+
   async function initialize() {
     let closeoutBudget
+    let previewExtra
     try {
       const staticRes = await fetch('data/pilot25-closeout.json', {cache:'no-cache', credentials:'omit'}).catch(()=>null)
       if (staticRes && staticRes.ok) {
@@ -459,9 +507,13 @@
     } catch { /* Static closeout JSON optional. */ }
     if (location.hostname === '127.0.0.1') {
       try {
-        const budgetRes = await fetch('_preview/budget', {cache:'no-store', credentials:'omit'}).catch(()=>null)
-        if (budgetRes && budgetRes.ok) source = await budgetRes.json()
-        if (!closeoutBudget) {
+        const statusRes = await fetch('_preview/status', {cache:'no-store', credentials:'omit'}).catch(()=>null)
+        const status = statusRes && statusRes.ok ? await statusRes.json() : null
+        if (status?.budget) {
+          const budgetRes = await fetch('_preview/budget', {cache:'no-store', credentials:'omit'}).catch(()=>null)
+          if (budgetRes && budgetRes.ok) previewExtra = await budgetRes.json()
+        }
+        if (!closeoutBudget && status?.review) {
           const closeoutRes = await fetch('_preview/pilot25-closeout', {cache:'no-store', credentials:'omit'}).catch(()=>null)
           if (closeoutRes && closeoutRes.ok) {
             const closeout = await closeoutRes.json()
@@ -475,21 +527,24 @@
     const params = new URLSearchParams(location.search)
     if (params.get('fixture') === 'stress100x12' || params.get('board') === '100x10') return
     if (document.querySelector('#scale100-board') && !document.querySelector('#scale100-board').hidden) return
-    const jointSource=closeoutBudget || source
-    if(jointSource) renderJoint(jointSource)
-    if(source) {
-      scope.textContent=source.title+'（含 Carbon Low，不含 Qwen3.8 Omni Flash Low）'
-      const section=body.closest('section')
-      const content=[...section.children]
-      const details=add(section,'details','','engineer-fold budget-explorer')
-      add(details,'summary','展开 R10 三轮预算与首响明细（含 Carbon Low 对照）')
-      details.append(...content)
-    } else if (location.hostname !== '127.0.0.1') {
-      const section = body.closest('section')
-      if (section) section.hidden = true
+    source = closeoutBudget || previewExtra
+    const section = body.closest('section')
+    if (!source) {
+      if (section && location.hostname !== '127.0.0.1') section.hidden = true
+      render()
       return
     }
+    if (section) section.hidden = false
+    renderJoint(source)
+    if (closeoutBudget) {
+      scope.textContent = 'Pilot25 S1 · 18 道共同题（四家模型逐题预算通过率阶梯图 · 默认首响 4.0 秒 / 参考费用 ¥0.20 · 圆点 Track A / 方块 Track B）'
+    } else {
+      scope.textContent = source.title || '逐题预算通过率阶梯图'
+    }
     render()
+    if (closeoutBudget && previewExtra && previewExtra !== closeoutBudget) {
+      renderExtraPreview(section, previewExtra)
+    }
   }
   initialize()
 })()

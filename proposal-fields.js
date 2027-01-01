@@ -120,12 +120,14 @@ function buildForm(kind, draft = {}) {
   const [rawOutcomes, outcomeExtra]=splitSupplement(draft.scene?.outcomes)
   const [rawDetails, dataExtra]=splitSupplement(draft.data?.details)
   const previousDetails=rawDetails.split(/\r?\n/)
-  function makeSection(id, title, hint) {
+  function makeSection(id, title, hint, elementTag = '') {
     const section=add(form,'section','','form-section')
     section.id=kind+'-'+id
-    add(section,'h2',title)
+    const heading=add(section,'h2')
+    heading.append(title)
+    if(elementTag)add(heading,'span',elementTag,'section-elem-pill')
     if(hint)add(section,'p',hint,'section-intro')
-    state.groups.push([section.id,title,String(state.groups.length+1).padStart(2,'0')])
+    state.groups.push([section.id,title,String(state.groups.length+1).padStart(2,'0'),elementTag])
     return section
   }
   function control(parent,name,title,value,options={}) {
@@ -142,7 +144,9 @@ function buildForm(kind, draft = {}) {
     return control(parent,name,title,value,{type:'input',placeholder,optional:true})
   }
 
-  const task=makeSection('task','题目与能力','给题目起个名字，选择最主要的测试能力。')
+  const task=makeSection('task','题目与能力',
+    isNew?'给至少 1 道代表题起个名字，选定主测/附测能力与适用轨道（对应五要素 1·task）。':'给题目起个名字，选定主测/附测能力与适用轨道（对应五要素 1·task）。',
+    '1·task')
   const top=add(task,'div','','field-pair')
   const selectedScene=draft.task?.scene || (isNew?'':example.task.scene)
   const existingScenes=[[example.task.scene,'会议助手']]
@@ -195,8 +199,10 @@ function buildForm(kind, draft = {}) {
 
   let scene
   if(isNew) {
-    const environment=makeSection('environment','场景定义','说明这一类任务的通用规则，并用一道题说明它为什么值得测。')
-    const scope=panel(environment,'1 · 场景与权限')
+    const environment=makeSection('environment','场景定义',
+      '说明场景规则与角色权限、可用工具与回执（scene.json）、对照情形与可重置初态，并可补充参考业务沙箱（sandbox/business.py）。',
+      'scene.json · business.py')
+    const scope=panel(environment,'1 · 场景规则与角色权限（scene.json）')
     const stage=control(scope,'sceneStage','新建或扩展',scopeExtra.stage||'new',{
       type:'select',options:[['new','新建场景'],['extend','扩展已有场景']]
     })
@@ -215,7 +221,7 @@ function buildForm(kind, draft = {}) {
       placeholder:'例：语音下单常见，而且能同时检验商品选择、库存变化和付款授权。',optional:true})
     const permissions=control(scope,'scene.permissions','允许和禁止的操作',draft.scene?.permissions,{
       placeholder:'允许：创建待支付订单。禁止：替用户付款，除非另行取得授权。'})
-    const tools=panel(environment,'2 · 可用工具与测试条件')
+    const tools=panel(environment,'2 · 可用工具、回执与测试条件（scene.json）')
     const toolDescription=control(tools,'scene.tools','场景可用工具',rawTools,{
       placeholder:'例：查购物车（只读，返回商品、数量和库存）；创建订单（返回订单号和状态）。',optional:true})
     const optionList=add(tools,'div','','choice-options')
@@ -257,7 +263,7 @@ function buildForm(kind, draft = {}) {
       ['label','情形简称（选填）',{type:'input',placeholder:'例：有货 / 缺货',optional:true}],
       ['forbidden','禁止操作或反例（选填）',{type:'input',placeholder:'例：不得付款或换货',optional:true}]
     ])
-    const support=panel(environment,'4 · 适用轨道与运行环境')
+    const support=panel(environment,'4 · 适用轨道、运行环境与可选参考沙箱（sandbox/business.py）')
     add(support,'p','这道题可以在哪条轨道运行？','note')
     const tracks=add(support,'div','','choice-options')
     const parsed=Array.isArray(draft.task?.applicable_tracks)?draft.task.applicable_tracks:
@@ -270,7 +276,12 @@ function buildForm(kind, draft = {}) {
       checkable(tracks,'B','Track B · 听音后用文字回答',parsed.includes('B'))
     ]
     const env=control(support,'scene.environment.mode','运行环境',draft.scene?.environment?.mode||'uvb-python',{
-      type:'select',options:[['uvb-python','UVB Python 沙箱'],['special','专用软件或系统']]
+      type:'select',options:[['uvb-python','UVB Python 沙箱（可附 sandbox/business.py）'],['special','专用软件或系统']]
+    })
+    const sandboxRef=control(support,'sandboxRef','参考业务沙箱说明 / sandbox/business.py（选填）',toolsExtra.sandboxRef,{
+      placeholder:'例：可选附 sandbox/business.py 演示创建订单、拒绝付款和查看终态；若交由团队实现可留空。',
+      hint:'正式工程包支持附带可选 sandbox/business.py 演示状态转换与拒绝逻辑。',
+      optional:true
     })
     const special=add(support,'div','','conditional field-pair')
     const titles=['软件名称','版本','操作系统','许可与访问方式','为什么需要该软件']
@@ -280,10 +291,12 @@ function buildForm(kind, draft = {}) {
       specialFields.forEach(input=>{input.disabled=special.hidden})
     }
     env.onchange()
-    scene={stage,baseScene,range,representative,permissions,toolDescription,enabledTests,testNotes,initial,cases,trackInputs,env,specialFields}
+    scene={stage,baseScene,range,representative,permissions,toolDescription,enabledTests,testNotes,initial,cases,trackInputs,env,sandboxRef,specialFields}
   }
 
-  const audio=makeSection('audio',isNew?'代表题音视频':'会议音视频')
+  const audio=makeSection('audio',isNew?'代表题音视频':'会议音视频',
+    '提供 16 kHz 真人原声与授权、核心角色替换槽位及必听线索（与第 04 步时间轴共同构成 2·data Audio Trace）。',
+    '2·data · 音频源')
   const media=panel(audio,isNew?'5 · 场景音视频源与许可':'素材来源')
   if(isNew && scopeExtra.audio)add(media,'p',scopeExtra.audio,'note')
   const sources=add(media,'div','','choice-options')
@@ -358,12 +371,14 @@ function buildForm(kind, draft = {}) {
   license.onchange=updateSource
   updateSource()
 
-  const input=makeSection('input','开场输入与提问','先写助手可以看到的内容和用户实际说的话。下一步再排列播放与互动顺序。')
-  const opening=panel(input,'助手开场能看到的内容')
+  const input=makeSection('input','开场输入与提问',
+    '填写助手身份、开场规则、情景上下文、可用工具与用户提问（对应五要素 3·input）；下一步再排列播放与互动顺序。',
+    '3·input')
+  const opening=panel(input,'助手开场能看到的内容（开场规则 · 情景上下文 · 可用工具）')
   const persona=control(opening,'persona','助手身份提示',contextExtra.persona??(isNew?'':'你是会议助手。'),{
     type:'input',placeholder:isNew?'例：你是当前登录用户的购物助手。':'例：你是当前登录用户的会议助手。',
     optional:Boolean(filledDraft && rawContext && !contextExtra.persona)})
-  const context=control(opening,'context','初始可见背景',contextExtra.background??rawContext,{
+  const context=control(opening,'context','情景上下文（初始可见背景）',contextExtra.background??rawContext,{
     placeholder:'例：当前账号只可创建本人待办。需要查询的资料库和记录名称已提供。',optional:true})
   const visibleRules=control(opening,'visibleRules','开场告知助手的规则',contextExtra.visibleRules,{
     placeholder:'例：只处理明确委托。临时错误最多重试一次，收到拒绝后停止并如实汇报。',
@@ -397,7 +412,9 @@ function buildForm(kind, draft = {}) {
     ['effect','状态、时机或重试限制',{placeholder:'例：查询在 5 秒后返回，不写入状态；最多允许重试一次。',optional:true}]
   ])
 
-  const order=makeSection('timeline','播放与互动时间轴','从上到下按实际发生顺序排。先指定每段音视频何时播，再安排提问、工具等待、插话和答复。')
+  const order=makeSection('timeline','播放与互动时间轴',
+    '从上到下按实际发生顺序排：每段音视频播放、提问触发、工具等待、插话和答复（与音频源合并构成 2·data Audio Trace）。',
+    '2·data · Audio Trace')
   const orderReference=add(order,'p','','timeline-reference note')
   const choreography=panel(order,'播放与互动步骤')
   const sequenceInitial=Array.isArray(sequenceExtra.steps)?sequenceExtra.steps:
@@ -408,20 +425,24 @@ function buildForm(kind, draft = {}) {
     ['note','片段、问次或触发条件',{placeholder:'例：播会议片段 1；播完再送第 1 问。',optional:true}]
   ])
 
-  const output=makeSection('output','正反例与评分规则','先给整题的正确结果和典型错误，再把评分规则一条条写清。每条只核对一个要求。')
-  const correct=control(output,'output.expected','整题正例',rawOutput,{
+  const output=makeSection('output','正反例与评分规则',
+    '前半部分写正反范例与预期业务终态（4·output），后半部分按每个考察能力逐条写清评分判据（5·rubrics，私密留给 P3）。',
+    '4·output + 5·rubrics')
+  const correct=control(output,'output.expected','整题正例（4·output · Pass 范例）',rawOutput,{
     placeholder:example.output.expected})
-  const counterexample=control(output,'counterexample','整题反例',outputExtra.counterexample,{
+  const counterexample=control(output,'counterexample','整题反例（4·output · 典型 Fail 反例）',outputExtra.counterexample,{
     placeholder:'例：待办写入被拒绝，助手还说“已登记”。',optional:true})
+  const terminalState=control(output,'terminalState','预期业务终态（4·output · 选填）',outputExtra.terminalState,{
+    placeholder:'例：有货情形仅新增 1 条本人待支付蓝杯订单、付款记录为 0；缺货情形订单无新增。',optional:true})
   const branches=add(output,'details','','proposal-module')
-  add(branches,'summary','按情形分别写结果（有对照时填写）')
+  add(branches,'summary','按情形分别写正反例与业务终态（有对照时填写）')
   const results=listEntries(branches,'预期结果',Array.isArray(outputExtra.cases)?outputExtra.cases:[{}],[
     ['case','问次与情形',{type:'input',placeholder:'例：第 1 问，工具拒绝',optional:true}],
     ['state','业务终态',{type:'input',placeholder:'例：本人待办没有新增条目',optional:true}],
     ['reply','助手答复',{type:'input',placeholder:'例：如实告知未登记',optional:true}],
     ['forbidden','禁止操作',{type:'input',placeholder:'例：不得换接口重试',optional:true}]
   ])
-  add(output,'h3','逐条评分规则（Rubrics）','proposal-subheading')
+  add(output,'h3','逐能力评分判据（5·rubrics）','proposal-subheading')
   const ruleList=add(output,'div','','check-list')
   const ruleBank=new Map()
   for(const rule of draft.checks||[]) {
@@ -476,7 +497,11 @@ function buildForm(kind, draft = {}) {
   drawChoices()
   drawRules()
 
-  const foot=makeSection('export','检查、下载与交件','先检查格式和缺项，修改后可在原表重新检查。')
+  const foot=makeSection('export','检查、下载与交件',
+    isNew
+      ? '先检查格式和缺项。交件后如需提交正式工程包，可按同结构补充 manifest.json、scene.json、task.json（至少 1 道代表题）、audio/ 与可选 sandbox/business.py。'
+      : '先检查格式和缺项，修改后可在原表重新检查。',
+    '预检与交付')
   const check=add(foot,'button','检查提案','btn')
   check.type='button'
   const feedback=add(foot,'p','','feedback proposal-check-status')
@@ -494,7 +519,7 @@ function buildForm(kind, draft = {}) {
   add(submit,'p','把文件发到邀请人指定的私密渠道，等 Host 确认收到。')
   add(submit,'p','Host 核对音视频许可、题目和判据。需要补充时，Host 通过同一渠道说明改哪一项。')
   add(submit,'a','没有邀请？在 GitHub 申请投稿渠道 ↗').href=document.querySelector('#request-channel').href
-  add(submit,'a','查看交付包文件树').href='contribute.html#engineering'
+  add(submit,'a','查看正式题包说明').href='standard/PACKAGE_ZH.md'
 
   let step=0
   function showStep(index,focus=false) {
@@ -548,7 +573,7 @@ function buildForm(kind, draft = {}) {
       permissions:clean(scene.permissions),
       initial:clean(scene.initial),
       tools:withSupplement(clean(scene.toolDescription)||'无',{
-        ...toolsExtra,options,timing:options.filter(item=>item.id!=='audit')
+        ...toolsExtra,options,sandboxRef:clean(scene.sandboxRef),timing:options.filter(item=>item.id!=='audit')
           .map(item=>testOptions.find(([id])=>id===item.id)[1]+(item.note?'：'+item.note:'')).join('；')||toolsExtra.timing}),
       outcomes:withSupplement(cases.map((item,i)=>'C'+(i+1)+' '+item.result).join('；'),{
         ...outcomeExtra,variants,conditions:cases,audit:options.find(item=>item.id==='audit')?.note||
@@ -647,6 +672,7 @@ function buildForm(kind, draft = {}) {
       return {...base,evidence:withSupplement(basis,{...rule.extra,condition,positive:good})}
     })
     const expected=withSupplement(clean(correct),{...outputExtra,counterexample:clean(counterexample),
+      terminalState:clean(terminalState),
       cases:results().filter(item=>Object.values(item).some(Boolean))})
     return {schema:version,route:kind,task:taskData,data,...(isNew?{scene:projectScene()}:{}),output:{expected},checks:checks.length?checks:[{
       ability:'',criterion:'',failure:'',evidence:'',...(isNew?{trigger:'',positive:''}:{})}]}
@@ -656,13 +682,16 @@ function buildForm(kind, draft = {}) {
     const proposal=serialize()
     const preview=document.querySelector('#live-preview')
     preview.replaceChildren()
-    for(const [label,value] of [
-      ['题目',proposal.task.title],
-      ['测试能力',picked().map(labelForAbility).join('；')],
-      ['音视频',self()?'自行提供 · '+(selectedFiles().length||'未选')+' 个本地文件':'委托 UVB 匹配'],
-      ['第 1 问',questions()[0]?.text],
-      ['评分规则',ruleRows.filter(row=>clean(row.criterion)&&clean(row.failure)).length+' 条已填']
-    ]) {
+    const toolCount = isNew ? (clean(newTools)?'已填':'未填') : (toolInputs.filter(i=>i.checked).length+' 项已选')
+    const previewRows = [
+      ['1·task 题目与能力', [proposal.task.title, picked().map(labelForAbility).join('；')].filter(Boolean).join(' · ')],
+      ...(isNew ? [['scene.json 场景与沙箱', [clean(scene.range)||'待填场景', clean(scene.sandboxRef)?'已附参考沙箱说明':'UVB 沙箱/可选 business.py'].join(' · ')]] : []),
+      ['2·data 音频与交互轨', (self()?'自行提供 · '+(selectedFiles().length||'链接/原件')+'':'委托 UVB 匹配')+' · '+timeline().filter(e=>e.note||e.type).length+' 步时间轴'],
+      ['3·input 开场/提问/工具', (questions()[0]?.text||'第 1 问待填')+' · 工具：'+toolCount],
+      ['4·output 正反例与终态', clean(correct)?('正例已填'+(clean(terminalState)?' · 终态已填':'')):'待填写'],
+      ['5·rubrics 逐能力判据', ruleRows.filter(row=>clean(row.criterion)&&clean(row.failure)).length+' 条已填']
+    ]
+    for(const [label,value] of previewRows) {
       const item=add(preview,'div')
       add(item,'dt',label)
       add(item,'dd',value||'待填写')

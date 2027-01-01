@@ -6141,6 +6141,12 @@
   },
   "traces": [
     {
+      "id": "q17-sample",
+      "label": "Q17 · 查制度并登记待办（Gemini Live 独立样例）",
+      "task_id": "meeting/q17",
+      "src": "data/traces/q17-sample.json"
+    },
+    {
       "id": "meeting-success",
       "label": "会议 · 正确登记",
       "task_id": "meeting/cost-check",

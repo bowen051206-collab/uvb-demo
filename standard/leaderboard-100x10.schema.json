@@ -20,6 +20,9 @@
         "required": ["id", "name", "provider", "track", "metric", "pass_count", "total_count", "pillars", "latency", "tokens", "cost"],
         "properties": {
           "id": {"type": "string", "minLength": 1},
+          "model_id": {"type": "string"},
+          "reasoning_effort": {"type": "string"},
+          "inference_speed": {"type": "string"},
           "name": {"type": "string", "minLength": 1},
           "provider": {"type": "string", "minLength": 1},
           "track": {"enum": ["A", "B"]},
@@ -111,7 +114,7 @@
           "id": {"type": "string"},
           "primary": {"type": "string"},
           "pillar": {"type": "string"},
-          "results": {"type": "array", "items": {"enum": ["PASS", "FAIL", "UNKNOWN"]}}
+          "results": {"type": "array", "items": {"enum": ["PASS", "FAIL", "UNKNOWN", "-"]}}
         }
       }
     }

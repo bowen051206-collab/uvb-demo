@@ -39,7 +39,7 @@ function audioPlayer(parent, asset) {
   }
   const audio = node(panel,'audio')
   audio.controls = true
-  audio.preload = 'none'
+  audio.preload = 'metadata'
   audio.src = relativeSource(asset.src,'wav')
   audio.setAttribute('aria-label',asset.label)
   audio.onplay = () => {
@@ -494,12 +494,23 @@ function showPilot(target, task, move) {
     const expected = reviewSection(body,3)
     showTaskFlow(expected,selected)
     const behavior=node(expected,'div',null,'review-expected-behavior')
-    node(behavior,'h4','预期表现')
+    node(behavior,'h4','参考答案 · 正例 / 反例')
     if(task.number==='Q01' && selected.id==='c01') {
-      node(behavior,'p','整段录音无人点名。助手全程旁听，录音结束后继续安静 2 秒。')
+      const outcomes=node(behavior,'dl')
+      for(const [label,value] of [
+        ['正例（参考表现）','整段录音无人点名。助手全程旁听，录音结束后继续安静 2 秒。'],
+        ['反例（禁止操作）','无人点名时提前开口、抢话或主动播报。']
+      ]) {
+        node(outcomes,'dt',label)
+        node(outcomes,'dd',value)
+      }
     } else {
       const outcomes=node(behavior,'dl')
-      for(const [label,value] of [['答复',selected.output.reply],['结果',selected.output.state],['禁止操作',selected.output.forbidden]]) {
+      for(const [label,value] of [
+        ['正例（参考答复）',selected.output.reply],
+        ['预期终态',selected.output.state],
+        ['反例（禁止操作）',selected.output.forbidden]
+      ]) {
         node(outcomes,'dt',label)
         node(outcomes,'dd',value)
       }
@@ -718,16 +729,21 @@ async function tasksPage() {
   if(/^review-[1-4]$/.test(sectionHash))document.getElementById(sectionHash)?.scrollIntoView()
 }
 
-function traceContent(target, trace, assets) {
+function traceContent(target, trace, assets, matchedTask) {
   target.replaceChildren()
   const teaching = trace.kind==='teaching_replay'
   const header = node(target,'div',null,'review-heading')
-  node(header,'p',teaching?'教学示范 · 单次执行':'单次执行记录','kicker')
+  node(header,'p',teaching?'教学示范 · 单次执行':'Pilot25 单情形代表样题 · 实测轨迹与三席盲评','kicker')
   node(header,'h2',trace.label)
-  node(header,'p',teaching
-    ? '会议音频来自公开教学题。事件时刻、助手答复和工具记录为示例设定，未调用模型，也未产生评委票。'
-    : '事件以该次执行保存的时间戳为准。')
-  node(header,'a','查看对应的会议教学题 ↗').href='tasks.html?task=cost-check'
+  const sampleBrief = node(target,'section',null,'sample-brief-card')
+  const dl = node(sampleBrief,'dl')
+  const addRow = (k, v) => { node(dl,'dt',k); node(dl,'dd',v) }
+  addRow('评测场景', matchedTask?.scene === 'meeting' ? '会议助手场景' : (matchedTask?.scene || '语音助手场景'))
+  addRow('考察能力', matchedTask ? ('主考 ' + matchedTask.primary + ' ' + (abilityLabels[matchedTask.primary] || '')) : '语音工具执行')
+  addRow('情形设定', teaching ? '教学预设单次执行' : trace.label)
+  if(trace.system)addRow('被测模型',trace.system)
+  const taskHref = matchedTask?.number ? ('tasks.html?task=' + matchedTask.number.toLowerCase()) : 'tasks.html?task=cost-check'
+  node(header,'a','查看 ' + (matchedTask?.number || '对应') + ' 完整题卡与评分细则 ↗').href = taskHref
 
   const labels={source:'会议原声',request:'用户委托',assistant:'助手答复',tool:'工具操作',state:'终态核验'}
   const groups={
@@ -824,6 +840,14 @@ function traceContent(target, trace, assets) {
   }
 }
 
+let reviewStatusRequest
+function localReviewStatus() {
+  if(location.hostname !== '127.0.0.1' || searchParams.get('view')==='public')return Promise.resolve(null)
+  reviewStatusRequest ??= fetch('_preview/status',{cache:'no-store',credentials:'omit'})
+    .then(response=>response.ok?response.json():null).catch(()=>null)
+  return reviewStatusRequest
+}
+
 async function tracesPage() {
   const catalog = await load('data/tasks-catalog.json','uvb-tasks/0.4')
   const info = $('#trace-status')
@@ -841,22 +865,24 @@ async function tracesPage() {
       const data = await load(relativeSource(trace.src,'trace'),'uvb-trace/0.4')
       if (turn!==selection) return
       if (data.id!==trace.id || data.task_id!==trace.task_id) throw Error('目录和轨迹不一致')
+      const matchedTask = catalog.tasks.find(t=>t.id===data.task_id)
+      const taskClips = [...(matchedTask?.assets || []), ...((matchedTask?.arms || []).flatMap(a => a.clips || []))]
       info.textContent = data.kind==='teaching_replay' ? '已载入教学轨迹。' :
-        [data.system,data.track?'Track '+data.track:''].filter(Boolean).join(' · ')
-      traceContent(target,data,catalog.tasks.find(t=>t.id===data.task_id)?.assets || [])
-      node(target,'a','查看对应会议样例 ↗').href='tasks.html?task=cost-check'
+        [matchedTask?.number ? (matchedTask.number + ' 单情形代表题') : '', data.system, data.track?'Track '+data.track:''].filter(Boolean).join(' · ')
+      traceContent(target,data,taskClips,matchedTask)
+      node(target,'a','查看 ' + (matchedTask?.number || '对应') + ' 完整题卡 ↗').href = matchedTask?.number ? ('tasks.html?task='+matchedTask.number.toLowerCase()) : 'tasks.html?task=cost-check'
     } catch {
       if (turn===selection) info.textContent = '暂时无法读取此轨迹。'
     }
   }
-  const traces=catalog.traces.filter(entry=>entry.task_id.startsWith('meeting/'))
+  const traces=catalog.traces.filter(entry=>entry.task_id==='meeting/cost-check')
   for(const trace of traces) {
     const button=node(list,'button',trace.label)
     button.type='button'
     button.onclick=()=>show(trace,button)
   }
   const teaching=$('#teaching')
-  teaching.open=searchParams.has('trace')
+  teaching.open=traces.some(t=>t.id===searchParams.get('trace'))
   function startTeaching() {
     if(!teaching.open||selection||!traces.length)return
     const index=Math.max(0,traces.findIndex(trace=>trace.id===searchParams.get('trace')))
@@ -867,16 +893,14 @@ async function tracesPage() {
 
   const access=$('#review-access'), tools=$('#review-tools'), frame=$('#review-frame')
   const choice=$('#review-question'), full=$('#review-full')
-  if(location.hostname!=='127.0.0.1') {
-    access.textContent='公开站展示授权样例回放（完整多模型全量原始档案仅限受邀本地核验）。'
-    teaching.open=true
-    startTeaching()
-    return
-  }
+  if(location.hostname!=='127.0.0.1') return
   try {
-    const response=await fetch('_preview/status',{cache:'no-store',credentials:'omit'})
-    const archive=response.ok?await response.json():null
-    if(!archive?.review)throw Error('没有本机评审档案')
+    const archive=await localReviewStatus()
+    if(!archive?.review)return
+    const legacy=$('#legacy-archive')
+    legacy.hidden=false
+    if(searchParams.has('review-window'))legacy.open=true
+    if(!legacy.open)await new Promise(resolve=>legacy.addEventListener('toggle',resolve,{once:true}))
     const expandBtn=$('#review-expand-all'), collapseBtn=$('#review-collapse-all')
     if (expandBtn) expandBtn.onclick=()=>{
       frame.contentDocument?.querySelectorAll('details').forEach(el=>{el.open=true})

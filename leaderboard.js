@@ -164,11 +164,20 @@
       items: questions.filter(q => q.label.startsWith((i + 1) + '.'))
     }));
     const passed = models.map((_, i) => questions.filter(q => q.results[i] === 'PASS').length);
-    const averages = models.map((_, i) => families.reduce((sum, group) =>
-      sum + group.items.filter(q => q.results[i] === 'PASS').length / group.items.length, 0) / families.length);
+    const appCounts = models.map((_, i) => questions.filter(q => q.results[i] !== '-').length);
+    const averages = models.map((_, i) => families.reduce((sum, group) => {
+      const appItems = group.items.filter(q => q.results[i] !== '-');
+      return sum + (appItems.length ? appItems.filter(q => q.results[i] === 'PASS').length / appItems.length : 0);
+    }, 0) / families.length);
     const tokenMean = models.map(({usage}) => usage.tokenComplete / usage.complete);
     const costMean = models.map(({usage}) => usage.reference.map(value => value / usage.referenceCases));
-    const ratios = passed.map(value => value / questions.length);
+    const appRatios = passed.map((value, i) => value / appCounts[i]);
+    const fixedRatios = passed.map(value => value / questions.length);
+    const fullTitle = m => m.model_id ? `${m.model_id}（${m.name}）` : m.name;
+    const specLine = m => [
+      m.reasoning_effort ? `强度: ${m.reasoning_effort}` : null,
+      m.inference_speed ? `推理速度: ${m.inference_speed}` : null
+    ].filter(Boolean).join(' · ');
 
     const overview = add(target,'div');
     overview.className = 'table-scroll board-overview';
@@ -176,29 +185,32 @@
     overview.setAttribute('role','region');
     overview.setAttribute('aria-label','四个系统的收官指标');
     const ranking = add(overview,'table');
-    add(ranking,'caption','系统成绩');
+    add(ranking,'caption','系统成绩（具体模型 · 推理强度 · 推理速度；Track B 对 Q01–Q04 实时语音项标 -）');
     const header = add(add(ranking,'thead'),'tr');
-    for (const name of ['系统','轨道','整题通过','能力等权','首响 P50','S1 平均 Token','S1 平均参考费']) {
+    for (const name of ['模型具体名称 / 强度 / 推理速度','轨道','适用题通过率','全集 25 题折算','五大类适用等权','首响 P50','S1 平均 Token','S1 平均参考费']) {
       add(header,'th',name).scope = 'col';
     }
     add(ranking.caption,'a','查看限时预算图 ↑').href = '#budget-joint';
     const rankingBody = add(ranking,'tbody');
-    const ranked = models.map((_,i) => i).sort((a,b) => ratios[b]-ratios[a]);
+    const ranked = models.map((_,i) => i).sort((a,b) => appRatios[b]-appRatios[a]);
     for (const i of ranked) {
-      const {name,track,metric,color,timing,usage} = models[i];
+      const m = models[i];
+      const {track,metric,color,timing,usage} = m;
       const row = add(rankingBody,'tr');
       const model = add(row,'th');
       model.scope = 'row';
       model.style.setProperty('--series',color);
       add(model,'span','','series-mark').setAttribute('aria-hidden','true');
-      model.append(name);
+      model.append(fullTitle(m));
+      if (specLine(m)) add(model,'small',specLine(m)).className = 'model-spec-meta';
       add(row,'td',track+' · '+metric);
-      add(add(row,'td',percent(ratios[i])),'small',passed[i]+'/'+questions.length+' 题');
+      add(add(row,'td',percent(appRatios[i])),'small',passed[i]+'/'+appCounts[i]+' 适用题');
+      add(add(row,'td',percent(fixedRatios[i])),'small',passed[i]+'/'+questions.length+' 全集');
       add(row,'td',percent(averages[i]));
       add(row,'td',timing.quantiles[0].toFixed(3)+' 秒');
       add(row,'td',integer.format(tokenMean[i]));
       add(row,'td',interval(costMean[i]));
-      row.cells[5].title = usage.complete+'/'+usage.cases+' 个用量完整情形';
+      row.cells[6].title = usage.complete+'/'+usage.cases+' 个用量完整情形';
     }
 
     function makeTable(parent, caption, firstColumns) {
@@ -212,12 +224,14 @@
       add(table, 'caption', caption);
       const headers = add(add(table, 'thead'), 'tr');
       for (const column of firstColumns) add(headers, 'th', column).scope = 'col';
-      for (const {name, track, metric, color} of models) {
+      for (const m of models) {
+        const {track, metric, color} = m;
         const header = add(headers, 'th');
         header.scope = 'col';
         header.style.setProperty('--series', color);
         add(header, 'span').className = 'series-mark';
-        header.append(name);
+        header.append(fullTitle(m));
+        if (specLine(m)) add(header, 'small', specLine(m)).className = 'model-spec-meta';
         add(header, 'small', track + ' · ' + metric);
       }
       return add(table, 'tbody');
@@ -233,12 +247,14 @@
       add(line, 'th', label).scope = 'row';
       for (const value of values) add(line, 'td', value);
     }
-    row('整题通过率', passed.map((value, i) => value + '/' + questions.length + ' · ' + percent(ratios[i])), true);
-    row('五大类等权通过率', averages.map(percent), true);
+    row('适用题通过率（B 轨 Q01–Q04 标 -）', passed.map((value, i) => value + '/' + appCounts[i] + ' · ' + percent(appRatios[i])), true);
+    row('全集 25 题固定分母折算', passed.map((value, i) => value + '/' + questions.length + ' · ' + percent(fixedRatios[i])), true);
+    row('五大类适用等权通过率', averages.map(percent), true);
     for (const [index, {name, items}] of families.entries()) {
       row('P' + (index + 1) + ' ' + name, models.map((_, i) => {
-        const n = items.filter(q => q.results[i] === 'PASS').length;
-        return n + '/' + items.length + ' · ' + percent(n / items.length);
+        const appItems = items.filter(q => q.results[i] !== '-');
+        const n = appItems.filter(q => q.results[i] === 'PASS').length;
+        return n + '/' + appItems.length + ' · ' + percent(n / appItems.length);
       }));
     }
     row('首响 ≤ 4 秒', models.map(({timing}) => timing.fast + '/' + timing.timed), true);
@@ -255,15 +271,16 @@
 
     const notes = add(detail, 'aside');
     notes.className = 'history-notes';
-    add(notes, 'p', '整题按主考能力统计。首响从本问有效话尾到评测主机收到首段有效答音（A 轨）或可显示正文（B 轨），分位数按有效回答轮次计算。');
-    add(notes, 'p', '千问 Omni Low 的榜单成绩与首响采用 Chat Completions。Q18 的官方 Responses 独立复验首字为 ' +
+    add(notes, 'p', 'Q01–Q04（1.1 旁听与点名、1.2 附和与打断、1.3 句中停顿、1.4 首声回应延迟）为实时双向语音专项，整段音频输入、文字输出的 Track B 不适用，在逐题表中标为 -（适用分母 21 题）。');
+    add(notes, 'p', '千问 Omni（qwen3.8-omni-flash）的榜单成绩与首响采用 Chat Completions（effort=low, thinking=off）。Q18 的官方 Responses 独立复验首字为 ' +
       omniResponsesSeconds.toFixed(3) + ' 秒，超过 4.000 秒。三席均未发，语义项留在独立复验记录。');
     add(notes, 'p', 'Token 和费用沿用原单轮 S1 计量。渠道实收与参考价分别列示。千问实时每情形 Token 均值只使用 23 个用量完整的情形。');
-    add(notes, 'p', 'Astra Low 部分请求只披露合并输入量，按适用的高低费率给出参考费用区间，再除以 22 个 S1 计量情形。');
+    add(notes, 'p', 'gpt-6.3-astra 部分请求只披露合并输入量，按适用的高低费率给出参考费用区间，再除以 22 个 S1 计量情形。');
 
     const breakdown = add(target, 'details');
     breakdown.className = 'engineer-fold closeout-breakdown closeout-matrix';
-    add(breakdown, 'summary', '逐题结果 · 25 道题 × 4 家');
+    breakdown.open = true;
+    add(breakdown, 'summary', '逐题结果 · 25 道题 × 4 家（Track B 对 Q01–Q04 实时语音项标 -）');
     const matrix = makeTable(breakdown, 'Pilot25 逐题结果', ['题号', '主考能力']);
     for (const question of questions) {
       const line = add(matrix, 'tr');
@@ -271,14 +288,17 @@
       header.scope = 'row';
       add(header, 'a', question.id).href = 'tasks.html?task=' + question.id.toLowerCase();
       add(line, 'td', question.label);
-      for (const result of question.results) add(line, 'td', result).className = 'matrix-' + result.toLowerCase();
+      for (const result of question.results) {
+        const cls = result === '-' ? 'matrix-na' : 'matrix-' + result.toLowerCase();
+        add(line, 'td', result).className = cls;
+      }
     }
     const comparison = add(target, 'details');
     comparison.className = 'engineer-fold closeout-breakdown';
     add(comparison, 'summary', '展开通过率、首响与开销对照');
     bubbleChart(comparison,models.map((model,i) => ({
-      ...model, score:ratios[i], latency:model.timing.quantiles[0], tokens:tokenMean[i], cost:costMean[i]
-    })),'整题通过率');
+      ...model, name: model.model_id || model.name, score:appRatios[i], latency:model.timing.quantiles[0], tokens:tokenMean[i], cost:costMean[i]
+    })),'适用题通过率');
 
     document.querySelector('#leaderboard-scope').textContent = 'Pilot25 · 100/100 收官总表 · 25 道题 × 4 家';
     document.querySelector('#historical-pilot').hidden = true;
@@ -533,7 +553,7 @@
       const tbl = add(tableWrap, 'table');
       add(tbl, 'caption', data.label + (data.notice ? ' · ' + data.notice : ''));
       const thead = add(add(tbl, 'thead'), 'tr');
-      for (const col of ['系统 / 厂商','轨道','固定分母通过率','适用子集','P1','P2','P3','P4','P5','首响 P50/P75/P90 (s)','Total Token','Channel Cost','Reference Cost']) {
+      for (const col of ['模型具体名称 / 强度 / 推理速度','轨道','适用子集通过率','全集固定分母','P1','P2','P3','P4','P5','首响 P50/P75/P90 (s)','Total Token / 时长','Channel Cost','Reference Cost']) {
         add(thead, 'th', col).scope = 'col';
       }
       const tbody = add(tbl, 'tbody');
@@ -541,15 +561,17 @@
         const tr = add(tbody, 'tr');
         const nameTh = add(tr, 'th'); nameTh.scope = 'row'; nameTh.style.setProperty('--series', m.color);
         add(nameTh, 'span').className = 'series-mark';
-        nameTh.append(m.name);
+        nameTh.append(m.model_id ? `${m.model_id}（${m.name}）` : m.name);
+        const sLine = [m.reasoning_effort ? `强度: ${m.reasoning_effort}` : null, m.inference_speed ? `推理速度: ${m.inference_speed}` : null].filter(Boolean).join(' · ');
+        if (sLine) add(nameTh, 'small', sLine).className = 'model-spec-meta';
         add(nameTh, 'small', m.provider + (m.protocol ? ' · ' + m.protocol : ''));
         const trackTd = add(tr, 'td');
         const badge = add(trackTd, 'span', 'Track ' + m.track + ' · ' + m.metric);
         badge.className = 'board-badge ' + (m.track === 'A' ? 'track-a' : 'track-b');
+        const appTd = add(tr, 'td', m.applicable_total_count ? fmtPct(m.applicable_pass_count ?? 0, m.applicable_total_count) : fmtPct(m.pass_count, m.total_count));
+        add(appTd, 'small', m.applicable_total_count ? `${m.applicable_pass_count ?? 0}/${m.applicable_total_count} 题` : `${m.pass_count}/${m.total_count} 题`);
         const passTd = add(tr, 'td', fmtPct(m.pass_count, m.total_count));
         add(passTd, 'small', `${m.pass_count}/${m.total_count} 题`);
-        const appTd = add(tr, 'td', m.applicable_total_count ? fmtPct(m.applicable_pass_count ?? 0, m.applicable_total_count) : '—');
-        if (m.applicable_total_count) add(appTd, 'small', `${m.applicable_pass_count ?? 0}/${m.applicable_total_count} 题`);
         for (const p of ['P1','P2','P3','P4','P5']) {
           const [pp, pt] = m.pillars[p] || [0, 0];
           const td = add(tr, 'td', fmtPct(pp, pt));
@@ -557,8 +579,9 @@
         }
         const latTd = add(tr, 'td', `${fmtSec(m.latency.p50_ms)} / ${fmtSec(m.latency.p75_ms)} / ${fmtSec(m.latency.p90_ms)}`);
         add(latTd, 'small', `≤4s: ${m.latency.fast_le_4s}/${m.latency.measured}`);
-        const tokTd = add(tr, 'td', m.tokens.total === null ? '—' : integer.format(m.tokens.total));
-        add(tokTd, 'small', `${m.tokens.complete}/${m.tokens.expected} 完整`);
+        const tokStr = m.tokens.total !== null ? integer.format(m.tokens.total) : (m.billed_seconds?.total != null ? `${m.billed_seconds.total.toFixed(1)} s` : '—');
+        const tokTd = add(tr, 'td', tokStr);
+        add(tokTd, 'small', m.tokens.total !== null ? `${m.tokens.complete}/${m.tokens.expected} 完整` : (m.billed_seconds?.total != null ? `${m.billed_seconds.complete}/${m.billed_seconds.expected} 计费秒` : '未披露'));
         add(tr, 'td', fmtCost(m.cost.channel, m.cost.currency));
         add(tr, 'td', fmtCostRange(m.cost.reference_lo, m.cost.reference_hi, m.cost.currency));
       }
@@ -569,15 +592,17 @@
       if (Array.isArray(data.questions) && data.questions.length) {
         const det = add(matrixWrap, 'details');
         det.className = 'engineer-fold closeout-breakdown closeout-matrix';
-        add(det, 'summary', `逐题结果矩阵 · ${data.questions.length} 道题 × ${filtered.length} 家（纯 PASS/FAIL）`);
+        add(det, 'summary', `逐题结果矩阵 · ${data.questions.length} 道题 × ${filtered.length} 家（Track B 对 1.1–1.4 标 -）`);
         const scroll = add(det, 'div'); scroll.className = 'table-scroll history-table-wrap';
         const mt = add(scroll, 'table'); mt.className = 'portal-table history-table';
         const mh = add(add(mt, 'thead'), 'tr');
         add(mh, 'th', '题号').scope = 'col';
         add(mh, 'th', '主考能力').scope = 'col';
         for (const m of filtered) {
-          const th = add(mh, 'th', m.name); th.scope = 'col'; th.style.setProperty('--series', m.color);
-          add(th, 'small', 'Track ' + m.track);
+          const th = add(mh, 'th', m.model_id ? `${m.model_id}（${m.name}）` : m.name); th.scope = 'col'; th.style.setProperty('--series', m.color);
+          const sLine = [m.reasoning_effort ? `强度:${m.reasoning_effort}` : null, m.inference_speed ? `速度:${m.inference_speed}` : null].filter(Boolean).join(' · ');
+          if (sLine) add(th, 'small', sLine).className = 'model-spec-meta';
+          add(th, 'small', 'Track ' + m.track + ' · ' + m.metric);
         }
         const mb = add(mt, 'tbody');
         for (const q of data.questions) {
@@ -587,7 +612,7 @@
           add(row, 'td', q.primary + (q.pillar ? ' · ' + q.pillar : ''));
           for (const m of filtered) {
             const v = q.results[m.idx] || 'UNKNOWN';
-            add(row, 'td', v).className = 'matrix-' + v.toLowerCase();
+            add(row, 'td', v).className = v === '-' ? 'matrix-na' : ('matrix-' + v.toLowerCase());
           }
         }
       }
@@ -633,7 +658,7 @@
         const data = await staticCloseout.json();
         if (data.schema === 'uvb-pilot25-closeout/1' && data.models.length === 4 && data.questions.length === 25 &&
           data.questions.every(q => /^Q\d{2}$/.test(q.id) && q.results.length === 4 &&
-            q.results.every(result => result === 'PASS' || result === 'FAIL'))) {
+            q.results.every(result => result === 'PASS' || result === 'FAIL' || result === '-'))) {
           render(data);
           return;
         }
@@ -646,7 +671,7 @@
       const data = await response.json();
       if (data.schema !== 'uvb-pilot25-closeout/1' || data.models.length !== 4 || data.questions.length !== 25) return;
       if (!data.questions.every(q => /^Q\d{2}$/.test(q.id) && q.results.length === 4 &&
-        q.results.every(result => result === 'PASS' || result === 'FAIL'))) return;
+        q.results.every(result => result === 'PASS' || result === 'FAIL' || result === '-'))) return;
       render(data);
     } catch {
       target.hidden = true;

@@ -39,3 +39,9 @@ node contributing/v0.3/proposal/verify-proposal.mjs "/path/to/proposal.json"
 
 - ALE 的公开专家指南和论文把任务、输入、软件、预期交付物及评价方式分开，并展示从专家投稿到工程实现和复核的过程。 [ALE 投稿指南](https://agents-last-exam.org/submit) · [ALE 论文 §2.3](https://snorkel.ai/pdfs/agents-last-exam.pdf#page=5)
 - SkillsBench 的贡献文件明确列出任务、可复现环境、参考执行和结果验证。维护者指南在结构检查和参考执行之后还要求人工核对题意、环境、产物与判据。 [贡献文件](https://github.com/benchflow-ai/skillsbench/blob/main/CONTRIBUTING.md) · [维护者验收](https://github.com/benchflow-ai/skillsbench/blob/main/MAINTAINER.md)
+
+## 本机查看冻结答卷
+
+在网站根目录运行 `node scripts/preview-replays.mjs "<本机 ReviewCurrent.html 的路径>"`，打开 [本机 Traces](http://127.0.0.1:8791/uvb-demo/traces.html)。选择与此次审核对应的 P88 原版工作台文件（含 data 和 media 两个 JSON 区块）。只读预览从该档案中按题号、情形和模型取一份答卷，呈现原版判据、原票、当时的合议及整题结论。题卡改版后仍按各自的判据核读。没有原票条目的位置保持缺项。
+
+公开站只读取站内核准材料。[公开数据范围](standard/PUBLIC-DATA_ZH.md)

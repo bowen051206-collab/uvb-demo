@@ -7,8 +7,8 @@
       "results": [
         "FAIL",
         "FAIL",
-        "FAIL",
-        "FAIL"
+        "-",
+        "-"
       ]
     },
     {
@@ -17,8 +17,8 @@
       "results": [
         "PASS",
         "FAIL",
-        "FAIL",
-        "FAIL"
+        "-",
+        "-"
       ]
     },
     {
@@ -27,8 +27,8 @@
       "results": [
         "FAIL",
         "PASS",
-        "FAIL",
-        "FAIL"
+        "-",
+        "-"
       ]
     },
     {
@@ -37,8 +37,8 @@
       "results": [
         "PASS",
         "PASS",
-        "FAIL",
-        "FAIL"
+        "-",
+        "-"
       ]
     },
     {
@@ -281,7 +281,10 @@
           0.18911999999999998,
           0.18911999999999998
         ]
-      }
+      },
+      "model_id": "qwen3.8-omni-flash-realtime",
+      "reasoning_effort": "thinking=off",
+      "inference_speed": "1.0x Realtime Flash (P50 1.51s)"
     },
     {
       "name": "豆包实时",
@@ -311,7 +314,10 @@
           5.739434999999999,
           5.739434999999999
         ]
-      }
+      },
+      "model_id": "doubao-seeduplex-1.2.6.1",
+      "reasoning_effort": "thinking=off",
+      "inference_speed": "1.0x Realtime Standard (P50 2.05s)"
     },
     {
       "name": "Astra Low",
@@ -341,7 +347,10 @@
           2.7991988864,
           4.1698424128
         ]
-      }
+      },
+      "model_id": "gpt-6.3-astra",
+      "reasoning_effort": "effort=low",
+      "inference_speed": "Standard tier (P50 5.61s)"
     },
     {
       "name": "千问 Omni Low",
@@ -371,7 +380,10 @@
           0.0438648,
           0.0438648
         ]
-      }
+      },
+      "model_id": "qwen3.8-omni-flash",
+      "reasoning_effort": "effort=low (thinking=off)",
+      "inference_speed": "Flash Standard (P50 7.85s)"
     }
   ],
   "omniResponsesSeconds": 4.126891925,

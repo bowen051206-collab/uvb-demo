@@ -445,6 +445,41 @@
                             }
                           }
                         }
+                      },
+                      "input_kind": {
+                        "enum": [
+                          "meeting",
+                          "cue",
+                          "preface",
+                          "query"
+                        ]
+                      },
+                      "turn": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "embedded_request": {
+                        "type": "object",
+                        "required": [
+                          "start_ms",
+                          "end_ms",
+                          "turn"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "start_ms": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "end_ms": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "turn": {
+                            "type": "integer",
+                            "minimum": 1
+                          }
+                        }
                       }
                     },
                     "allOf": [
@@ -472,7 +507,14 @@
                               "type": "string"
                             },
                             "peaks": {
-                              "minItems": 8
+                              "anyOf": [
+                                {
+                                  "maxItems": 0
+                                },
+                                {
+                                  "minItems": 8
+                                }
+                              ]
                             }
                           }
                         }
@@ -629,10 +671,25 @@
                     }
                   },
                   "minItems": 1
+                },
+                "no_direct_request": {
+                  "type": "boolean"
                 }
               }
             },
             "minItems": 1
+          },
+          "spoken_language": {
+            "type": "string",
+            "pattern": "^L[1-4](/L[1-4])*$"
+          },
+          "interaction": {
+            "enum": [
+              "live",
+              "single_turn",
+              "multi_turn",
+              "cross_session"
+            ]
           }
         },
         "allOf": [

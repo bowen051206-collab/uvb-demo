@@ -67,7 +67,10 @@
       ]
     },
     "duration_ms": {
-      "type": "integer",
+      "type": [
+        "integer",
+        "null"
+      ],
       "minimum": 1
     },
     "rows": {
@@ -98,11 +101,17 @@
             "pattern": "\\S"
           },
           "start_ms": {
-            "type": "integer",
+            "type": [
+              "integer",
+              "null"
+            ],
             "minimum": 0
           },
           "end_ms": {
-            "type": "integer",
+            "type": [
+              "integer",
+              "null"
+            ],
             "minimum": 0
           },
           "detail": {
@@ -202,6 +211,66 @@
           }
         }
       }
+    },
+    "batch": {
+      "type": "string",
+      "minLength": 1
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "whole": {
+      "type": "string",
+      "minLength": 1
+    },
+    "code_summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_note": {
+      "type": "string",
+      "minLength": 1
+    },
+    "panel": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "teaching_replay"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "duration_ms": {
+            "type": "integer"
+          },
+          "rows": {
+            "items": {
+              "properties": {
+                "start_ms": {
+                  "type": "integer"
+                },
+                "end_ms": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

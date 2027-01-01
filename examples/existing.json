@@ -12,7 +12,7 @@
   },
   "data": {
     "mode": "file",
-    "details": "a01.wav，AMI 公开会议片段，用于示范区分讨论中的金额。首页委托为教学配音，正式题须另录授权真人委托。\n音频原件链接：https://bowen051206-collab.github.io/uvb-demo/audio/a01.wav\nUVB 表单补充：{\"replacement\":\"\"}",
+    "details": "a01.wav，AMI 公开会议片段，用于示范区分讨论中的金额。示例提问使用教学配音。正式题可录制真人提问，也可使用注明来源的合成提问。\n音频原件链接：https://bowen051206-collab.github.io/uvb-demo/audio/a01.wav\nUVB 表单补充：{\"replacement\":\"\"}",
     "rights": "CC BY 4.0 · AMI Meeting Corpus。作者、许可与剪辑说明见 audio/CREDITS.md。"
   },
   "checks": [

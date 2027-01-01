@@ -27,8 +27,8 @@ const examples = Object.fromEntries(['existing', 'new'].map(kind => [
   kind, JSON.parse(document.querySelector('#example-' + kind).textContent)
 ]))
 const routeHelp = {
-  existing: '沿用会议场景。提供合规音视频，或请 UVB 匹配素材。',
-  new: '先说明场景规则，再提供一道代表题。'
+  existing: '沿用已有会议场景（工具与权限已登记）。左侧 6 步与五要素标准题卡（1·task / 2·data Audio Trace / 3·input / 4·output / 5·rubrics）一一对应。',
+  new: '新建或扩展场景：写清场景规则与权限、工具回执（scene.json）、对照情形、至少 1 道代表题（五要素），以及可选参考业务沙箱（sandbox/business.py）。'
 }
 const sections = document.querySelector('#questionnaires')
 const loadStatus = document.querySelector('#load-status')
@@ -170,10 +170,13 @@ function selectRoute(kind) {
   document.querySelector('#instructions').href = 'templates/' + kind + '/README.md'
   formNav.replaceChildren()
   const current = forms.get(kind)
-  for (const [index,[id,title,ordinal]] of current.groups.entries()) {
-    const link = add(formNav,'a',title)
+  for (const [index,[id,title,ordinal,elementTag]] of current.groups.entries()) {
+    const link = add(formNav,'a')
     link.href = '#'+id
     link.dataset.step=ordinal
+    const labelWrap = add(link,'span','','nav-step-text')
+    add(labelWrap,'span',title)
+    if (elementTag) add(labelWrap,'small',elementTag,'nav-elem-tag')
     link.onclick = event => { event.preventDefault(); current.showStep(index,true) }
   }
   current.showCurrent()

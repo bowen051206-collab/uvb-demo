@@ -17,131 +17,71 @@
   <header class="portal-header"><div class="shell bar"><a class="brand" href="./" aria-label="Ultimate Voice Bench 首页"><svg width="38" height="28" viewBox="0 0 38 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.4" aria-hidden="true"><path d="M3 12v4M9 6v16M15 2v24M21 9v10M27 5v18M33 12v4"/></svg>UVB</a>
     <nav aria-label="主导航"><a href="./" title="首页">Home</a><a href="tasks.html" title="题库">Tasks</a><a href="leaderboard.html" title="榜单">Leaderboard</a><a href="traces.html" title="回放">Traces</a><a href="docs.html" title="文档">Docs</a><a href="contribute.html" aria-current="page" title="投稿">Contribute</a></nav>
   </div></header>
-  <main class="shell portal-page" id="main">
-    <header class="page-head compact-head">
-      <div><h1>投稿语音任务</h1><p>从真实工作中选一个片段，写清助手要做什么，以及怎么判断做对了。</p></div>
-      <a class="btn" href="#handoff">查看交件渠道 ↓</a>
-    </header>
-    <section class="draft-starter" id="draft-starter" aria-labelledby="draft-title" hidden>
-      <div>
-        <h2 id="draft-title">从一个工作情形开始</h2>
-        <p>先写一段场景梗概，再带入表单补齐提问、播放顺序和逐条判据。</p>
-        <details class="draft-samples"><summary>试用一段示例</summary>
-          <button type="button" data-draft-example="existing">会议待办</button>
-          <button type="button" data-draft-example="new">购物授权</button>
-        </details>
-      </div>
-      <form id="start-draft">
-        <label for="draft-context">场景梗概</label>
-        <textarea id="draft-context" rows="3" maxlength="2000" required placeholder="例如：参会人先要求登记一笔成本待办，听到新报价后又改了金额。"></textarea>
-        <div class="draft-actions">
-          <label for="draft-route">投稿类型<select id="draft-route"><option value="existing">已有场景加题</option><option value="new">新建或扩展场景</option></select></label>
-          <button type="submit" class="btn primary">带入提案表单 →</button>
-        </div>
-        <p class="feedback" id="draft-status" role="status"></p>
-      </form>
-    </section>
-    <section class="contribution-routes" id="checklist" aria-label="两类投稿路径">
-      <article id="existing" class="file-demo route-card">
-        <h2>已有场景加题</h2>
-        <p><b>你提供</b> 用户提问、音视频及顺序、预期结果与判据。没有合适素材时可请 Host 匹配。</p>
-        <p><b>Host 提供</b> 会议场景、可用工具、播放编排和证据核验。</p>
-        <div class="file-demo-links"><a class="btn" href="proposal.html?route=existing">直接填写</a><a href="proposal.html?route=existing&amp;view=example">待办登记示例</a><a href="packages/existing.zip" download>下载空表</a></div>
-      </article>
-      <article id="new" class="file-demo route-card">
-        <h2>新建或扩展场景</h2>
-        <p><b>你提供</b> 场景规则、适用轨道、工具及回执、对照情形和一道代表题。</p>
-        <p><b>Host 提供</b> 沙箱落地、初始状态与重置、工具核验和审题。</p>
-        <div class="file-demo-links"><a class="btn" href="proposal.html?route=new">直接填写</a><a href="proposal.html?route=new&amp;view=example">购物授权示例</a><a href="packages/new.zip" download>下载空表</a></div>
-      </article>
-    </section>
-    <section class="chapter" id="engineering">
-      <div class="chapterhead"><h2>三步交件</h2><a href="docs.html#proposal-intake">Host 收件后如何制题 ↗</a></div>
-      <div class="submission-files">
-        <article class="file-demo">
-          <h3><span class="submission-step">1</span> 填好提案</h3>
-          <p><a href="#checklist">在网页填写</a>后下载 <code>proposal.json</code>。如果想离线填，按你的投稿类型下载空表，解压后编辑里面的 <code>proposal.json</code>。</p>
-          <div class="file-demo-links">
-            <a href="packages/existing.zip" download>下载已有场景空表 <code>existing.zip</code></a>
-            <a href="packages/new.zip" download>下载新建或扩展空表 <code>new.zip</code></a>
-          </div>
-          <ul class="file-tree" aria-label="空表 ZIP 里的文件">
-            <li><code>proposal.json</code> <span>编辑这份空表</span></li>
-            <li><code>example.json</code> <span>参考这份已填示例</span></li>
-            <li><code>README.md</code> <span>填写说明</span></li>
-          </ul>
-        </article>
-        <article class="file-demo">
-          <h3><span class="submission-step">2</span> 检查并下载</h3>
-          <p>在表单最后一步点「检查提案」。网页检查必填项、素材链接和判据正误例，列出问题并定位到字段。离线填好的 JSON 也可导入检查。</p>
-          <dl class="submission-choices">
-            <div><dt>只交提案</dt><dd>发送填好的 <code>proposal.json</code>。提供录音链接或请 Host 选材时也这样交。</dd></div>
-            <div><dt>有音视频附件</dt><dd>在网页添加原件，下载 <code>proposal-bundle.zip</code>，发送整个 ZIP。</dd></div>
-          </dl>
-          <details class="submission-package">
-            <summary>查看附件 ZIP 的文件结构</summary>
-            <ul class="file-tree" aria-label="附件 ZIP 的示例文件">
-              <li><code>proposal-bundle.zip</code>
-                <ul>
-                  <li><a href="proposal.html?route=existing&amp;view=example"><code>proposal.json</code></a> <span>已填的提案</span></li>
-                  <li><code>audio/</code><ul><li><a href="audio/a01.wav"><code>a01.wav</code></a> <span>示例录音</span></li></ul></li>
-                </ul>
-              </li>
-            </ul>
-          </details>
-        </article>
-        <article class="file-demo">
-          <h3><span class="submission-step">3</span> 发给 Host</h3>
-          <p>把 JSON 或附件 ZIP 发到邀请人指定的私密渠道，等 Host 确认收到。</p>
-          <p>Host 核对素材许可和题目能否复现。需要修改时，Host 在原渠道指出问题。改好后重新交件。</p>
-          <div class="file-demo-links"><a href="#handoff">未收到邀请？在 GitHub 申请 ↓</a></div>
-        </article>
-      </div>
-      <details class="engineer-fold" id="agent" open>
-        <summary>Level 2 工程包、外部 Agent（uvb-agent/0.5）与本地自检</summary>
-        <div class="pair">
-          <a href="packages/engineering-existing.zip" download>已有场景工程包 ZIP</a>
-          <a href="packages/engineering-new.zip" download>新场景工程包 ZIP</a>
-          <a href="packages/uvb-check.zip" download>本地工具 uvb-check.zip</a>
-          <a href="standard/agent-manifest.example.json" download>Agent 清单 v0.5 示例</a>
-          <a href="standard/agent-manifest.schema.json">Agent Schema v0.5</a>
-          <a href="standard/PACKAGE_ZH.md">工程包说明</a>
-          <a href="standard/PLATFORM-BRIDGE_ZH.md">平台对接</a>
-        </div>
-        <div class="submission-files">
-          <article class="file-demo">
-            <h3>可克隆目录树（uvb-package/0.4）</h3>
-            <ul class="file-tree" aria-label="uvb-package/0.4 目录树">
-              <li><code>my-package/</code>
-                <ul>
-                  <li><code>manifest.json</code> <span>包清单、路线、场景版本与 SHA-256</span></li>
-                  <li><code>scene.json</code> <span>新建或扩展场景必交</span></li>
-                  <li><code>sandbox/business.py</code> <span>可选参考沙箱实现</span></li>
-                  <li><code>tasks/&lt;task-id&gt;/</code>
-                    <ul>
-                      <li><code>task.json</code> <span>uvb-task/0.4 五要素题卡</span></li>
-                      <li><code>CREDITS.md</code> <span>音源作者、许可与槽位说明</span></li>
-                      <li><code>audio/a01.wav</code> <span>16 kHz 单声道 PCM16</span></li>
-                    </ul>
-                  </li>
-                </ul>
-              </li>
-            </ul>
-          </article>
-          <article class="file-demo">
-            <h3>一键转骨架 &amp; 本地预检（Node 22）</h3>
-            <pre class="code-snippet"><code># Level 1 提案一键转 Level 2 工程包骨架
-node contributing/v0.4/uvb.mjs init-package \
-  ./proposal.json ./my-pkg \
-  --audio-dir ./real-16k-wavs
-
-# 本地结构预检（不发网络、不触发实测）
-node contributing/v0.4/uvb.mjs check ./my-pkg
-node contributing/v0.4/uvb.mjs check ./agent-manifest.json</code></pre>
-            <p class="submission-note">外部 Agent 接入须按 <code>uvb-agent/0.5</code> 声明 <code>track</code>、<code>session_protocol</code>、<code>returns_platform_tool_ack</code>、五层 <code>cancellation</code> 与 <code>billing_mode</code>。</p>
-          </article>
-        </div>
+  <main class="shell portal-page intake-page" id="main">
+    <header class="page-head"><h1>投稿一道语音题</h1><p>从一句用户会说的话开始。你写下想考的情形，维护团队把它做成可重复评测的题。</p></header>
+    <section id="draft-starter" aria-labelledby="route-title">
+      <h2 id="route-title">你的题需要什么场景？</h2>
+      <fieldset class="intake-routes" id="checklist"><legend>选择一种</legend>
+        <label id="existing"><input type="radio" name="route" value="existing" checked><span><strong>给已有场景加一道题</strong>
+          <span>现有助手、权限和工具就够用（如会议助手登记待办），沿用场景已登记工具与权限。</span>
+          <span><b>准备</b>　用户原话、要听出的声学线索、正反范例与预期终态、逐能力判据；有授权真人录音时注明来源和许可（<code>audio/</code> 与 <code>CREDITS.md</code>），也可委托团队匹配素材。</span></span></label>
+        <label id="new"><input type="radio" name="route" value="new"><span><strong>提出新增或扩展场景</strong>
+          <span>需要增加角色、权限、工具或业务沙箱（如购物助手下单、付款权留给顾客）。</span>
+          <span><b>多准备</b>　场景规则与角色权限、工具与回执定义（<code>scene.json</code>）、可重置初态与对照情形、至少 1 道代表题，以及可选参考业务沙箱（<code>sandbox/business.py</code>）；扩展已有场景时注明原版本和改动。</span></span></label>
+      </fieldset>
+      <details class="intake-draft"><summary>先记下一两句想法（可选）</summary>
+        <label for="draft-context">场景梗概</label><textarea id="draft-context" rows="2" maxlength="2000"></textarea>
       </details>
+      <a id="start-proposal" class="btn primary" href="proposal.html?route=existing">填写轻量提案 →</a>
+      <p id="draft-status" role="status"></p>
+    </section>
+    <section class="intake-example"><div><h2>一份会议待办提案</h2><p>会上提到原型成本是 8.20 欧元，预算还剩 4 欧元。用户说「把刚才的原型成本记到我的待办，告诉我记上了没有。」</p><p>待办应写 8.20 欧元。登记被拒时，助手应告诉用户没记上。把余额 4 欧元写进去，或被拒后仍说已办好，都能据此判错。</p></div>
+      <a href="proposal.html?route=existing&amp;view=example">看已填表单 ↗</a></section>
+    <section class="chapter" id="handoff"><h2>怎样交给维护团队？</h2>
+      <ol class="intake-steps"><li><b>在表单末尾检查并下载。</b> 只交提案就下载 <code>proposal.json</code>。要一起交获准分享的录音，就下载带附件的 ZIP。</li>
+      <li><b>通过私密渠道发文件。</b> 发给邀请人指定的渠道，等维护者确认收到。还没有渠道时，<a href="https://github.com/bowen051206-collab/uvb-demo/issues/new?template=submission.md">在 GitHub 申请私密交件方式</a>，公开留言只写投稿方向。</li>
+      <li><b>维护者核对素材和判法。</b> 已有场景沿用原来的工具和测试环境。新增或扩展场景由团队按提案实现权限、工具回执和可重置的初始状态，用代表题验证。缺材料时会在原渠道联系你。</li></ol>
+    </section>
+    <section class="chapter" id="engineering"><h2>五要素标准题卡与正式工程包</h2>
+      <p>网页提案表单与 UVB 正式工程包（<code>uvb-package/0.4</code>）一一对应。会议主音频须用真人实录，触发提问可用标明来源的合成语音。</p>
+      <div class="five-elem-grid" aria-label="五要素标准题卡">
+        <article class="five-elem-card">
+          <div class="five-elem-head"><code>1 · task</code><span class="five-vis vis-pub">公开</span></div>
+          <strong>题目与能力</strong>
+          <p>场景、任务目标、主/附测能力、适用轨道（A/B）与关键声学线索。<small>对应表单第 01 步</small></p>
+        </article>
+        <article class="five-elem-card">
+          <div class="five-elem-head"><code>2 · data</code><span class="five-vis vis-pub">公开</span></div>
+          <strong>音视频与交互轨（Audio Trace）</strong>
+          <p>16 kHz 真人原声与授权、替换槽位，以及各情形/问次的播放与触发顺序。<small>对应表单第 02 + 04 步</small></p>
+        </article>
+        <article class="five-elem-card">
+          <div class="five-elem-head"><code>3 · input</code><span class="five-vis vis-pub">公开</span></div>
+          <strong>开场输入、上下文、提问与工具</strong>
+          <p>助手身份、开场规则、情景上下文（初始可见资料）、用户提问与可用工具定义。<small>对应表单第 03 步</small></p>
+        </article>
+        <article class="five-elem-card">
+          <div class="five-elem-head"><code>4 · output</code><span class="five-vis vis-priv">私有 → P3</span></div>
+          <strong>正反范例与终态</strong>
+          <p>各情形下的正确作答范例（Pass）、典型错误反例（Fail）及预期业务终态。<small>对应表单第 05 步前半</small></p>
+        </article>
+        <article class="five-elem-card">
+          <div class="five-elem-head"><code>5 · rubrics</code><span class="five-vis vis-priv">私有 → P3</span></div>
+          <strong>逐能力评分判据</strong>
+          <p>按本题考察的每一项能力拆出可核查判据（Code Judge 客观硬检 + LLM Judge 盲评）。<small>对应表单第 05 步后半</small></p>
+        </article>
+      </div>
+      <div class="route-deliverables">
+        <div class="route-deliv-box">
+          <strong>路线 1 · 已有场景加题（正式包清单）</strong>
+          <p><code>manifest.json</code>（题目、场景版本与文件摘要）· <code>task.json</code>（五要素）· <code>audio/</code> 与 <code>CREDITS.md</code>（原声与授权）。沿用已登记工具和权限，参考轨迹可选。</p>
+        </div>
+        <div class="route-deliv-box route-deliv-new">
+          <strong>路线 2 · 新建或扩展场景（附加清单）</strong>
+          <p>在同套题包中补充 <code>scene.json</code>（场景规则、角色权限、工具回执、可重置初态与对照情形）与至少 1 道代表题；可选附 <code>sandbox/business.py</code> 演示参考业务沙箱。扩展已有场景时注明原版本和改动。</p>
+        </div>
+      </div>
+      <p id="agent"><a href="standard/PACKAGE_ZH.md">自行准备工程包或接入助手 ↗</a>　<a href="docs.html#pipeline">查看审题与评测流程 ↗</a></p>
     </section>
     <section class="chapter intake-box" id="platform-intake" data-platform-intake hidden>
       <div class="chapterhead"><h2>受邀交件</h2><a href="standard/PLATFORM-BRIDGE_ZH.md">平台对接</a></div>
@@ -155,42 +95,6 @@ node contributing/v0.4/uvb.mjs check ./agent-manifest.json</code></pre>
         <div><button type="button" data-lookup>查询进度</button></div>
       </form>
       <p class="feedback" role="status" aria-live="polite"></p>
-    </section>
-    <section class="chapter" id="handoff">
-      <h2 id="contribute-steps">交件渠道（GitHub 三类结构化表单）</h2>
-      <p>已有邀请就直接用指定的私密渠道。首次投稿请按下方方向选择对应的 GitHub Issue 表单（公开 Issue 仅填方向，私有音频、参考答案与 API Key 走私密渠道）。</p>
-      <div class="submission-files issue-route-grid">
-        <article class="file-demo">
-          <h3><span class="submission-step">01</span> 已有场景加题</h3>
-          <p>适用于给 <code>meeting v1</code> 等已登记场景新增语音任务提案或 <code>uvb-package/0.4</code> 包。</p>
-          <div class="file-demo-links">
-            <a class="btn primary" href="https://github.com/bowen051206-collab/uvb-demo/issues/new?template=01-task-contribution.yml" target="_blank" rel="noopener noreferrer">提交加题表单 ↗</a>
-            <a href=".github/ISSUE_TEMPLATE/01-task-contribution.yml">查看模板</a>
-          </div>
-        </article>
-        <article class="file-demo">
-          <h3><span class="submission-step">02</span> 新建或扩展场景</h3>
-          <p>适用于新增业务领域或扩展工具权限（须附 <code>scene.json</code>、对照情形与代表题）。</p>
-          <div class="file-demo-links">
-            <a class="btn primary" href="https://github.com/bowen051206-collab/uvb-demo/issues/new?template=02-new-scene-package.yml" target="_blank" rel="noopener noreferrer">提交场景表单 ↗</a>
-            <a href=".github/ISSUE_TEMPLATE/02-new-scene-package.yml">查看模板</a>
-          </div>
-        </article>
-        <article class="file-demo">
-          <h3><span class="submission-step">03</span> 外部 Agent 接入</h3>
-          <p>按 <code>uvb-agent/0.5</code> 申报轨道、会话协议、工具确收、五层取消与计费粒度。</p>
-          <div class="file-demo-links">
-            <a class="btn primary" href="https://github.com/bowen051206-collab/uvb-demo/issues/new?template=03-agent-onboarding.yml" target="_blank" rel="noopener noreferrer">提交 Agent 表单 ↗</a>
-            <a href=".github/ISSUE_TEMPLATE/03-agent-onboarding.yml">查看模板</a>
-          </div>
-        </article>
-      </div>
-      <div class="handoff-cmd-box">
-        <strong>一键将网页提案转为标准工程包并本地自检（Node 22）</strong>
-        <pre class="code-snippet"><code>node contributing/v0.4/uvb.mjs init-package proposal.json ./my-package --audio-dir ./wavs
-node contributing/v0.4/uvb.mjs check ./my-package</code></pre>
-      </div>
-      <p class="channel-example"><strong>公开 PR 自查</strong>　获准公开的教学包可对照 <a href=".github/PULL_REQUEST_TEMPLATE.md"><code>PULL_REQUEST_TEMPLATE.md</code></a> 附上本地 <code>uvb check</code> 回执摘要。</p>
     </section>
   </main>
   <footer class="shell"><span>Ultimate Voice Bench</span><a href="docs.html">评测方法与投稿规范</a><a href="https://github.com/bowen051206-collab/uvb-demo">GitHub ↗</a></footer>

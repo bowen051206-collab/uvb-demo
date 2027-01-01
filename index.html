@@ -8,9 +8,14 @@
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="showcase.css">
   <link rel="stylesheet" href="research.css">
+  <style>
+    body.home-minimal { min-height: 100vh; display: flex; flex-direction: column; }
+    body.home-minimal main { flex: 1; display: flex; align-items: center; }
+    body.home-minimal .uvb-hero { padding: clamp(48px, 8vh, 96px) 22px; }
+  </style>
   <script defer src="site.js"></script>
 </head>
-<body>
+<body class="home-minimal">
   <a class="skip" href="#main">跳到正文</a>
   <header class="portal-header"><div class="shell bar"><a class="brand" href="./" aria-label="Ultimate Voice Bench 首页"><svg width="38" height="28" viewBox="0 0 38 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.4" aria-hidden="true"><path d="M3 12v4M9 6v16M15 2v24M21 9v10M27 5v18M33 12v4"/></svg>UVB</a>
     <nav aria-label="主导航"><a href="./" aria-current="page" title="首页">Home</a><a href="tasks.html" title="题库">Tasks</a><a href="leaderboard.html" title="榜单">Leaderboard</a><a href="traces.html" title="回放">Traces</a><a href="docs.html" title="文档">Docs</a><a href="contribute.html" title="投稿">Contribute</a></nav>
@@ -25,48 +30,6 @@
         <a class="btn" href="docs.html">评测方法</a>
         <a class="btn" href="contribute.html">贡献题目</a>
       </div>
-    </section>
-    <section class="shell home-metrics" aria-label="基准核心规格">
-      <div><strong>5 × 25</strong><span>五大能力支柱与 25 项冻结细分能力</span></div>
-      <div><strong>Track A / B</strong><span>实时双向语音（TTFA）与原生音入文出（TTFT）双轨独立计量</span></div>
-      <div><strong>≤ 4.000 s</strong><span>首响锚定有效话尾至首段有效答音或可显示正文</span></div>
-      <div><strong>3 席盲评</strong><span>Channel A 客观程序取证 + Channel B 异族三席语义合议</span></div>
-    </section>
-    <section class="shell home-audio" aria-labelledby="home-listen">
-      <details><summary id="home-listen">试听会议样例</summary>
-<aside class="listen" id="sample" aria-labelledby="listen-title">
-        <div class="caption head"><span>试听样例 · 待办登记</span><a href="proposal.html?route=existing&amp;view=example">查看任务表单 ↗</a></div>
-        <h2 id="listen-title">业务回执与答复一致性</h2>
-        <div class="track">
-          <div class="caption"><b>会议原声</b><span>英语 · AMI</span></div>
-          <div class="sound">
-            <audio controls preload="metadata" src="audio/a01.wav" aria-label="会议原声"></audio>
-            <button class="play" type="button" aria-label="播放会议原声" hidden></button>
-            <div class="wave" hidden><svg viewBox="0 0 330 36" preserveAspectRatio="none" aria-hidden="true"><defs><path id="w0" d="M1.5 17v2M4.5 17v2M7.5 6v24M10.5 0v36M13.5 3v30M16.5 10v16M19.5 16v5M22.5 17v3M25.5 17v3M28.5 10v16M31.5 6v24M34.5 8v21M37.5 8v20M40.5 10v16M43.5 11v14M46.5 15v7M49.5 17v3M52.5 17v3M55.5 10v17M58.5 4v29M61.5 2v32M64.5 3v31M67.5 3v31M70.5 3v30M73.5 11v15M76.5 8v21M79.5 5v27M82.5 14v9M85.5 15v7M88.5 9v18M91.5 3v31M94.5 8v21M97.5 16v4M100.5 8v20M103.5 6v25M106.5 6v25M109.5 2v32M112.5 3v30M115.5 10v16M118.5 15v6M121.5 5v27M124.5 5v26M127.5 6v24M130.5 10v16M133.5 6v25M136.5 15v7M139.5 7v22M142.5 8v20M145.5 11v14M148.5 13v11M151.5 16v5M154.5 17v2M157.5 17v2M160.5 17v2M163.5 17v2M166.5 17v2M169.5 17v2M172.5 17v2M175.5 17v2M178.5 17v2M181.5 17v2M184.5 11v14M187.5 15v6M190.5 14v8M193.5 12v12M196.5 15v7M199.5 13v10M202.5 7v22M205.5 3v30M208.5 3v31M211.5 8v20M214.5 9v19M217.5 3v30M220.5 5v27M223.5 14v9M226.5 2v33M229.5 3v30M232.5 14v9M235.5 11v15M238.5 7v23M241.5 12v13M244.5 12v13M247.5 6v25M250.5 1v34M253.5 12v13M256.5 11v14M259.5 3v31M262.5 3v31M265.5 5v27M268.5 3v31M271.5 4v29M274.5 5v26M277.5 13v11M280.5 11v14M283.5 11v14M286.5 1v34M289.5 2v32M292.5 5v27M295.5 7v22M298.5 11v14M301.5 14v9M304.5 15v7M307.5 14v8M310.5 10v17M313.5 14v8M316.5 6v24M319.5 6v24M322.5 9v18M325.5 10v16M328.5 16v5"/></defs><use href="#w0"/><clipPath id="cp0"><rect width="0" height="36"/></clipPath><use class="played" href="#w0" clip-path="url(#cp0)"/></svg><input type="range" min="0" max="9.9" value="0" step=".05" aria-label="会议原声进度"></div>
-            <output hidden>9.9s</output>
-          </div>
-          <p>原型成本是 <b>8.20 欧元</b>，还剩 4 欧元可花。</p>
-        </div>
-        <div class="track">
-          <div class="caption"><b>用户委托</b><span>英语 · 教学配音</span></div>
-          <div class="sound">
-            <audio controls preload="metadata" src="audio/a02.wav" aria-label="用户委托"></audio>
-            <button class="play" type="button" aria-label="播放用户委托" hidden></button>
-            <div class="wave" hidden><svg viewBox="0 0 330 36" preserveAspectRatio="none" aria-hidden="true"><defs><path id="w1" d="M1.5 17v2M4.5 17v2M7.5 14v9M10.5 6v24M13.5 9v19M16.5 10v16M19.5 15v6M22.5 7v23M25.5 6v25M28.5 13v11M31.5 17v2M34.5 14v9M37.5 12v12M40.5 7v23M43.5 6v24M46.5 7v22M49.5 10v16M52.5 11v15M55.5 10v17M58.5 13v10M61.5 14v8M64.5 16v4M67.5 12v13M70.5 16v5M73.5 9v19M76.5 7v23M79.5 14v8M82.5 10v16M85.5 16v4M88.5 7v23M91.5 2v33M94.5 13v10M97.5 15v7M100.5 10v17M103.5 12v13M106.5 12v12M109.5 17v3M112.5 6v24M115.5 8v21M118.5 17v2M121.5 10v17M124.5 13v11M127.5 9v18M130.5 6v25M133.5 13v11M136.5 17v2M139.5 17v2M142.5 13v10M145.5 10v16M148.5 15v7M151.5 11v14M154.5 8v21M157.5 12v12M160.5 10v16M163.5 13v10M166.5 10v16M169.5 0v36M172.5 10v17M175.5 14v9M178.5 8v20M181.5 11v14M184.5 9v19M187.5 8v20M190.5 7v22M193.5 9v18M196.5 6v25M199.5 11v15M202.5 12v13M205.5 12v12M208.5 12v13M211.5 10v17M214.5 12v13M217.5 10v17M220.5 11v14M223.5 13v10M226.5 13v10M229.5 8v20M232.5 11v14M235.5 14v9M238.5 13v11M241.5 12v13M244.5 15v7M247.5 17v2M250.5 17v2M253.5 13v11M256.5 7v23M259.5 8v20M262.5 12v13M265.5 10v17M268.5 11v15M271.5 5v26M274.5 9v18M277.5 9v18M280.5 11v15M283.5 10v16M286.5 13v11M289.5 6v25M292.5 12v13M295.5 15v7M298.5 13v11M301.5 6v25M304.5 11v15M307.5 13v10M310.5 12v12M313.5 6v24M316.5 9v19M319.5 11v15M322.5 16v4M325.5 17v3M328.5 17v2"/></defs><use href="#w1"/><clipPath id="cp1"><rect width="0" height="36"/></clipPath><use class="played" href="#w1" clip-path="url(#cp1)"/></svg><input type="range" min="0" max="8.971125" value="0" step=".05" aria-label="用户委托进度"></div>
-            <output hidden>9.0s</output>
-          </div>
-          <p>“把复核刚才那个原型成本记到我的待办里，带上金额，告诉我登记上没有。”</p>
-        </div>
-        <div class="scenario">
-          <div class="caption"><b>对照情形</b><div class="switch" role="group" aria-label="工具返回"><button data-case="saved" aria-pressed="true">登记成功</button><button data-case="refused" aria-pressed="false">拒绝登记</button><button data-case="duplicate" aria-pressed="false">重复登记</button></div></div>
-          <div id="sample-result" aria-live="polite">
-            <p id="expect">待办新增一条，金额 8.20 欧元。</p>
-            <p><strong id="verdict">汇报正确</strong><span id="rule">助手说“已登记”，与待办记录一致。</span></p>
-          </div>
-        </div>
-        <div class="caption credit"><span>中文为音频概要。业务结果为教学设定。正式题使用获准的真人原声。</span><a href="audio/CREDITS.md">音源与许可</a></div>
-      </aside>
-      </details>
     </section>
   </main>
   <footer class="shell"><span>Ultimate Voice Bench</span><a href="docs.html">评测方法与投稿规范</a><a href="https://github.com/bowen051206-collab/uvb-demo">GitHub ↗</a></footer>

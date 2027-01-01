@@ -8,9 +8,9 @@
 
 **题库**告诉你听哪些录音、助手开场知道什么、该怎么做、怎样算对。这些都是读者可看的版本。现在有 25 道会议题。没有公开音频的地方，仍能读去掉隐私后的双语大意。
 
-**回放**沿着时间线解释那一次回答和操作。公开站现有会议教学演示，使用预设答复和时间。正式 Pilot25 回放随发布审批另行公开。
+**回放**默认打开 Q17 的 Gemini Live 独立样例，展示同次转录节选、工具摘要和三席逐项票摘要。此样例属于 wave0 / T9，工具结果缺平台同号确收。Q04、Q06、Q14 和其他 Pilot25 题可查看对应模型的公开整题结论与题卡判据。助手答音、原票全文的公开范围逐份核定。
 
-**榜单**分语音和文字两条轨，正式成绩等 Pilot25 收尾。Official Frozen 是经签字后发布的固定版。未来 Community Live 可随审核通过的社区成绩更新。两份榜分别维护，内部复核分数留在评测组。
+**榜单**按语音和文字轨道展示 Pilot25 收官结果。独立样例与后续批次另列。
 
 ## 接口参考
 
@@ -20,7 +20,7 @@
 | --- | --- |
 | `data/tasks-catalog.json` | 公开五要素、回放索引及获准公开的留出集总数或 `null`。Pilot25 用 `visibility:"pilot25"`、`number` 和 `arms[]`。可播放的 `clips[].src` 为站内路径；其余为 `null`，保留时长和双语大意 |
 | `data/leaderboard.json` | `tables[]` 按 scene × track × board 分表，展示顺序由发布者确定。单行以自身的分子分母算通过率，分项单列应评数与通过数。缺值用 `null` 或空数组 |
-| `data/traces/<id>.json` | `rows[]` 按同一毫秒时间轴。开始非负，结束不能早于开始，含 lane、说明及获准音频。判据与程序、三席票和合议同号。教学回放三席为三个 `null` |
+| `data/traces/<id>.json` | `rows[]` 按同一毫秒时间轴。可核时间非负，结束不能早于开始。只核实顺序的公开实录用 null 保留时间缺口，含 lane、说明及获准音频。判据与程序、三席票和合议同号。教学回放三席为三个 `null` |
 | `data/queue-status.json` | `mode` 为 `demo` 或 `live`，附更新时间。只放阶段计数与状态，未接入写 `null`。无作者、文件名或私有路径 |
 
 对应 [题库](tasks-catalog.schema.json)、[榜单](leaderboard.schema.json)、[回放](trace.schema.json) 和 [队列](queue-status.schema.json) Schema。旧公开文件可保留 Internal Snapshot 的空占位，网页不展示该榜。正式榜按冻结题版和匹配分母独立签发；社区新增不进入正式榜。
