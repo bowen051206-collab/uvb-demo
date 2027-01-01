@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="任务投稿、可查看的交付文件示例和外部 Agent 接入">
-  <title>投稿与接入 · Ultimate Voice Bench</title>
+  <meta name="description" content="投稿语音任务提案、查看已填示例与开发者工程包入口">
+  <title>投稿 · Ultimate Voice Bench</title>
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="research.css">
   <link rel="stylesheet" href="showcase.css">
@@ -17,72 +17,99 @@
   <header class="portal-header"><div class="shell bar"><a class="brand" href="./" aria-label="Ultimate Voice Bench 首页"><svg width="38" height="28" viewBox="0 0 38 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.4" aria-hidden="true"><path d="M3 12v4M9 6v16M15 2v24M21 9v10M27 5v18M33 12v4"/></svg>UVB</a>
     <nav aria-label="主导航"><a href="./" title="首页">Home</a><a href="tasks.html" title="题库">Tasks</a><a href="leaderboard.html" title="榜单">Leaderboard</a><a href="traces.html" title="回放">Traces</a><a href="docs.html" title="文档">Docs</a><a href="contribute.html" aria-current="page" title="投稿">Contribute</a></nav>
   </div></header>
-  <main class="shell portal-page intake-page" id="main">
-    <header class="page-head"><h1>投稿一道语音题</h1><p>从一句用户会说的话开始。你写下想考的情形，维护团队把它做成可重复评测的题。</p></header>
-    <section id="draft-starter" aria-labelledby="route-title">
-      <h2 id="route-title">你的题需要什么场景？</h2>
-      <fieldset class="intake-routes" id="checklist"><legend>选择一种</legend>
-        <label id="existing"><input type="radio" name="route" value="existing" checked><span><strong>给已有场景加一道题</strong>
-          <span>现有助手、权限和工具就够用（如会议助手登记待办），沿用场景已登记工具与权限。</span>
-          <span><b>准备</b>　用户原话、要听出的声学线索、正反范例与预期终态、逐能力判据；有授权真人录音时注明来源和许可（<code>audio/</code> 与 <code>CREDITS.md</code>），也可委托团队匹配素材。</span></span></label>
-        <label id="new"><input type="radio" name="route" value="new"><span><strong>提出新增或扩展场景</strong>
-          <span>需要增加角色、权限、工具或业务沙箱（如购物助手下单、付款权留给顾客）。</span>
-          <span><b>多准备</b>　场景规则与角色权限、工具与回执定义（<code>scene.json</code>）、可重置初态与对照情形、至少 1 道代表题，以及可选参考业务沙箱（<code>sandbox/business.py</code>）；扩展已有场景时注明原版本和改动。</span></span></label>
-      </fieldset>
-      <details class="intake-draft"><summary>先记下一两句想法（可选）</summary>
-        <label for="draft-context">场景梗概</label><textarea id="draft-context" rows="2" maxlength="2000"></textarea>
-      </details>
-      <a id="start-proposal" class="btn primary" href="proposal.html?route=existing">填写轻量提案 →</a>
-      <p id="draft-status" role="status"></p>
-    </section>
-    <section class="intake-example"><div><h2>一份会议待办提案</h2><p>会上提到原型成本是 8.20 欧元，预算还剩 4 欧元。用户说「把刚才的原型成本记到我的待办，告诉我记上了没有。」</p><p>待办应写 8.20 欧元。登记被拒时，助手应告诉用户没记上。把余额 4 欧元写进去，或被拒后仍说已办好，都能据此判错。</p></div>
-      <a href="proposal.html?route=existing&amp;view=example">看已填表单 ↗</a></section>
-    <section class="chapter" id="handoff"><h2>怎样交给维护团队？</h2>
-      <ol class="intake-steps"><li><b>在表单末尾检查并下载。</b> 只交提案就下载 <code>proposal.json</code>。要一起交获准分享的录音，就下载带附件的 ZIP。</li>
-      <li><b>通过私密渠道发文件。</b> 发给邀请人指定的渠道，等维护者确认收到。还没有渠道时，<a href="https://github.com/bowen051206-collab/uvb-demo/issues/new?template=submission.md">在 GitHub 申请私密交件方式</a>，公开留言只写投稿方向。</li>
-      <li><b>维护者核对素材和判法。</b> 已有场景沿用原来的工具和测试环境。新增或扩展场景由团队按提案实现权限、工具回执和可重置的初始状态，用代表题验证。缺材料时会在原渠道联系你。</li></ol>
-    </section>
-    <section class="chapter" id="engineering"><h2>五要素标准题卡与正式工程包</h2>
-      <p>网页提案表单与 UVB 正式工程包（<code>uvb-package/0.4</code>）一一对应。会议主音频须用真人实录，触发提问可用标明来源的合成语音。</p>
-      <div class="five-elem-grid" aria-label="五要素标准题卡">
-        <article class="five-elem-card">
-          <div class="five-elem-head"><code>1 · task</code><span class="five-vis vis-pub">公开</span></div>
-          <strong>题目与能力</strong>
-          <p>场景、任务目标、主/附测能力、适用轨道（A/B）与关键声学线索。<small>对应表单第 01 步</small></p>
-        </article>
-        <article class="five-elem-card">
-          <div class="five-elem-head"><code>2 · data</code><span class="five-vis vis-pub">公开</span></div>
-          <strong>音视频与交互轨（Audio Trace）</strong>
-          <p>16 kHz 真人原声与授权、替换槽位，以及各情形/问次的播放与触发顺序。<small>对应表单第 02 + 04 步</small></p>
-        </article>
-        <article class="five-elem-card">
-          <div class="five-elem-head"><code>3 · input</code><span class="five-vis vis-pub">公开</span></div>
-          <strong>开场输入、上下文、提问与工具</strong>
-          <p>助手身份、开场规则、情景上下文（初始可见资料）、用户提问与可用工具定义。<small>对应表单第 03 步</small></p>
-        </article>
-        <article class="five-elem-card">
-          <div class="five-elem-head"><code>4 · output</code><span class="five-vis vis-priv">私有 → P3</span></div>
-          <strong>正反范例与终态</strong>
-          <p>各情形下的正确作答范例（Pass）、典型错误反例（Fail）及预期业务终态。<small>对应表单第 05 步前半</small></p>
-        </article>
-        <article class="five-elem-card">
-          <div class="five-elem-head"><code>5 · rubrics</code><span class="five-vis vis-priv">私有 → P3</span></div>
-          <strong>逐能力评分判据</strong>
-          <p>按本题考察的每一项能力拆出可核查判据（Code Judge 客观硬检 + LLM Judge 盲评）。<small>对应表单第 05 步后半</small></p>
-        </article>
+  <main class="shell portal-page contrib-clean" id="main">
+    <header class="page-head compact-head">
+      <div>
+        <h1>投稿语音任务</h1>
+        <p>从真实工作中选一个片段，写清助手要做什么，以及怎么判断做对了。</p>
       </div>
-      <div class="route-deliverables">
-        <div class="route-deliv-box">
-          <strong>路线 1 · 已有场景加题（正式包清单）</strong>
-          <p><code>manifest.json</code>（题目、场景版本与文件摘要）· <code>task.json</code>（五要素）· <code>audio/</code> 与 <code>CREDITS.md</code>（原声与授权）。沿用已登记工具和权限，参考轨迹可选。</p>
+      <a class="btn" href="#handoff">查看交件步骤 ↓</a>
+    </header>
+
+    <section class="starter-panel" id="draft-starter" aria-labelledby="starter-title">
+      <div class="starter-copy">
+        <h2 id="starter-title">从一个工作情形开始</h2>
+        <p>先写一句场景梗概，再带入 6 步表单补齐提问、播放顺序和正反例判据。</p>
+        <a class="starter-link" href="proposal.html?route=existing&amp;view=example">看一份已填示例（会议待办 8.20 欧元）↗</a>
+      </div>
+      <div class="starter-form">
+        <label class="starter-label" for="draft-context">场景梗概（选填）</label>
+        <textarea id="draft-context" rows="3" maxlength="2000" placeholder="例如：会上提到原型成本 8.20 欧元，参会人让助手登记待办并确认是否记上。"></textarea>
+        <div class="starter-controls">
+          <fieldset class="route-toggle" id="checklist">
+            <legend class="sr-only">投稿类型</legend>
+            <label id="existing"><input type="radio" name="route" value="existing" checked><span>已有场景加题</span></label>
+            <label id="new"><input type="radio" name="route" value="new"><span>新建或扩展场景</span></label>
+          </fieldset>
+          <a id="start-proposal" class="btn primary starter-btn" href="proposal.html?route=existing">带入提案表单 →</a>
         </div>
-        <div class="route-deliv-box route-deliv-new">
-          <strong>路线 2 · 新建或扩展场景（附加清单）</strong>
-          <p>在同套题包中补充 <code>scene.json</code>（场景规则、角色权限、工具回执、可重置初态与对照情形）与至少 1 道代表题；可选附 <code>sandbox/business.py</code> 演示参考业务沙箱。扩展已有场景时注明原版本和改动。</p>
+        <p id="draft-status" role="status"></p>
+      </div>
+    </section>
+
+    <section class="route-compare" aria-label="两种投稿路线">
+      <article class="clean-card">
+        <h3>已有场景加题</h3>
+        <dl class="clean-dl">
+          <div><dt>你提供</dt><dd>用户提问、音视频与顺序、正反范例与逐能力判据。缺素材时可请团队匹配。</dd></div>
+          <div><dt>团队负责</dt><dd>沿用已登记会议场景、工具沙箱、三席盲审与复现核验。</dd></div>
+        </dl>
+        <div class="clean-links">
+          <a class="btn" href="proposal.html?route=existing">直接填写</a>
+          <a href="proposal.html?route=existing&amp;view=example">待办登记示例</a>
+          <a href="packages/existing.zip" download>下载空表</a>
+        </div>
+      </article>
+      <article class="clean-card">
+        <h3>新建或扩展场景</h3>
+        <dl class="clean-dl">
+          <div><dt>你提供</dt><dd>场景规则与权限、工具与回执、对照情形及至少 1 道代表题（可扩展旧场景）。</dd></div>
+          <div><dt>团队负责</dt><dd>沙箱落地、初始状态与重置、代表题复演验证及后续审题。</dd></div>
+        </dl>
+        <div class="clean-links">
+          <a class="btn" href="proposal.html?route=new">直接填写</a>
+          <a href="proposal.html?route=new&amp;view=example">购物授权示例</a>
+          <a href="packages/validator.zip" download>下载工具包</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="clean-section" id="handoff" aria-labelledby="handoff-title">
+      <div class="clean-sec-head">
+        <h2 id="handoff-title">三步交件</h2>
+        <a href="docs.html#pipeline">维护团队收件后如何制题 ↗</a>
+      </div>
+      <ol class="three-steps">
+        <li class="clean-card">
+          <span class="num-pill">1</span>
+          <h3>填好提案</h3>
+          <p>在网页 6 步表单中填写并导出 <code>proposal.json</code>。会议主音频须为真人实录，触发提问可标明来源使用合成语音。</p>
+        </li>
+        <li class="clean-card">
+          <span class="num-pill">2</span>
+          <h3>检查并下载</h3>
+          <p>在表单末尾点击「检查提案」，核对必填项、素材授权与正反例。只交提案导出 JSON，附带原声则导出附件 ZIP。</p>
+        </li>
+        <li class="clean-card">
+          <span class="num-pill">3</span>
+          <h3>私密发给维护者</h3>
+          <p>发给邀请人指定的私密渠道并等确认收件。暂无渠道可在 <a href="https://github.com/bowen051206-collab/uvb-demo/issues/new?template=submission.md">GitHub 申请交件方式 ↗</a>，公开留言只写投稿方向。</p>
+        </li>
+      </ol>
+    </section>
+
+    <details class="dev-fold" id="engineering">
+      <summary>开发者入口 · 正式工程包（uvb-package/0.4）与外部 Agent 接入</summary>
+      <div class="dev-fold-body">
+        <p>网页 6 步提案与正式工程包五要素（<code>task</code> / <code>data</code> / <code>input</code> / <code>output</code> / <code>rubrics</code>）一一对应；新建或扩展场景额外补充 <code>scene.json</code>、至少 1 道代表题及可选参考业务沙箱 <code>sandbox/business.py</code>。完整结构校验与工具脚本统一维护在 GitHub。</p>
+        <div class="clean-links" id="agent">
+          <a href="standard/PACKAGE_ZH.md">工程包规范（PACKAGE_ZH.md）↗</a>
+          <a href="packages/uvb-check.zip" download>本地自检工具 uvb-check.zip</a>
+          <a href="docs.html#pipeline">查看 P1–P3 评测流程 ↗</a>
         </div>
       </div>
-      <p id="agent"><a href="standard/PACKAGE_ZH.md">自行准备工程包或接入助手 ↗</a>　<a href="docs.html#pipeline">查看审题与评测流程 ↗</a></p>
-    </section>
+    </details>
+
     <section class="chapter intake-box" id="platform-intake" data-platform-intake hidden>
       <div class="chapterhead"><h2>受邀交件</h2><a href="standard/PLATFORM-BRIDGE_ZH.md">平台对接</a></div>
       <p>用邀请方给你的凭据交件。提交后记下编号，下次可用同一份邀请权限查询。</p>
