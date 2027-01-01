@@ -100,7 +100,7 @@ function cleanupAudio() {
 
 function toBlobUrl(src, cache) {
   if (!src) return null
-  if (!src.startsWith('data:')) return relativeSource(src, 'wav')
+  if (!src.startsWith('data:')) return relativeSource(src, /\.mp3$/i.test(src) ? 'mp3' : 'wav')
   const key = src.slice(0, 64) + ':' + src.length
   if (cache.has(key)) return cache.get(key)
   const comma = src.indexOf(',')
@@ -492,6 +492,10 @@ async function openReader() {
   }
 
   async function fetchCaseArchive(qNum, caseId, wholeByModel) {
+    try {
+      const staticRes = await fetch('data/pilot25-cases/' + encodeURIComponent(caseId) + '.json', {credentials: 'omit', cache: 'no-cache'})
+      if (staticRes.ok) return await staticRes.json()
+    } catch { /* fallback to local preview server if static case unavailable */ }
     if (local?.cases) {
       const res = await fetch('_preview/case?' + new URLSearchParams({question: qNum, arm: caseId}), {credentials: 'omit', cache: 'no-store'})
       if (res.ok) return await res.json()
@@ -604,10 +608,8 @@ async function openReader() {
       currentQ17Sample = q17Trace
       paintCurrent()
       statusEl.textContent = caseData
-        ? '已加载本机冻结评审档案（' + t.number + ' · ' + arm.label + ' · 实测音频与三席原票均可直接核查）。'
-        : (t.number === 'Q19' && local?.replays
-            ? '注：当前本机档案未收录 Q19，下方展示已公开的题卡、音频、判据与收官整题结论。'
-            : '当前展示公开站核准题卡、公开原声与 Pilot25 收官整题结论（本机挂载评审档案后可听四家实测答音与三席原票）。')
+        ? '已加载 Pilot25 冻结实测档案（' + t.number + ' · ' + arm.label + ' · 四家实测时间轴、答复音文、工具回执与三席评审均可直接查看）。'
+        : '暂时缺少该情形的实测档案，下方展示公开题卡与收官整题结论。'
     } catch {
       if (turn === generation) statusEl.textContent = '读取该题数据失败，请切换题目或刷新页面。'
     }
@@ -1301,7 +1303,7 @@ async function openReader() {
             }
             const votes = (seat.originals || []).flatMap(orig =>
               (orig.votes || [])
-                .filter(v => v.claim_id === rule.key || (rule.old && v.claim_id === rule.old))
+                .filter(v => v.claim_id === rule.key || (rule.old && v.claim_id === rule.old) || (typeof v.claim_id === 'string' && v.claim_id.startsWith(rule.key + '_')))
                 .map(v => ({vote: v, orig}))
             )
             if (!votes.length) {

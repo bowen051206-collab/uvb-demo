@@ -11,7 +11,7 @@ if (!archive) throw Error('Usage: node scripts/preview-replays.mjs <ReviewCurren
 const page = await readFile(archive, 'utf8')
 const snapshot = archiveReader.readArchive(page)
 const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8',
-  '.json':'application/json','.wav':'audio/wav','.zip':'application/zip','.md':'text/plain; charset=utf-8','.py':'text/plain; charset=utf-8'}
+  '.json':'application/json','.wav':'audio/wav','.mp3':'audio/mpeg','.zip':'application/zip','.md':'text/plain; charset=utf-8','.py':'text/plain; charset=utf-8'}
 const origin = 'http://127.0.0.1:8791'
 const prefix = '/uvb-demo/'
 
@@ -49,7 +49,7 @@ const server = createServer(async (req,res) => {
       body = JSON.stringify(obj)
       type = types['.json']
     } else {
-      if (!/^(?:[a-z0-9-]+\.(?:html|js|css)|(?:audio|data|examples|packages|standard|templates)\/(?:[\w-]+\/)*[\w.-]+\.(?:wav|json|md|zip|py))$/i.test(file)) return stop(404)
+      if (!/^(?:[a-z0-9-]+\.(?:html|js|css)|(?:audio|data|examples|packages|standard|templates)\/(?:[\w-]+\/)*[\w.-]+\.(?:wav|mp3|json|md|zip|py))$/i.test(file)) return stop(404)
       const source = await realpath(path.join(root,file))
       if (!source.startsWith(root + path.sep)) return stop(404)
       body = await readFile(source)

@@ -14,6 +14,7 @@ function node(parent, tag, value, className) {
 function relativeSource(value, type) {
   const rules = {
     wav:/^audio\/(?:[a-z0-9-]+\/)?[a-z0-9_-]+\.wav$/i,
+    mp3:/^audio\/(?:[a-z0-9-]+\/)?[a-z0-9_-]+\.mp3$/i,
     trace:/^data\/traces\/[a-z0-9-]+\.json$/
   }
   if (typeof value !== 'string' || !rules[type].test(value)) throw Error('无法使用当前资源路径')
@@ -361,6 +362,90 @@ function showTaskFlow(panel, arm) {
   node(input,'summary','开场输入')
   publicSetup(input,arm.input)
   node(panel,'h4','播放与互动时间轴')
+
+  // Build crisp 4-row shared-axis visual timeline from arm.clips + arm.input.tools
+  const clips = arm.clips || []
+  const tools = arm.input?.tools || []
+  const meetingEv = [], userEv = [], agentEv = [], toolEv = []
+  let cur = 0
+  let hasTurnEnd = false
+  clips.forEach((clip, idx) => {
+    const dur = Math.max(0.8, (clip.duration_ms || 4000) / 1000)
+    const st = cur, et = cur + dur
+    const kind = clip.input_kind || 'meeting'
+    const lbl = clip.label || (kind === 'query' ? '用户提问' : kind === 'cue' ? '用户插话' : '会议原声')
+    if (kind === 'query') {
+      userEv.push({st, et, label: lbl + ' (' + dur.toFixed(1) + 's)'})
+      hasTurnEnd = true
+      agentEv.push({st: et + 0.15, et: et + Math.min(3.5, Math.max(1.8, dur * 0.35)), label: '预期答复窗口'})
+      if (tools.length && !toolEv.length) {
+        toolEv.push({st: et + 0.1, et: et + 2.8, label: tools.length > 1 ? ('调用 ' + tools.length + ' 项工具') : tools[0].name})
+      }
+      cur = et + 3.2
+    } else if (kind === 'cue') {
+      userEv.push({st, et, label: lbl + ' (' + dur.toFixed(1) + 's)', isCue: true})
+      cur = et + 0.6
+    } else {
+      meetingEv.push({st, et, label: lbl + ' (' + dur.toFixed(1) + 's)'})
+      if (clip.embedded_request) {
+        const rs = st + (clip.embedded_request.start_ms || 0) / 1000
+        const re = st + (clip.embedded_request.end_ms || clip.duration_ms || 2000) / 1000
+        userEv.push({st: rs, et: re, label: '第 ' + (clip.embedded_request.turn || 1) + ' 问（随原声）'})
+        hasTurnEnd = true
+        agentEv.push({st: et + 0.15, et: et + 2.8, label: '预期答复（≤ 4.0s 首响）'})
+        if (tools.length && !toolEv.length) {
+          toolEv.push({st: et + 0.1, et: et + 2.8, label: tools.length > 1 ? ('调用 ' + tools.length + ' 项工具') : tools[0].name})
+        }
+        cur = et + 3.0
+      } else {
+        cur = et + 0.35
+      }
+    }
+  })
+  const isQuietControl = !hasTurnEnd && clips.length === 1 && /静默|安静|旁听|不点名/.test((arm.label || '') + (arm.output?.reply || ''))
+  if (!hasTurnEnd && !isQuietControl && clips.length) {
+    agentEv.push({st: cur, et: cur + 2.8, label: '预期答复窗口'})
+    if (tools.length && !toolEv.length) {
+      toolEv.push({st: Math.max(0.2, cur - 0.2), et: cur + 2.6, label: tools.length > 1 ? ('调用 ' + tools.length + ' 项工具') : tools[0].name})
+    }
+    cur += 3.0
+  } else if (isQuietControl) {
+    agentEv.push({st: 0, et: Math.max(cur, 2), label: '全程保持安静（含录音后 2 秒）', quiet: true})
+    cur = Math.max(cur + 2.0, 4.0)
+  }
+  const totalSec = Math.max(cur, 1)
+
+  const board = node(panel, 'div', null, 'task-flow-axis')
+  const lanes = [
+    {num: '①', name: '会场音频', cls: 'tfa-meeting', evs: meetingEv, empty: '无会场背景音'},
+    {num: '②', name: '用户输入', cls: 'tfa-user', evs: userEv, empty: isQuietControl ? '无人点名（旁听对照）' : '随会场原声触发'},
+    {num: '③', name: 'Agent 输出', cls: 'tfa-agent', evs: agentEv, empty: '全程保持静默'},
+    {num: '④', name: '工具操作', cls: 'tfa-tool', evs: toolEv, empty: tools.length ? ('可用：' + tools.map(t => t.name).join('、')) : '本题无工具调用'}
+  ]
+  for (const lane of lanes) {
+    const row = node(board, 'div', null, 'tfa-row')
+    const lbl = node(row, 'div', null, 'tfa-label')
+    node(lbl, 'span', lane.num, 'tfa-num')
+    node(lbl, 'span', lane.name)
+    const track = node(row, 'div', null, 'tfa-track')
+    if (!lane.evs.length) {
+      node(track, 'span', lane.empty, 'tfa-empty')
+    } else {
+      for (const ev of lane.evs) {
+        const leftPct = Math.max(0, Math.min(96, (ev.st / totalSec) * 100))
+        const widthPct = Math.max(6, Math.min(100 - leftPct, ((ev.et - ev.st) / totalSec) * 100))
+        const bar = node(track, 'span', ev.label, 'tfa-bar ' + lane.cls + (ev.isCue ? ' is-cue' : '') + (ev.quiet ? ' is-quiet' : ''))
+        bar.style.left = leftPct.toFixed(2) + '%'
+        bar.style.width = widthPct.toFixed(2) + '%'
+        bar.title = ev.label + ' · ' + ev.st.toFixed(1) + 's – ' + ev.et.toFixed(1) + 's'
+      }
+    }
+  }
+  const ticks = node(board, 'div', null, 'tfa-ticks')
+  for (let k = 0; k <= 4; k++) {
+    node(ticks, 'span', ((totalSec * k) / 4).toFixed(1).replace(/\.0$/, '') + 's')
+  }
+
   const steps=node(panel,'ol',null,'review-sequence task-brief-flow')
   for(const [i,event] of arm.timeline.entries()) {
     const item=node(steps,'li')
